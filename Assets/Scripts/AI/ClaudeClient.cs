@@ -36,6 +36,9 @@ namespace TeachYouMeme.AI
         [Tooltip("Give up if Claude takes longer than this.")]
         public int timeoutSeconds = 90;
 
+        [Tooltip("ON = don't call Claude; answer with Content/sample_replies.json. Use this to build UI and the 3D room without a Claude account.")]
+        public bool useSampleReplies = false;
+
         [Tooltip("How many past exchanges 迷友 remembers (sent inside each message).")]
         public int maxExchanges = 8;
 
@@ -52,7 +55,7 @@ namespace TeachYouMeme.AI
             workDir = Path.Combine(Application.temporaryCachePath, "miyou_runtime");
             Directory.CreateDirectory(workDir);
             if (string.IsNullOrEmpty(claudePath)) claudePath = FindClaude();
-            UnityEngine.Debug.Log("[Claude] Using Claude Code at: " + claudePath);
+            UnityEngine.Debug.Log(useSampleReplies ? "[Claude] Using SAMPLE replies (Claude is off)." : "[Claude] Using Claude Code at: " + claudePath);
         }
 
         public void ResetConversation() => history.Clear();
@@ -71,6 +74,18 @@ namespace TeachYouMeme.AI
             var content = ContentLoader.Instance;
             if (content == null || !content.IsLoaded) { onError?.Invoke("Content not loaded yet."); yield break; }
             Busy = true;
+
+            if (useSampleReplies)   // practice mode: no Claude needed
+            {
+                yield return new WaitForSeconds(1f);   // pretend 迷友 is typing
+                Busy = false;
+                if (!(content.SampleReplies?[mode] is JObject sample)) { onError?.Invoke("No sample reply for mode " + mode); yield break; }
+                var fake = sample.ToObject<BuddyTurn>();
+                fake.rawJson = "// SAMPLE REPLY (not from Claude)\n" + sample.ToString(Formatting.Indented);
+                OnRawResponse?.Invoke(fake.rawJson);
+                onDone?.Invoke(fake);
+                yield break;
+            }
 
             // 1. Files and arguments
             string systemPath = Path.Combine(workDir, "system_prompt.md");

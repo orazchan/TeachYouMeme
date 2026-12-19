@@ -22,6 +22,7 @@ namespace TeachYouMeme.Content
         public string Persona { get; private set; }
         public JObject BuddyTool { get; private set; }
         public JObject Contract { get; private set; }
+        public JObject SampleReplies { get; private set; }   // optional, for building without Claude
         public bool IsLoaded { get; private set; }
         public event Action OnLoaded;
 
@@ -44,12 +45,15 @@ namespace TeachYouMeme.Content
             yield return Fetch("persona.md", t => persona = t);
             yield return Fetch("buddy_tool.json", t => tool = t);
             yield return Fetch("actions_contract.json", t => contract = t);
+            string samples = null;
+            yield return Fetch("sample_replies.json", t => samples = t);
             try
             {
                 Memes = JsonConvert.DeserializeObject<MemeDatabase>(memes);
                 Persona = persona;
                 BuddyTool = JObject.Parse(tool);
                 Contract = JObject.Parse(contract);
+                SampleReplies = samples != null ? JObject.Parse(samples) : null;
                 IsLoaded = true;
                 Debug.Log($"[Content] Loaded {Memes.memes.Count} memes (v{Memes.version}, updated {Memes.updated}).");
                 OnLoaded?.Invoke();

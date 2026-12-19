@@ -74,8 +74,12 @@ com.unity.nuget.newtonsoft-json
 ```
 (All our scripts use Newtonsoft JSON. Unity's own JsonUtility cannot read Claude's answer.)
 
-### Step 5 · Install Claude Code and sign in (every computer that runs the game)
+### Step 5 · Install Claude Code and sign in (only on computers that test the real AI)
 The game does not use an API key. It runs **Claude Code** on your computer (`claude -p`), with **your own Claude account**.
+
+> **No Claude Pro account? Skip this step.** Turn on **Use Sample Replies** on the `ClaudeClient` component.
+> The game then answers with ready-made replies from `Content/sample_replies.json`, so you can build
+> the chat UI, Meme Lab and the 3D room without Claude. The leader tests the real AI with their own account.
 
 1. Install Claude Code with the **native installer** (official guide: https://code.claude.com/docs/en/setup):
    - **Windows** (PowerShell):
@@ -116,11 +120,14 @@ TextMeshPro's default font has no Chinese characters (you will see boxes □□�
 ## 5. First test (tonight's goal)
 
 Goal: **talk to 迷友 from inside Unity and see the actions.** No real UI or art yet.
+Do it first with **Use Sample Replies = ON** (works for everyone). Then, on a computer with Claude Code signed in, turn it **OFF** to test the real AI.
 
 1. Create a new scene called `AITest`.
 2. Create an empty GameObject called `AI`.
 3. Add these 4 components to it: `ContentLoader`, `ClaudeClient`, `ActionDispatcher`, `AITestHarness`.
-4. Press **Play**. The panel should say **"Content: 15 memes"**, and the Console shows `[Claude] Using Claude Code at: …`.
+4. On `ClaudeClient`, tick **Use Sample Replies** (no Claude needed).
+   Press **Play**. The panel should say **"Content: 15 memes"**, and the Console shows `[Claude] Using SAMPLE replies`.
+   Later, untick it to use real Claude: the Console then shows `[Claude] Using Claude Code at: …`.
    If the path is wrong, paste the path from Step 5.4 into **Claude Path** on the `ClaudeClient` component.
 5. Try the 3 modes:
 
@@ -129,6 +136,8 @@ Goal: **talk to 迷友 from inside Unity and see the actions.** No real UI or ar
 | `chat` | (any) | `還沒，報告還沒寫完…` | 迷友 answers with Chinese + pinyin + English, plus some actions |
 | `drop_meme` | `m12` | `(drop the current meme naturally)` | `drop_meme_id: m12` and a `play_meme_scene` action |
 | `vibe_check` | `m01` | `母湯！杯子會融化啦！` | `vibe: natural`, a tip, and `place_in_room` |
+
+(With sample replies, each mode always gives the same answer, whatever you type. With real Claude, answers change.)
 
 6. Read the `▶` lines in the panel. Those are the actions that will move the 3D room later.
 
@@ -163,6 +172,7 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 | `Content/persona.md` | 迷友's personality = the system prompt | Leader |
 | `Content/buddy_tool.json` | The exact shape of Claude's answer | Leader (with programmers) |
 | `Content/actions_contract.json` | Allowed emotions, actions, moods, room spots, modes | Everyone agrees |
+| `Content/sample_replies.json` | Fake 迷友 answers (one per mode) for building without Claude | Leader |
 | `Scripts/Content/ContentLoader.cs` | Loads the 4 files above. Has **Reload content** | Programmer A |
 | `Scripts/Content/MemeData.cs` | C# classes for memes.json | Programmer A |
 | `Scripts/AI/ClaudeClient.cs` | Runs Claude Code (`claude -p`) with your account, keeps short memory | Programmer A |
@@ -218,7 +228,20 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 
 ---
 
-## 8. Daily Git workflow
+## 8. Hand-off: the leader tests the real AI
+
+When the game is playable with sample replies, the leader tests it with their own Claude account:
+1. Leader: install Unity (same version), clone the repo, open the project (or use a programmer's computer).
+2. Leader: do **Step 5** (install Claude Code, run `claude`, log in with the leader's account).
+3. In Unity, on `ClaudeClient`: **untick Use Sample Replies**.
+4. Press Play and play 2–3 memes from start to end. Watch the debug panel / `[Actions]` log.
+5. Leader writes down problems (wrong vibe, strange actions, slow replies) and fixes the prompt/memes,
+   or opens a GitHub issue for the programmers.
+6. If a programmer's computer was used: run `claude`, then `/logout` when done, so the leader's account isn't left signed in.
+
+---
+
+## 9. Daily Git workflow
 
 ```
 git pull                                 # 1. get the newest work (and the leader's content)
@@ -236,7 +259,7 @@ git push -u origin feature/chat-bubbles
 
 ---
 
-## 9. Problems and fixes
+## 10. Problems and fixes
 
 | Problem | Fix |
 |---|---|
@@ -246,6 +269,7 @@ git push -u origin feature/chat-bubbles
 | `took longer than 90s` | Claude was slow or busy. Try again. You can raise **Timeout Seconds** on `ClaudeClient`. |
 | `No structured answer` | Claude didn't follow the format this time. Try again; if it repeats, tell the leader (prompt may need fixing). |
 | Works in a terminal but not in Unity (Mac) | Unity doesn't see your terminal PATH. Set **Claude Path** to the full path from `which claude`. |
+| `No sample reply for mode …` | `Content/sample_replies.json` is missing or has no answer for that mode. Pull again. |
 | `Content not loaded yet` | `ContentLoader` is missing from the scene, or a JSON file is broken (see Console). |
 | Errors about `Newtonsoft` | You skipped Step 4. |
 | Chinese shows as □□□ | You skipped Step 6 (Chinese font). |
@@ -254,7 +278,7 @@ git push -u origin feature/chat-bubbles
 
 ---
 
-## 10. Asking Claude for help
+## 11. Asking Claude for help
 
 Open the repo folder with **Claude Code** (Claude reads this file automatically), or paste this file into Claude chat. Good questions:
 

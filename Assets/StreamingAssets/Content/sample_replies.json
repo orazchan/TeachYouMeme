@@ -1,0 +1,115 @@
+{
+  "_comment": "Fake 迷友 answers for building the game WITHOUT Claude. Turn on 'Use Sample Replies' on ClaudeClient. One answer per mode. Same format as a real buddy_turn.",
+  "chat": {
+    "lines": [
+      {
+        "zh": "哈哈，報告寫不完喔？",
+        "py": "Hāhā, bàogào xiě bù wán o?",
+        "en": "Haha, can't finish the report?"
+      },
+      {
+        "zh": "我陪你，加油！",
+        "py": "Wǒ péi nǐ, jiāyóu!",
+        "en": "I'm with you, you got this!"
+      }
+    ],
+    "vibe": "none",
+    "reply_options": [
+      {
+        "zh": "謝謝你！",
+        "py": "Xièxie nǐ!",
+        "en": "Thank you!"
+      },
+      {
+        "zh": "我好累喔…",
+        "py": "Wǒ hǎo lèi o…",
+        "en": "I'm so tired…"
+      }
+    ],
+    "actions": [
+      {
+        "type": "buddy_emotion",
+        "value": "happy"
+      },
+      {
+        "type": "buddy_action",
+        "value": "bounce"
+      },
+      {
+        "type": "set_mood",
+        "value": "neon"
+      }
+    ]
+  },
+  "drop_meme": {
+    "lines": [
+      {
+        "zh": "聽說下禮拜可能放颱風假！",
+        "py": "Tīngshuō xià lǐbài kěnéng fàng táifēng jià!",
+        "en": "I heard we might get a typhoon day off next week!"
+      },
+      {
+        "zh": "真的假的啊！！",
+        "py": "Zhēn de jiǎ de a!!",
+        "en": "For real?!"
+      }
+    ],
+    "drop_meme_id": "m12",
+    "vibe": "none",
+    "actions": [
+      {
+        "type": "play_meme_scene",
+        "meme_id": "m12"
+      },
+      {
+        "type": "buddy_emotion",
+        "value": "shocked"
+      },
+      {
+        "type": "buddy_action",
+        "value": "jump"
+      }
+    ]
+  },
+  "vibe_check": {
+    "lines": [
+      {
+        "zh": "哈哈，超道地！",
+        "py": "Hāhā, chāo dàodì!",
+        "en": "Haha, so natural!"
+      }
+    ],
+    "vibe": "natural",
+    "tip": "Nice! 母湯 means \"Don't do it!\" and fits this moment perfectly.",
+    "better": {
+      "zh": "母湯啦，杯子會融化！",
+      "py": "Mǔ tāng la, bēizi huì rónghuà!",
+      "en": "Don't, the cup will melt!"
+    },
+    "actions": [
+      {
+        "type": "buddy_emotion",
+        "value": "laughing"
+      },
+      {
+        "type": "buddy_action",
+        "value": "laugh"
+      },
+      {
+        "type": "set_mood",
+        "value": "rave"
+      },
+      {
+        "type": "place_in_room",
+        "meme_id": "m01",
+        "spot": "wall_left"
+      },
+      {
+        "type": "friendship",
+        "delta": 8
+      }
+    ],
+    "weak_tag": "react",
+    "next_meme_id": "m05"
+  }
+}
