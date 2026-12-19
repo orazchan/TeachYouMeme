@@ -1,0 +1,6 @@
+# Content and docs belong to the leader: any PR touching them needs @orazchan's approval.
+/Assets/StreamingAssets/Content/  @orazchan
+/Docs/                            @orazchan
+# TODO programmers: add your GitHub usernames, e.g.
+# /Assets/Scripts/AI/      @programmerA
+# /Assets/Scripts/World/   @programmerB

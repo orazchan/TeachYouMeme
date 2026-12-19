@@ -1,0 +1,56 @@
+{
+  "_comment": "CONTRACT between leader, programmers and visual team. Change only after all three agree.",
+  "emotions": [
+    "neutral",
+    "happy",
+    "laughing",
+    "shocked",
+    "sad",
+    "smug",
+    "thinking",
+    "sleepy",
+    "cracked",
+    "angry"
+  ],
+  "buddy_actions": [
+    "bounce",
+    "jump",
+    "laugh",
+    "shake",
+    "droop",
+    "spin",
+    "lie_flat",
+    "hide"
+  ],
+  "moods": [
+    "neon",
+    "glitch",
+    "acid_rain",
+    "rave",
+    "blackout"
+  ],
+  "room_spots": [
+    "wall_left",
+    "wall_center",
+    "shelf_1",
+    "shelf_2",
+    "shelf_3",
+    "sill",
+    "floor_left",
+    "floor_right"
+  ],
+  "action_types": {
+    "buddy_emotion": "value = emotion name. Visual A: one visor face per emotion.",
+    "buddy_action": "value = one-shot body animation. lie_flat and hide stay until the next turn.",
+    "play_meme_scene": "meme_id → spawn the meme's props (memes.json scene_3d.props) and play scene_3d.buddy_anim.",
+    "set_mood": "value → lighting preset + window skybox. Visual B: one preset per mood named Mood_<Name>.",
+    "place_in_room": "meme_id + spot → spawn a poster/figure of that meme at the spot. If spot is taken, use the first free one.",
+    "friendship": "delta → add to the friendship meter (0-100)."
+  },
+  "modes": {
+    "chat": "Small talk. Player sent a chat line. AI replies, may offer reply_options.",
+    "drop_meme": "Game asks AI to naturally drop the meme given in the request. AI returns drop_meme_id + play_meme_scene.",
+    "vibe_check": "Player tried to use the current meme. AI returns vibe, tip, better, weak_tag, next_meme_id."
+  },
+  "rule": "Programmers must ignore any action/value not listed here (never crash)."
+}

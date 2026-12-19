@@ -1,0 +1,42 @@
+# Teach You Meme · 教你meme
+
+A 3D Unity game where you play an **alien exchange student in Taipei**. Your robot buddy **迷友 (Mí Yǒu)**, powered by Claude, chats with you about daily life, drops **Taiwanese memes**, explains them, and reacts to how you use them. Its decisions change the 3D room (mood lighting, acting out memes, posters on the wall).
+
+> Final project · Topic: Intelligent Interactive Experience. The AI does more than chat: every reply is a structured `buddy_turn` that drives the Unity scene.
+
+## Who owns what
+
+| Folder | Owner | Notes |
+|---|---|---|
+| `Assets/StreamingAssets/Content/` | **Leader** | memes.json, persona.md (system prompt), buddy_tool.json, actions_contract.json, images |
+| `Docs/` | **Leader** | workflow, contracts |
+| `Assets/Scripts/AI`, `Assets/Scripts/Content`, UI | **Programmer A** | Claude calls, content loading, chat UI, Meme Lab |
+| `Assets/Scripts/World`, scenes | **Programmer B** | room, ActionDispatcher, meme scenes, importing art |
+| `Assets/Art/` | **Programmer B imports** | Visual team hands files over via the Drive `/Handoff` folder |
+
+Programmers: never edit `Content/` directly. Ask the leader, or open a PR (CODEOWNERS requires the leader's approval).
+
+## Start here
+
+- Programmers: [Docs/PROGRAMMERS_START_HERE.md](Docs/PROGRAMMERS_START_HERE.md)
+- Everyone: [Docs/WORKFLOW.md](Docs/WORKFLOW.md)
+- Visual team: [Docs/ASSET_CONTRACT.md](Docs/ASSET_CONTRACT.md)
+
+## How the AI loop works
+
+```
+Player types / taps a reply
+   → ClaudeClient sends: persona.md + meme list (system) + MODE + GAME STATE + player text
+   → Claude must answer with the tool buddy_turn (lines with pinyin, vibe, actions, next meme)
+   → Chat UI shows the lines   → ActionDispatcher runs the actions in the 3D room
+```
+
+Meme Lab content (characters, origin, usage) comes straight from `memes.json`, not from the AI, so it is always accurate.
+
+## Content status (2026-12-19)
+
+15 memes, all `status: draft`. The leader verifies each one and sets `status: verified`.
+- m01–m10: from the web prototype (母湯, 87, 森77, 魯蛇, 傻眼貓咪, 是在哈囉, 已讀不回, 小確幸, 嚇到吃手手, 啾咪)
+- m11–m15: new from the leader's images (喔是喔真的假的5555, 真的假的啊, 漂亮寶貝不幹了, 就是我, 啊你是在衝三小)
+
+Reference images in `Content/images/` are **for the team only**. Several show licensed characters or a real person: for the game, the visual team redraws each meme with our own robot.

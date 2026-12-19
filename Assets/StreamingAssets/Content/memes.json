@@ -1,0 +1,1861 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "owner": "leader (orazchan)",
+  "tags": {
+    "sound": "諧音 sound play / Hokkien",
+    "react": "反應 reactions",
+    "life": "生活 daily life",
+    "cute": "可愛 cute talk"
+  },
+  "emotions": [
+    "neutral",
+    "happy",
+    "laughing",
+    "shocked",
+    "sad",
+    "smug",
+    "thinking",
+    "sleepy",
+    "cracked",
+    "angry"
+  ],
+  "vibes": [
+    "natural",
+    "awkward",
+    "misused",
+    "no_meme"
+  ],
+  "memes": [
+    {
+      "id": "m01",
+      "zh": "母湯",
+      "py": "mǔ tāng",
+      "tag": "sound",
+      "emotion": "shocked",
+      "color": "#22f0ff",
+      "gloss": "\"No way! / Don't do it!\" (from Taiwanese Hokkien)",
+      "chars": [
+        {
+          "c": "母",
+          "py": "mǔ",
+          "meaning": "\"mother\", used only for its sound"
+        },
+        {
+          "c": "湯",
+          "py": "tāng",
+          "meaning": "\"soup\", used only for its sound"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "台語說「不可以」是「毋通」(m̄ thang)。",
+          "py": "Táiyǔ shuō \"bù kěyǐ\" shì \"m̄ thang\".",
+          "en": "In Taiwanese Hokkien, \"must not\" is 毋通 m̄ thang."
+        },
+        {
+          "zh": "網友用國語的「母湯」寫出這個聲音。",
+          "py": "Wǎngyǒu yòng Guóyǔ de \"mǔ tāng\" xiě chū zhège shēngyīn.",
+          "en": "Netizens wrote that sound with the Mandarin characters 母湯."
+        },
+        {
+          "zh": "所以「母湯」跟媽媽和湯都沒關係！",
+          "py": "Suǒyǐ \"mǔ tāng\" gēn māma hé tāng dōu méi guānxi!",
+          "en": "So 母湯 has nothing to do with moms or soup!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我想半夜三點去爬山。",
+          "py": "Wǒ xiǎng bànyè sān diǎn qù páshān.",
+          "en": "I want to go hiking at 3am."
+        },
+        {
+          "speaker": "B",
+          "zh": "母湯喔，太危險了！",
+          "py": "Mǔ tāng o, tài wéixiǎn le!",
+          "en": "Don't! Too dangerous!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你今天晚上要做什麼？",
+          "py": "Nǐ jīntiān wǎnshang yào zuò shénme?",
+          "en": "What are you doing tonight?"
+        },
+        "chips": [
+          {
+            "zh": "想去夜市！",
+            "py": "Xiǎng qù yèshì!",
+            "en": "I want to go to the night market!"
+          },
+          {
+            "zh": "在家看電影。",
+            "py": "Zài jiā kàn diànyǐng.",
+            "en": "Watching a movie at home."
+          }
+        ],
+        "drop": {
+          "zh": "我剛剛想用水洗我的電腦…母湯母湯！",
+          "py": "Wǒ gānggāng xiǎng yòng shuǐ xǐ wǒ de diànnǎo… mǔ tāng mǔ tāng!",
+          "en": "I almost washed my computer with water just now… nope, nope!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我想把珍奶放進微波爐加熱。",
+          "py": "Wǒ xiǎng bǎ zhēnnǎi fàng jìn wéibōlú jiārè.",
+          "en": "I want to heat my bubble tea in the microwave."
+        },
+        "options": [
+          {
+            "zh": "母湯！杯子會融化啦！",
+            "py": "Mǔ tāng! Bēizi huì rónghuà la!",
+            "en": "Don't! The cup will melt!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "母湯，我想喝湯。",
+            "py": "Mǔ tāng, wǒ xiǎng hē tāng.",
+            "en": "母湯, I want to drink soup.",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好啊，試試看。",
+            "py": "Hǎo a, shìshì kàn.",
+            "en": "Sure, give it a try.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m01_RedX"
+        ],
+        "buddy_anim": "Anim_Robot_Shake",
+        "notes": "Big neon red X appears beside 迷友."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m02",
+      "zh": "87",
+      "py": "bā qī",
+      "tag": "sound",
+      "emotion": "smug",
+      "color": "#ffb020",
+      "gloss": "Playful \"dummy\" (sounds like 白癡 báichī)",
+      "chars": [
+        {
+          "c": "8",
+          "py": "bā",
+          "meaning": "sounds like 白 bái"
+        },
+        {
+          "c": "7",
+          "py": "qī",
+          "meaning": "sounds like 癡 chī"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「八七」唸起來很像「白癡」。",
+          "py": "\"Bā qī\" niàn qǐlái hěn xiàng \"báichī\".",
+          "en": "\"Bā qī\" sounds a lot like 白癡 \"idiot\"."
+        },
+        {
+          "zh": "台灣網友用數字開玩笑，聽起來比較不兇。",
+          "py": "Táiwān wǎngyǒu yòng shùzì kāi wánxiào, tīng qǐlái bǐjiào bù xiōng.",
+          "en": "Taiwanese netizens joke with numbers so it sounds less harsh."
+        },
+        {
+          "zh": "只有好朋友之間才可以說喔！",
+          "py": "Zhǐyǒu hǎo péngyǒu zhījiān cái kěyǐ shuō o!",
+          "en": "Only say it between good friends!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我又把鑰匙鎖在房間裡了。",
+          "py": "Wǒ yòu bǎ yàoshi suǒ zài fángjiān lǐ le.",
+          "en": "I locked my keys in my room again."
+        },
+        {
+          "speaker": "B",
+          "zh": "你很87欸，哈哈。",
+          "py": "Nǐ hěn bā qī ei, hāhā.",
+          "en": "You're such a dummy, haha."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你今天早上有發生什麼好笑的事嗎？",
+          "py": "Nǐ jīntiān zǎoshang yǒu fāshēng shénme hǎoxiào de shì ma?",
+          "en": "Did anything funny happen this morning?"
+        },
+        "chips": [
+          {
+            "zh": "我穿錯鞋子出門…",
+            "py": "Wǒ chuān cuò xiézi chūmén…",
+            "en": "I went out in the wrong shoes…"
+          },
+          {
+            "zh": "沒有，很普通。",
+            "py": "Méiyǒu, hěn pǔtōng.",
+            "en": "No, pretty normal."
+          }
+        ],
+        "drop": {
+          "zh": "我今天把洗髮精當牙膏…我是不是很87？",
+          "py": "Wǒ jīntiān bǎ xǐfǎjīng dāng yágāo… wǒ shì bu shì hěn bā qī?",
+          "en": "Today I used shampoo as toothpaste… am I a dummy?"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我把手機放在冰箱裡，找了一個小時。",
+          "py": "Wǒ bǎ shǒujī fàng zài bīngxiāng lǐ, zhǎo le yí ge xiǎoshí.",
+          "en": "I put my phone in the fridge and searched for an hour."
+        },
+        "options": [
+          {
+            "zh": "哈哈，你好87喔！",
+            "py": "Hāhā, nǐ hǎo bā qī o!",
+            "en": "Haha, you're such a dummy!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "87，你今天好帥喔！",
+            "py": "Bā qī, nǐ jīntiān hǎo shuài o!",
+            "en": "87, you look so handsome today!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "你要小心一點。",
+            "py": "Nǐ yào xiǎoxīn yìdiǎn.",
+            "en": "Be a bit more careful.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m02_NeonSign87"
+        ],
+        "buddy_anim": "Anim_Robot_Smug",
+        "notes": "迷友 holds up a neon '87' sign."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m03",
+      "zh": "森77",
+      "py": "sēn qī qī",
+      "tag": "sound",
+      "emotion": "angry",
+      "color": "#ff6b6b",
+      "gloss": "Cute way to say \"I'm angry!\" (生氣氣)",
+      "chars": [
+        {
+          "c": "森",
+          "py": "sēn",
+          "meaning": "sounds like 生 shēng"
+        },
+        {
+          "c": "7",
+          "py": "qī",
+          "meaning": "sounds like 氣 qì"
+        },
+        {
+          "c": "7",
+          "py": "qī",
+          "meaning": "氣 again, doubled to sound cute"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「生氣氣」是很可愛的「生氣」。",
+          "py": "\"Shēngqì qì\" shì hěn kě'ài de \"shēngqì\".",
+          "en": "生氣氣 is a cute way to say 生氣 \"angry\"."
+        },
+        {
+          "zh": "很多台灣人說話時，「生」聽起來像「森」。",
+          "py": "Hěn duō Táiwān rén shuōhuà shí, \"shēng\" tīng qǐlái xiàng \"sēn\".",
+          "en": "When many Taiwanese speak, 生 shēng sounds like 森 sēn."
+        },
+        {
+          "zh": "「七」也很像「氣」，所以變成「森77」！",
+          "py": "\"Qī\" yě hěn xiàng \"qì\", suǒyǐ biànchéng \"sēn qī qī\"!",
+          "en": "七 also sounds like 氣, so it becomes 森77!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我把你的布丁吃掉了。",
+          "py": "Wǒ bǎ nǐ de bùdīng chī diào le.",
+          "en": "I ate your pudding."
+        },
+        {
+          "speaker": "B",
+          "zh": "什麼？！我森77了！",
+          "py": "Shénme?! Wǒ sēn qī qī le!",
+          "en": "What?! I'm so mad!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你今天心情好嗎？",
+          "py": "Nǐ jīntiān xīnqíng hǎo ma?",
+          "en": "Are you in a good mood today?"
+        },
+        "chips": [
+          {
+            "zh": "很好！",
+            "py": "Hěn hǎo!",
+            "en": "Very good!"
+          },
+          {
+            "zh": "普通…",
+            "py": "Pǔtōng…",
+            "en": "So-so…"
+          }
+        ],
+        "drop": {
+          "zh": "我室友把我的充電線拿走了，我森77！",
+          "py": "Wǒ shìyǒu bǎ wǒ de chōngdiàn xiàn ná zǒu le, wǒ sēn qī qī!",
+          "en": "My roommate took my charging cable. I'm so mad!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我把你冰箱裡的雞排吃掉了，哈哈。",
+          "py": "Wǒ bǎ nǐ bīngxiāng lǐ de jīpái chī diào le, hāhā.",
+          "en": "I ate the fried chicken in your fridge, haha."
+        },
+        "options": [
+          {
+            "zh": "什麼？！我森77了！",
+            "py": "Shénme?! Wǒ sēn qī qī le!",
+            "en": "What?! I'm so mad!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "我森77，謝謝你！",
+            "py": "Wǒ sēn qī qī, xièxie nǐ!",
+            "en": "I'm 森77, thank you!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "沒關係，我不餓。",
+            "py": "Méi guānxi, wǒ bú è.",
+            "en": "It's fine, I'm not hungry.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m03_SteamPuffs"
+        ],
+        "buddy_anim": "Anim_Robot_Angry",
+        "notes": "Steam puffs from the head; visor turns red."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m04",
+      "zh": "魯蛇",
+      "py": "lǔ shé",
+      "tag": "sound",
+      "emotion": "sad",
+      "color": "#b28cff",
+      "gloss": "Self-mocking \"loser\" (sounds like the English word)",
+      "chars": [
+        {
+          "c": "魯",
+          "py": "lǔ",
+          "meaning": "sounds like \"lo-\""
+        },
+        {
+          "c": "蛇",
+          "py": "shé",
+          "meaning": "\"snake\", sounds like \"-ser\""
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「魯蛇」唸起來像英文 loser。",
+          "py": "\"Lǔ shé\" niàn qǐlái xiàng Yīngwén loser.",
+          "en": "\"Lǔ shé\" sounds like the English word \"loser\"."
+        },
+        {
+          "zh": "台灣網友在 PTT 論壇上開始這樣寫。",
+          "py": "Táiwān wǎngyǒu zài PTT lùntán shàng kāishǐ zhèyàng xiě.",
+          "en": "Taiwanese netizens started writing it this way on the PTT forum."
+        },
+        {
+          "zh": "大家常常用它開自己玩笑。",
+          "py": "Dàjiā chángcháng yòng tā kāi zìjǐ wánxiào.",
+          "en": "People often use it to joke about themselves."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "你週末有約會嗎？",
+          "py": "Nǐ zhōumò yǒu yuēhuì ma?",
+          "en": "Do you have a date this weekend?"
+        },
+        {
+          "speaker": "B",
+          "zh": "沒有，我是魯蛇啦。",
+          "py": "Méiyǒu, wǒ shì lǔ shé la.",
+          "en": "Nope, I'm a loser."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你這個週末過得怎麼樣？",
+          "py": "Nǐ zhège zhōumò guò de zěnmeyàng?",
+          "en": "How was your weekend?"
+        },
+        "chips": [
+          {
+            "zh": "很好玩！",
+            "py": "Hěn hǎowán!",
+            "en": "So fun!"
+          },
+          {
+            "zh": "很無聊…",
+            "py": "Hěn wúliáo…",
+            "en": "So boring…"
+          }
+        ],
+        "drop": {
+          "zh": "我想約別的機器人去看電影，結果被拒絕了。我是魯蛇…",
+          "py": "Wǒ xiǎng yuē bié de jīqìrén qù kàn diànyǐng, jiéguǒ bèi jùjué le. Wǒ shì lǔ shé…",
+          "en": "I asked another robot to a movie and got rejected. I'm a loser…"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "你明天情人節有約會嗎？",
+          "py": "Nǐ míngtiān Qíngrénjié yǒu yuēhuì ma?",
+          "en": "Do you have a date for Valentine's Day tomorrow?"
+        },
+        "options": [
+          {
+            "zh": "沒有啦，我是魯蛇。",
+            "py": "Méiyǒu la, wǒ shì lǔ shé.",
+            "en": "Nope, I'm a loser.",
+            "vibe": "natural"
+          },
+          {
+            "zh": "有！我要跟魯蛇去動物園。",
+            "py": "Yǒu! Wǒ yào gēn lǔ shé qù dòngwùyuán.",
+            "en": "Yes! I'm going to the zoo with a snake.",
+            "vibe": "misused"
+          },
+          {
+            "zh": "還沒有計畫。",
+            "py": "Hái méiyǒu jìhuà.",
+            "en": "No plans yet.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m04_Snake",
+          "Prop_m04_NeonSignL"
+        ],
+        "buddy_anim": "Anim_Robot_Droop",
+        "notes": "A small neon snake slithers by; 'L' sign."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m05",
+      "zh": "傻眼貓咪",
+      "py": "shǎ yǎn māomī",
+      "tag": "react",
+      "emotion": "shocked",
+      "color": "#bdb2ff",
+      "gloss": "Cute \"I'm speechless / stunned\"",
+      "chars": [
+        {
+          "c": "傻",
+          "py": "shǎ",
+          "meaning": "silly, dumbfounded"
+        },
+        {
+          "c": "眼",
+          "py": "yǎn",
+          "meaning": "eyes"
+        },
+        {
+          "c": "貓",
+          "py": "māo",
+          "meaning": "cat"
+        },
+        {
+          "c": "咪",
+          "py": "mī",
+          "meaning": "kitty, meow"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「傻眼」是嚇到、說不出話的意思。",
+          "py": "\"Shǎ yǎn\" shì xià dào, shuō bù chū huà de yìsi.",
+          "en": "傻眼 means so shocked you can't speak."
+        },
+        {
+          "zh": "台灣網友在後面加上「貓咪」，唸起來很順。",
+          "py": "Táiwān wǎngyǒu zài hòumiàn jiā shàng \"māomī\", niàn qǐlái hěn shùn.",
+          "en": "Taiwanese netizens added 貓咪 \"kitty\" at the end because it flows nicely."
+        },
+        {
+          "zh": "加了「貓咪」，聽起來比較可愛、不兇。",
+          "py": "Jiā le \"māomī\", tīng qǐlái bǐjiào kě'ài, bù xiōng.",
+          "en": "With 貓咪 it sounds cuter and less harsh."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "老師說明天要考十課。",
+          "py": "Lǎoshī shuō míngtiān yào kǎo shí kè.",
+          "en": "The teacher says tomorrow's test covers ten lessons."
+        },
+        {
+          "speaker": "B",
+          "zh": "傻眼貓咪…",
+          "py": "Shǎ yǎn māomī…",
+          "en": "Speechless…"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你今天上課怎麼樣？",
+          "py": "Nǐ jīntiān shàngkè zěnmeyàng?",
+          "en": "How was class today?"
+        },
+        "chips": [
+          {
+            "zh": "還不錯。",
+            "py": "Hái búcuò.",
+            "en": "Not bad."
+          },
+          {
+            "zh": "好累喔。",
+            "py": "Hǎo lèi o.",
+            "en": "So tired."
+          }
+        ],
+        "drop": {
+          "zh": "我剛剛發現，我的報告存錯檔了。傻眼貓咪！",
+          "py": "Wǒ gānggāng fāxiàn, wǒ de bàogào cún cuò dàng le. Shǎ yǎn māomī!",
+          "en": "I just found out I saved my report as the wrong file. Speechless!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "學校說今天的課改到早上七點！",
+          "py": "Xuéxiào shuō jīntiān de kè gǎi dào zǎoshang qī diǎn!",
+          "en": "The school says today's class moved to 7am!"
+        },
+        "options": [
+          {
+            "zh": "七點？！傻眼貓咪…",
+            "py": "Qī diǎn?! Shǎ yǎn māomī…",
+            "en": "7am?! Speechless…",
+            "vibe": "natural"
+          },
+          {
+            "zh": "傻眼貓咪，我想養一隻貓。",
+            "py": "Shǎ yǎn māomī, wǒ xiǎng yǎng yì zhī māo.",
+            "en": "傻眼貓咪, I want to get a cat.",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好，我會早點起床。",
+            "py": "Hǎo, wǒ huì zǎo diǎn qǐchuáng.",
+            "en": "OK, I'll get up early.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m05_StunnedNeonCat"
+        ],
+        "buddy_anim": "Anim_Robot_Jump",
+        "notes": "A neon cat with stunned round eyes appears."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m06",
+      "zh": "是在哈囉",
+      "py": "shì zài hā luō",
+      "tag": "react",
+      "emotion": "smug",
+      "color": "#ff9ecd",
+      "gloss": "\"What are you even talking about?!\" (reacting to nonsense)",
+      "chars": [
+        {
+          "c": "是",
+          "py": "shì",
+          "meaning": "is"
+        },
+        {
+          "c": "在",
+          "py": "zài",
+          "meaning": "doing (-ing)"
+        },
+        {
+          "c": "哈",
+          "py": "hā",
+          "meaning": "from 哈囉 \"hello\""
+        },
+        {
+          "c": "囉",
+          "py": "luō",
+          "meaning": "from 哈囉 \"hello\""
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「哈囉」就是英文的 hello。",
+          "py": "\"Hā luō\" jiù shì Yīngwén de hello.",
+          "en": "哈囉 is just English \"hello\"."
+        },
+        {
+          "zh": "有人說很奇怪的話，你可以問：「你是在哈囉？」",
+          "py": "Yǒu rén shuō hěn qíguài de huà, nǐ kěyǐ wèn: \"Nǐ shì zài hā luō?\"",
+          "en": "When someone says something weird, ask: \"Are you saying hello?\""
+        },
+        {
+          "zh": "意思是：你到底在說什麼啦！",
+          "py": "Yìsi shì: nǐ dàodǐ zài shuō shénme la!",
+          "en": "It means: what on earth are you saying!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "外星人應該不用寫報告吧？",
+          "py": "Wàixīngrén yīnggāi búyòng xiě bàogào ba?",
+          "en": "Aliens probably don't need to write reports, right?"
+        },
+        {
+          "speaker": "B",
+          "zh": "你是在哈囉？當然要寫！",
+          "py": "Nǐ shì zài hā luō? Dāngrán yào xiě!",
+          "en": "What are you talking about? Of course they do!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你覺得台灣的天氣怎麼樣？",
+          "py": "Nǐ juéde Táiwān de tiānqì zěnmeyàng?",
+          "en": "What do you think of Taiwan's weather?"
+        },
+        "chips": [
+          {
+            "zh": "好熱！",
+            "py": "Hǎo rè!",
+            "en": "So hot!"
+          },
+          {
+            "zh": "很舒服！",
+            "py": "Hěn shūfu!",
+            "en": "Very comfortable!"
+          }
+        ],
+        "drop": {
+          "zh": "我同學說：「台灣的冬天不會冷。」是在哈囉？我快冷死了！",
+          "py": "Wǒ tóngxué shuō: \"Táiwān de dōngtiān bú huì lěng.\" Shì zài hā luō? Wǒ kuài lěng sǐ le!",
+          "en": "My classmate said \"Taiwan's winter isn't cold.\" What? I'm freezing!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我覺得滷肉飯應該加巧克力。",
+          "py": "Wǒ juéde lǔròu fàn yīnggāi jiā qiǎokèlì.",
+          "en": "I think braised pork rice should have chocolate on it."
+        },
+        "options": [
+          {
+            "zh": "你是在哈囉？很奇怪欸！",
+            "py": "Nǐ shì zài hā luō? Hěn qíguài ei!",
+            "en": "What are you talking about? That's so weird!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "哈囉！你好嗎？",
+            "py": "Hā luō! Nǐ hǎo ma?",
+            "en": "Hello! How are you?",
+            "vibe": "misused"
+          },
+          {
+            "zh": "我沒吃過，不知道。",
+            "py": "Wǒ méi chī guò, bù zhīdào.",
+            "en": "I haven't tried it, no idea.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m06_shi_zai_ha_luo.png"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m06_SpeechBubbleHello"
+        ],
+        "buddy_anim": "Anim_Robot_Laugh",
+        "notes": "Speech bubble '哈囉??'."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Reference image added."
+    },
+    {
+      "id": "m07",
+      "zh": "已讀不回",
+      "py": "yǐ dú bù huí",
+      "tag": "life",
+      "emotion": "sad",
+      "color": "#cfd8ea",
+      "gloss": "\"Read, no reply\": saw your message and ignored it",
+      "chars": [
+        {
+          "c": "已",
+          "py": "yǐ",
+          "meaning": "already"
+        },
+        {
+          "c": "讀",
+          "py": "dú",
+          "meaning": "read"
+        },
+        {
+          "c": "不",
+          "py": "bù",
+          "meaning": "not"
+        },
+        {
+          "c": "回",
+          "py": "huí",
+          "meaning": "reply"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "在台灣，大家都用 LINE 聊天。",
+          "py": "Zài Táiwān, dàjiā dōu yòng LINE liáotiān.",
+          "en": "In Taiwan, everyone chats on LINE."
+        },
+        {
+          "zh": "訊息旁邊出現「已讀」，就是對方看到了。",
+          "py": "Xùnxí pángbiān chūxiàn \"yǐ dú\", jiù shì duìfāng kàndào le.",
+          "en": "When \"Read\" appears by your message, they saw it."
+        },
+        {
+          "zh": "看到了卻不回，就是「已讀不回」，好難過！",
+          "py": "Kàndào le què bù huí, jiù shì \"yǐ dú bù huí\", hǎo nánguò!",
+          "en": "Seeing it but not replying is 已讀不回. So sad!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "你為什麼不開心？",
+          "py": "Nǐ wèishénme bù kāixīn?",
+          "en": "Why are you upset?"
+        },
+        {
+          "speaker": "B",
+          "zh": "他已讀不回我三天了！",
+          "py": "Tā yǐ dú bù huí wǒ sān tiān le!",
+          "en": "He's left me on read for three days!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你常常用 LINE 嗎？",
+          "py": "Nǐ chángcháng yòng LINE ma?",
+          "en": "Do you use LINE a lot?"
+        },
+        "chips": [
+          {
+            "zh": "每天都用！",
+            "py": "Měi tiān dōu yòng!",
+            "en": "Every day!"
+          },
+          {
+            "zh": "不常用。",
+            "py": "Bù cháng yòng.",
+            "en": "Not often."
+          }
+        ],
+        "drop": {
+          "zh": "我問群組晚餐吃什麼，大家都已讀不回…",
+          "py": "Wǒ wèn qúnzǔ wǎncān chī shénme, dàjiā dōu yǐ dú bù huí…",
+          "en": "I asked the group chat what to eat for dinner and everyone left me on read…"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "你昨天傳訊息給我，我看到了，可是忘記回…抱歉！",
+          "py": "Nǐ zuótiān chuán xùnxí gěi wǒ, wǒ kàndào le, kěshì wàngjì huí… bàoqiàn!",
+          "en": "You texted me yesterday, I saw it but forgot to reply… sorry!"
+        },
+        "options": [
+          {
+            "zh": "哼，你已讀不回我！",
+            "py": "Hēng, nǐ yǐ dú bù huí wǒ!",
+            "en": "Hmph, you left me on read!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "我已讀不回，因為我在讀書。",
+            "py": "Wǒ yǐ dú bù huí, yīnwèi wǒ zài dúshū.",
+            "en": "I 已讀不回 because I'm studying.",
+            "vibe": "misused"
+          },
+          {
+            "zh": "沒關係啦！",
+            "py": "Méi guānxi la!",
+            "en": "No worries!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m07_PhoneReadNoReply"
+        ],
+        "buddy_anim": "Anim_Robot_Ghost",
+        "notes": "Phone shows '已讀 12' with no replies; 迷友 fades see-through."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m08",
+      "zh": "小確幸",
+      "py": "xiǎo què xìng",
+      "tag": "life",
+      "emotion": "happy",
+      "color": "#ffc6ff",
+      "gloss": "\"Small, certain happiness\": a tiny everyday joy",
+      "chars": [
+        {
+          "c": "小",
+          "py": "xiǎo",
+          "meaning": "small"
+        },
+        {
+          "c": "確",
+          "py": "què",
+          "meaning": "certain, sure"
+        },
+        {
+          "c": "幸",
+          "py": "xìng",
+          "meaning": "happiness (幸福)"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這個詞來自日本作家村上春樹的散文。",
+          "py": "Zhège cí láizì Rìběn zuòjiā Cūnshàng Chūnshù de sǎnwén.",
+          "en": "The word comes from essays by Japanese writer Haruki Murakami."
+        },
+        {
+          "zh": "翻成中文以後，在台灣變得超流行。",
+          "py": "Fān chéng Zhōngwén yǐhòu, zài Táiwān biàn de chāo liúxíng.",
+          "en": "After it was translated into Chinese, it became hugely popular in Taiwan."
+        },
+        {
+          "zh": "意思是生活裡小小的、確定的幸福。",
+          "py": "Yìsi shì shēnghuó lǐ xiǎoxiǎo de, quèdìng de xìngfú.",
+          "en": "It means the small, sure happiness in daily life."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "你今天開心嗎？",
+          "py": "Nǐ jīntiān kāixīn ma?",
+          "en": "Are you happy today?"
+        },
+        {
+          "speaker": "B",
+          "zh": "超商第二杯半價，好小確幸！",
+          "py": "Chāoshāng dì èr bēi bàn jià, hǎo xiǎo què xìng!",
+          "en": "Second drink half price at the convenience store. Little joys!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你今天早餐吃什麼？",
+          "py": "Nǐ jīntiān zǎocān chī shénme?",
+          "en": "What did you have for breakfast?"
+        },
+        "chips": [
+          {
+            "zh": "蛋餅和奶茶！",
+            "py": "Dànbǐng hé nǎichá!",
+            "en": "Egg crepe and milk tea!"
+          },
+          {
+            "zh": "沒吃…",
+            "py": "Méi chī…",
+            "en": "Nothing…"
+          }
+        ],
+        "drop": {
+          "zh": "早餐店老闆多給我一個荷包蛋，小確幸！",
+          "py": "Zǎocān diàn lǎobǎn duō gěi wǒ yí ge hébāodàn, xiǎo què xìng!",
+          "en": "The breakfast shop owner gave me an extra fried egg. Little joys!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "下雨天，你一走到站牌，公車剛好來了！",
+          "py": "Xià yǔ tiān, nǐ yì zǒu dào zhànpái, gōngchē gānghǎo lái le!",
+          "en": "On a rainy day, the bus arrives just as you reach the stop!"
+        },
+        "options": [
+          {
+            "zh": "太好了，這就是小確幸！",
+            "py": "Tài hǎo le, zhè jiù shì xiǎo què xìng!",
+            "en": "Great, that's a little joy!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "我中了一千萬，好小確幸。",
+            "py": "Wǒ zhòng le yìqiān wàn, hǎo xiǎo què xìng.",
+            "en": "I won ten million, such a little joy.",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好幸運！",
+            "py": "Hǎo xìngyùn!",
+            "en": "So lucky!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m08_BubbleTea",
+          "Prop_m08_Sparkles"
+        ],
+        "buddy_anim": "Anim_Robot_Happy",
+        "notes": "Bubble tea cup with sparkles."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m09",
+      "zh": "嚇到吃手手",
+      "py": "xià dào chī shǒushǒu",
+      "tag": "cute",
+      "emotion": "shocked",
+      "color": "#7dff9b",
+      "gloss": "\"So scared I'm sucking my hands\": cute way to say \"that shocked me\"",
+      "chars": [
+        {
+          "c": "嚇",
+          "py": "xià",
+          "meaning": "to scare"
+        },
+        {
+          "c": "到",
+          "py": "dào",
+          "meaning": "so much that"
+        },
+        {
+          "c": "吃",
+          "py": "chī",
+          "meaning": "to eat"
+        },
+        {
+          "c": "手",
+          "py": "shǒu",
+          "meaning": "hand"
+        },
+        {
+          "c": "手",
+          "py": "shǒu",
+          "meaning": "doubled: cute \"handies\""
+        }
+      ],
+      "origin": [
+        {
+          "zh": "小寶寶害怕的時候，常常會吃自己的手。",
+          "py": "Xiǎo bǎobao hàipà de shíhou, chángcháng huì chī zìjǐ de shǒu.",
+          "en": "When babies are scared, they often suck their hands."
+        },
+        {
+          "zh": "台灣網友用這個畫面說「我嚇到了」。",
+          "py": "Táiwān wǎngyǒu yòng zhège huàmiàn shuō \"wǒ xià dào le\".",
+          "en": "Taiwanese netizens use that picture to say \"that scared me\"."
+        },
+        {
+          "zh": "「手手」是疊字，聽起來更可愛。",
+          "py": "\"Shǒushǒu\" shì diézì, tīng qǐlái gèng kě'ài.",
+          "en": "手手 is a doubled word, so it sounds even cuter."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "剛剛宿舍停電了！",
+          "py": "Gānggāng sùshè tíngdiàn le!",
+          "en": "The dorm just had a blackout!"
+        },
+        {
+          "speaker": "B",
+          "zh": "我嚇到吃手手！",
+          "py": "Wǒ xià dào chī shǒushǒu!",
+          "en": "That scared me so much!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你怕不怕看恐怖片？",
+          "py": "Nǐ pà bú pà kàn kǒngbù piàn?",
+          "en": "Are you scared of horror movies?"
+        },
+        "chips": [
+          {
+            "zh": "不怕！",
+            "py": "Bú pà!",
+            "en": "Not scared!"
+          },
+          {
+            "zh": "很怕…",
+            "py": "Hěn pà…",
+            "en": "Very scared…"
+          }
+        ],
+        "drop": {
+          "zh": "昨天打雷，我的螢幕突然黑掉，我嚇到吃手手！",
+          "py": "Zuótiān dǎléi, wǒ de yíngmù túrán hēi diào, wǒ xià dào chī shǒushǒu!",
+          "en": "Yesterday it thundered and my screen suddenly went black. I was so scared!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "你知道嗎？剛剛有一隻蟑螂飛過你的頭！",
+          "py": "Nǐ zhīdào ma? Gānggāng yǒu yì zhī zhāngláng fēi guò nǐ de tóu!",
+          "en": "Guess what? A cockroach just flew over your head!"
+        },
+        "options": [
+          {
+            "zh": "蛤？！我嚇到吃手手！",
+            "py": "Há?! Wǒ xià dào chī shǒushǒu!",
+            "en": "What?! That scared me so much!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "我好餓，我要吃手手。",
+            "py": "Wǒ hǎo è, wǒ yào chī shǒushǒu.",
+            "en": "I'm hungry, I want to eat my hands.",
+            "vibe": "misused"
+          },
+          {
+            "zh": "真的嗎？好噁心。",
+            "py": "Zhēn de ma? Hǎo ěxīn.",
+            "en": "Really? Gross.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m09_ExclamationMarks"
+        ],
+        "buddy_anim": "Anim_Robot_HandsToMouth",
+        "notes": "迷友 jumps, hands to mouth, '!!' above."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m10",
+      "zh": "啾咪",
+      "py": "jiū mī",
+      "tag": "cute",
+      "emotion": "happy",
+      "color": "#ff8fd8",
+      "gloss": "\"Chu~ wink\": playful ending that makes a line cute or \"just kidding\"",
+      "chars": [
+        {
+          "c": "啾",
+          "py": "jiū",
+          "meaning": "the sound of a kiss, \"chu\""
+        },
+        {
+          "c": "咪",
+          "py": "mī",
+          "meaning": "a cute sound"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「啾」是親親的聲音，「咪」是可愛的聲音。",
+          "py": "\"Jiū\" shì qīnqīn de shēngyīn, \"mī\" shì kě'ài de shēngyīn.",
+          "en": "啾 is a kiss sound, 咪 is a cute sound."
+        },
+        {
+          "zh": "台灣人常在句子最後加「啾咪」，再眨眨眼。",
+          "py": "Táiwān rén cháng zài jùzi zuìhòu jiā \"jiū mī\", zài zhǎzhǎ yǎn.",
+          "en": "Taiwanese people often add 啾咪 at the end of a sentence, with a wink."
+        },
+        {
+          "zh": "這樣聽起來比較可愛，也像在開玩笑。",
+          "py": "Zhèyàng tīng qǐlái bǐjiào kě'ài, yě xiàng zài kāi wánxiào.",
+          "en": "It sounds cuter, a bit like you're joking."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "你又遲到了！",
+          "py": "Nǐ yòu chídào le!",
+          "en": "You're late again!"
+        },
+        {
+          "speaker": "B",
+          "zh": "下次不會了，啾咪～",
+          "py": "Xià cì bú huì le, jiū mī~",
+          "en": "Won't happen again, chu~"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你明天可以幫我一個忙嗎？",
+          "py": "Nǐ míngtiān kěyǐ bāng wǒ yí ge máng ma?",
+          "en": "Can you do me a favour tomorrow?"
+        },
+        "chips": [
+          {
+            "zh": "可以啊！",
+            "py": "Kěyǐ a!",
+            "en": "Sure!"
+          },
+          {
+            "zh": "看情況。",
+            "py": "Kàn qíngkuàng.",
+            "en": "Depends."
+          }
+        ],
+        "drop": {
+          "zh": "那明天幫我買一杯珍奶，好不好？啾咪～",
+          "py": "Nà míngtiān bāng wǒ mǎi yì bēi zhēnnǎi, hǎo bù hǎo? Jiū mī~",
+          "en": "Then buy me a bubble tea tomorrow, OK? Chu~"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "你借我的雨傘，什麼時候還我？",
+          "py": "Nǐ jiè wǒ de yǔsǎn, shénme shíhou huán wǒ?",
+          "en": "When are you giving back the umbrella you borrowed?"
+        },
+        "options": [
+          {
+            "zh": "明天一定還你，啾咪～",
+            "py": "Míngtiān yídìng huán nǐ, jiū mī~",
+            "en": "I'll definitely return it tomorrow, chu~",
+            "vibe": "natural"
+          },
+          {
+            "zh": "啾咪，我的雨傘壞了，我很生氣。",
+            "py": "Jiū mī, wǒ de yǔsǎn huài le, wǒ hěn shēngqì.",
+            "en": "啾咪, my umbrella broke and I'm angry.",
+            "vibe": "misused"
+          },
+          {
+            "zh": "明天還你。",
+            "py": "Míngtiān huán nǐ.",
+            "en": "I'll return it tomorrow.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m10_Hearts"
+        ],
+        "buddy_anim": "Anim_Robot_Wink",
+        "notes": "Hearts float; visor winks."
+      },
+      "status": "draft",
+      "leader_notes": "From prototype. Leader: verify origin, find a reference image."
+    },
+    {
+      "id": "m11",
+      "zh": "喔是喔，真的假的 5555",
+      "py": "ō shì ō, zhēn de jiǎ de 5555",
+      "tag": "react",
+      "emotion": "smug",
+      "color": "#f7ff3c",
+      "gloss": "A lazy, fake-excited reply: \"Oh really? For real? lol\" when you actually don't care",
+      "chars": [
+        {
+          "c": "喔",
+          "py": "ō",
+          "meaning": "oh"
+        },
+        {
+          "c": "是",
+          "py": "shì",
+          "meaning": "is (it)"
+        },
+        {
+          "c": "喔",
+          "py": "ō",
+          "meaning": "oh"
+        },
+        {
+          "c": "真的假的",
+          "py": "zhēn de jiǎ de",
+          "meaning": "real or fake = for real?"
+        },
+        {
+          "c": "5555",
+          "py": "wǔ wǔ wǔ wǔ",
+          "meaning": "fake laughter here (LEADER: confirm; 555 can also mean 嗚嗚 crying)"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「喔是喔」是很敷衍的回答，意思是「喔，這樣啊」。",
+          "py": "\"Ō shì ō\" shì hěn fūyǎn de huídá, yìsi shì \"ō, zhèyàng a\".",
+          "en": "喔是喔 is a lazy reply meaning \"oh, I see\"."
+        },
+        {
+          "zh": "再加上「真的假的」和一串 5555，聽起來很誇張，其實一點都不在乎。",
+          "py": "Zài jiā shàng \"zhēn de jiǎ de\" hé yí chuàn 5555, tīng qǐlái hěn kuāzhāng, qíshí yìdiǎn dōu bú zàihū.",
+          "en": "Add 真的假的 and a string of 5555: it sounds dramatic, but you don't care at all."
+        },
+        {
+          "zh": "這張圖在台灣網路上常常被拿來回訊息。",
+          "py": "Zhè zhāng tú zài Táiwān wǎnglù shàng chángcháng bèi ná lái huí xùnxí.",
+          "en": "People in Taiwan often reply to messages with this picture."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我今天早餐吃了蛋餅。",
+          "py": "Wǒ jīntiān zǎocān chī le dànbǐng.",
+          "en": "I had an egg crepe for breakfast today."
+        },
+        {
+          "speaker": "B",
+          "zh": "喔是喔，真的假的 5555。",
+          "py": "Ō shì ō, zhēn de jiǎ de 5555.",
+          "en": "Oh really? For real? lol."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你有沒有朋友很愛炫耀？",
+          "py": "Nǐ yǒu méiyǒu péngyǒu hěn ài xuànyào?",
+          "en": "Do you have a friend who loves to show off?"
+        },
+        "chips": [
+          {
+            "zh": "有！很多！",
+            "py": "Yǒu! Hěn duō!",
+            "en": "Yes! Lots!"
+          },
+          {
+            "zh": "好像沒有。",
+            "py": "Hǎoxiàng méiyǒu.",
+            "en": "I don't think so."
+          }
+        ],
+        "drop": {
+          "zh": "我同學一直說他的新手機很貴…喔是喔，真的假的 5555。",
+          "py": "Wǒ tóngxué yìzhí shuō tā de xīn shǒujī hěn guì… ō shì ō, zhēn de jiǎ de 5555.",
+          "en": "My classmate keeps saying his new phone was expensive… oh really, for real, lol."
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我跟你說，我昨天在夢裡考了一百分！",
+          "py": "Wǒ gēn nǐ shuō, wǒ zuótiān zài mèng lǐ kǎo le yìbǎi fēn!",
+          "en": "Guess what, I got 100 on a test in my dream last night!"
+        },
+        "options": [
+          {
+            "zh": "喔是喔，真的假的 5555。",
+            "py": "Ō shì ō, zhēn de jiǎ de 5555.",
+            "en": "Oh really? For real? lol.",
+            "vibe": "natural"
+          },
+          {
+            "zh": "喔是喔！太感動了，我哭了。",
+            "py": "Ō shì ō! Tài gǎndòng le, wǒ kū le.",
+            "en": "Oh really! I'm so moved, I'm crying.",
+            "vibe": "misused"
+          },
+          {
+            "zh": "哇，好厲害！",
+            "py": "Wa, hǎo lìhai!",
+            "en": "Wow, impressive!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m11_o_shi_o.png"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m11_Floating5555"
+        ],
+        "buddy_anim": "Anim_Robot_DismissWave",
+        "notes": "迷友 waves a hand lazily with a bored face; '5555' floats up like bubbles."
+      },
+      "status": "draft",
+      "leader_notes": "New from leader's images. Confirm what 5555 means in this meme."
+    },
+    {
+      "id": "m12",
+      "zh": "真的假的啊！！",
+      "py": "zhēn de jiǎ de a!!",
+      "tag": "react",
+      "emotion": "shocked",
+      "color": "#caffbf",
+      "gloss": "Genuinely shocked \"For real?! No way!\"",
+      "chars": [
+        {
+          "c": "真",
+          "py": "zhēn",
+          "meaning": "real"
+        },
+        {
+          "c": "的",
+          "py": "de",
+          "meaning": "(particle)"
+        },
+        {
+          "c": "假",
+          "py": "jiǎ",
+          "meaning": "fake"
+        },
+        {
+          "c": "的",
+          "py": "de",
+          "meaning": "(particle)"
+        },
+        {
+          "c": "啊",
+          "py": "a",
+          "meaning": "adds emotion"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「真的假的」意思是：這是真的嗎？",
+          "py": "\"Zhēn de jiǎ de\" yìsi shì: zhè shì zhēn de ma?",
+          "en": "真的假的 means: is this real?"
+        },
+        {
+          "zh": "台灣人聽到驚人的消息，常常第一句就說它。",
+          "py": "Táiwān rén tīngdào jīngrén de xiāoxi, chángcháng dì yī jù jiù shuō tā.",
+          "en": "When Taiwanese hear shocking news, it's often the first thing they say."
+        },
+        {
+          "zh": "配上嚇到的貓咪，就變成超紅的迷因圖。",
+          "py": "Pèi shàng xià dào de māomī, jiù biànchéng chāo hóng de míyīn tú.",
+          "en": "Put it on a shocked cat and it becomes a super popular meme."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "學校餐廳要開麻辣鍋了！",
+          "py": "Xuéxiào cāntīng yào kāi málà guō le!",
+          "en": "The cafeteria is adding spicy hotpot!"
+        },
+        {
+          "speaker": "B",
+          "zh": "真的假的啊！！",
+          "py": "Zhēn de jiǎ de a!!",
+          "en": "For real?!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你有看今天的新聞嗎？",
+          "py": "Nǐ yǒu kàn jīntiān de xīnwén ma?",
+          "en": "Did you see today's news?"
+        },
+        "chips": [
+          {
+            "zh": "沒有，怎麼了？",
+            "py": "Méiyǒu, zěnme le?",
+            "en": "No, what happened?"
+          },
+          {
+            "zh": "有一點。",
+            "py": "Yǒu yìdiǎn.",
+            "en": "A bit."
+          }
+        ],
+        "drop": {
+          "zh": "聽說下禮拜颱風要來，可能放颱風假！真的假的啊！",
+          "py": "Tīngshuō xià lǐbài táifēng yào lái, kěnéng fàng táifēng jià! Zhēn de jiǎ de a!",
+          "en": "I heard a typhoon is coming next week, we might get a typhoon day off! For real?!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我剛剛在超商抽到一年免費咖啡！",
+          "py": "Wǒ gānggāng zài chāoshāng chōu dào yì nián miǎnfèi kāfēi!",
+          "en": "I just won a year of free coffee at the convenience store!"
+        },
+        "options": [
+          {
+            "zh": "真的假的啊！！好好喔！",
+            "py": "Zhēn de jiǎ de a!! Hǎo hǎo o!",
+            "en": "For real?! Lucky you!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "真的假的？你是假的嗎？",
+            "py": "Zhēn de jiǎ de? Nǐ shì jiǎ de ma?",
+            "en": "Real or fake? Are you fake?",
+            "vibe": "misused"
+          },
+          {
+            "zh": "恭喜你！",
+            "py": "Gōngxǐ nǐ!",
+            "en": "Congratulations!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m12_zhen_de_jia_de_cat.png"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m12_QuestionMarks"
+        ],
+        "buddy_anim": "Anim_Robot_Shocked",
+        "notes": "Big floating '?!' marks; 迷友 jumps back with round eyes."
+      },
+      "status": "draft",
+      "leader_notes": ""
+    },
+    {
+      "id": "m13",
+      "zh": "漂亮寶貝不幹了",
+      "py": "piàoliang bǎobèi bù gàn le",
+      "tag": "life",
+      "emotion": "smug",
+      "color": "#ff8fd8",
+      "gloss": "\"Pretty baby quits! Bye~\": a cute, confident way to say \"I quit / I'm done\"",
+      "chars": [
+        {
+          "c": "漂亮",
+          "py": "piàoliang",
+          "meaning": "pretty"
+        },
+        {
+          "c": "寶貝",
+          "py": "bǎobèi",
+          "meaning": "baby, darling"
+        },
+        {
+          "c": "不",
+          "py": "bù",
+          "meaning": "not"
+        },
+        {
+          "c": "幹",
+          "py": "gàn",
+          "meaning": "to do (work). Careful: alone, 幹 is also a swear word"
+        },
+        {
+          "c": "了",
+          "py": "le",
+          "meaning": "change: anymore"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這張迷因圖裡，一個可愛的角色拖著行李箱，離開著火的辦公室。",
+          "py": "Zhè zhāng míyīn tú lǐ, yí ge kě'ài de jiǎosè tuō zhe xínglixiāng, líkāi zháohuǒ de bàngōngshì.",
+          "en": "In this meme, a cute character pulls a suitcase out of an office on fire."
+        },
+        {
+          "zh": "「不幹了」就是「我不做了、我要辭職」。",
+          "py": "\"Bù gàn le\" jiù shì \"wǒ bú zuò le, wǒ yào cízhí\".",
+          "en": "不幹了 means \"I won't do it anymore, I quit\"."
+        },
+        {
+          "zh": "加上「漂亮寶貝」，辭職也變得很可愛、很有自信。",
+          "py": "Jiā shàng \"piàoliang bǎobèi\", cízhí yě biàn de hěn kě'ài, hěn yǒu zìxìn.",
+          "en": "Add 漂亮寶貝 and quitting sounds cute and confident."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "老闆又叫你加班？",
+          "py": "Lǎobǎn yòu jiào nǐ jiābān?",
+          "en": "The boss made you work overtime again?"
+        },
+        {
+          "speaker": "B",
+          "zh": "漂亮寶貝不幹了，掰掰～",
+          "py": "Piàoliang bǎobèi bù gàn le, bāibāi~",
+          "en": "Pretty baby quits, bye-bye~"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你打工累不累？",
+          "py": "Nǐ dǎgōng lèi bú lèi?",
+          "en": "Is your part-time job tiring?"
+        },
+        "chips": [
+          {
+            "zh": "超累！",
+            "py": "Chāo lèi!",
+            "en": "Super tiring!"
+          },
+          {
+            "zh": "還可以。",
+            "py": "Hái kěyǐ.",
+            "en": "It's OK."
+          }
+        ],
+        "drop": {
+          "zh": "我今天幫大家修了二十台電腦…漂亮寶貝不幹了！",
+          "py": "Wǒ jīntiān bāng dàjiā xiū le èrshí tái diànnǎo… piàoliang bǎobèi bù gàn le!",
+          "en": "I fixed twenty computers for people today… pretty baby quits!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "老闆說，週末也要來上班。",
+          "py": "Lǎobǎn shuō, zhōumò yě yào lái shàngbān.",
+          "en": "The boss says you have to work on the weekend too."
+        },
+        "options": [
+          {
+            "zh": "什麼？漂亮寶貝不幹了，掰～",
+            "py": "Shénme? Piàoliang bǎobèi bù gàn le, bāi~",
+            "en": "What? Pretty baby quits, bye~",
+            "vibe": "natural"
+          },
+          {
+            "zh": "漂亮寶貝不幹了，我好想上班！",
+            "py": "Piàoliang bǎobèi bù gàn le, wǒ hǎo xiǎng shàngbān!",
+            "en": "Pretty baby quits, I really want to go to work!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好吧，我會去。",
+            "py": "Hǎo ba, wǒ huì qù.",
+            "en": "Fine, I'll go.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m13_piao_liang_bao_bei.png"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m13_Suitcase",
+          "Prop_m13_FireFX"
+        ],
+        "buddy_anim": "Anim_Robot_WalkAway",
+        "notes": "迷友 grabs a suitcase and struts off while small neon flames flicker behind. Pair with mood 'glitch'."
+      },
+      "status": "draft",
+      "leader_notes": "Reference image shows a licensed character: redraw with our own robot for the game."
+    },
+    {
+      "id": "m14",
+      "zh": "就是我",
+      "py": "jiù shì wǒ",
+      "tag": "react",
+      "emotion": "happy",
+      "color": "#ffd166",
+      "gloss": "\"That's me\": admitting it's you, or \"this is so me\" (proud or tearful)",
+      "chars": [
+        {
+          "c": "就",
+          "py": "jiù",
+          "meaning": "exactly"
+        },
+        {
+          "c": "是",
+          "py": "shì",
+          "meaning": "is"
+        },
+        {
+          "c": "我",
+          "py": "wǒ",
+          "meaning": "me"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "網友在卡通截圖上加了「就是我」的字幕。",
+          "py": "Wǎngyǒu zài kǎtōng jiétú shàng jiā le \"jiù shì wǒ\" de zìmù.",
+          "en": "Netizens added the subtitle 就是我 to a cartoon screenshot."
+        },
+        {
+          "zh": "角色一邊哭一邊很驕傲，表情超好笑。",
+          "py": "Jiǎosè yìbiān kū yìbiān hěn jiāo'ào, biǎoqíng chāo hǎoxiào.",
+          "en": "The character is crying and proud at the same time, a hilarious face."
+        },
+        {
+          "zh": "看到很像自己的事，或承認是自己做的，就說「就是我」。",
+          "py": "Kàndào hěn xiàng zìjǐ de shì, huò chéngrèn shì zìjǐ zuò de, jiù shuō \"jiù shì wǒ\".",
+          "en": "When something is so you, or you admit you did it, say 就是我."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "誰把最後一塊蛋糕吃掉了？",
+          "py": "Shéi bǎ zuìhòu yí kuài dàngāo chī diào le?",
+          "en": "Who ate the last piece of cake?"
+        },
+        {
+          "speaker": "B",
+          "zh": "…就是我。",
+          "py": "…Jiù shì wǒ.",
+          "en": "…That was me."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你是早起的人，還是晚睡的人？",
+          "py": "Nǐ shì zǎo qǐ de rén, háishi wǎn shuì de rén?",
+          "en": "Are you an early riser or a night owl?"
+        },
+        "chips": [
+          {
+            "zh": "早起的人！",
+            "py": "Zǎo qǐ de rén!",
+            "en": "Early riser!"
+          },
+          {
+            "zh": "晚睡的人…",
+            "py": "Wǎn shuì de rén…",
+            "en": "Night owl…"
+          }
+        ],
+        "drop": {
+          "zh": "每天都說要早睡，結果三點還在滑手機…就是我。",
+          "py": "Měi tiān dōu shuō yào zǎo shuì, jiéguǒ sān diǎn hái zài huá shǒujī… jiù shì wǒ.",
+          "en": "Says \"early night\" every day, still scrolling at 3am… that's me."
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "班上最後一個交報告的人是誰？",
+          "py": "Bān shàng zuìhòu yí ge jiāo bàogào de rén shì shéi?",
+          "en": "Who was the last person in class to hand in the report?"
+        },
+        "options": [
+          {
+            "zh": "…就是我。",
+            "py": "…Jiù shì wǒ.",
+            "en": "…That's me.",
+            "vibe": "natural"
+          },
+          {
+            "zh": "就是我！我第一個交的！",
+            "py": "Jiù shì wǒ! Wǒ dì yī ge jiāo de!",
+            "en": "That's me! I handed it in first!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "我不知道欸。",
+            "py": "Wǒ bù zhīdào ei.",
+            "en": "I don't know.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m14_jiu_shi_wo.png"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m14_Spotlight"
+        ],
+        "buddy_anim": "Anim_Robot_ProudCry",
+        "notes": "Spotlight drops on 迷友; visor shows teary eyes with a proud wobbly smile."
+      },
+      "status": "draft",
+      "leader_notes": "Reference image is from a licensed cartoon: redraw with our own robot for the game."
+    },
+    {
+      "id": "m15",
+      "zh": "啊你是在衝三小",
+      "py": "a nǐ shì zài chōng sān xiǎo",
+      "tag": "sound",
+      "emotion": "angry",
+      "color": "#ff7a45",
+      "gloss": "\"What the heck are you doing?!\" (rude, from Taiwanese Hokkien; close friends only)",
+      "chars": [
+        {
+          "c": "啊",
+          "py": "a",
+          "meaning": "filler, like \"uh\""
+        },
+        {
+          "c": "你",
+          "py": "nǐ",
+          "meaning": "you"
+        },
+        {
+          "c": "是在",
+          "py": "shì zài",
+          "meaning": "are doing"
+        },
+        {
+          "c": "衝",
+          "py": "chōng",
+          "meaning": "from Hokkien: to do"
+        },
+        {
+          "c": "三小",
+          "py": "sān xiǎo",
+          "meaning": "sounds like Hokkien 啥潲 \"what the hell\" (rude)"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「三小」來自台語，意思像「什麼鬼」，有點粗魯。",
+          "py": "\"Sān xiǎo\" láizì Táiyǔ, yìsi xiàng \"shénme guǐ\", yǒudiǎn cūlǔ.",
+          "en": "三小 comes from Taiwanese Hokkien and means something like \"what the hell\". It's a bit rude."
+        },
+        {
+          "zh": "「衝」在這句話裡是「做」的意思。",
+          "py": "\"Chōng\" zài zhè jù huà lǐ shì \"zuò\" de yìsi.",
+          "en": "In this phrase, 衝 means \"to do\"."
+        },
+        {
+          "zh": "只能跟很熟的朋友說，不要跟老師說喔！",
+          "py": "Zhǐ néng gēn hěn shú de péngyǒu shuō, bú yào gēn lǎoshī shuō o!",
+          "en": "Only say it to close friends, never to a teacher!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我把整瓶辣椒醬倒進咖啡裡。",
+          "py": "Wǒ bǎ zhěng píng làjiāo jiàng dào jìn kāfēi lǐ.",
+          "en": "I poured a whole bottle of chili sauce into my coffee."
+        },
+        {
+          "speaker": "B",
+          "zh": "啊你是在衝三小？",
+          "py": "A nǐ shì zài chōng sān xiǎo?",
+          "en": "What the heck are you doing?"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你室友今天在做什麼？",
+          "py": "Nǐ shìyǒu jīntiān zài zuò shénme?",
+          "en": "What's your roommate up to today?"
+        },
+        "chips": [
+          {
+            "zh": "在打電動。",
+            "py": "Zài dǎ diàndòng.",
+            "en": "Playing video games."
+          },
+          {
+            "zh": "不知道欸。",
+            "py": "Bù zhīdào ei.",
+            "en": "No idea."
+          }
+        ],
+        "drop": {
+          "zh": "我室友半夜在房間練跳舞，地板一直響…啊你是在衝三小？",
+          "py": "Wǒ shìyǒu bànyè zài fángjiān liàn tiàowǔ, dìbǎn yìzhí xiǎng… a nǐ shì zài chōng sān xiǎo?",
+          "en": "My roommate practises dancing at midnight and the floor keeps banging… what the heck?"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我剛剛用吹風機烤吐司。",
+          "py": "Wǒ gānggāng yòng chuīfēngjī kǎo tǔsī.",
+          "en": "I just toasted bread with a hair dryer."
+        },
+        "options": [
+          {
+            "zh": "啊你是在衝三小？",
+            "py": "A nǐ shì zài chōng sān xiǎo?",
+            "en": "What the heck are you doing?",
+            "vibe": "natural"
+          },
+          {
+            "zh": "老師好，你是在衝三小？",
+            "py": "Lǎoshī hǎo, nǐ shì zài chōng sān xiǎo?",
+            "en": "Hello teacher, what the heck are you doing?",
+            "vibe": "awkward"
+          },
+          {
+            "zh": "這樣很危險喔。",
+            "py": "Zhèyàng hěn wéixiǎn o.",
+            "en": "That's dangerous.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m15_chong_san_xiao.png"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m15_AngryMarks"
+        ],
+        "buddy_anim": "Anim_Robot_Angry",
+        "notes": "Red anger marks pop above 迷友; visor turns red; arms thrown up."
+      },
+      "status": "draft",
+      "leader_notes": "Mildly vulgar. Leader decides whether to keep it; if kept, 迷友 must always warn it's for close friends only. Reference image is from a licensed cartoon: redraw."
+    }
+  ]
+}
