@@ -202,11 +202,13 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 ### Programmer A — AI & chat
 1. Chat UI: each bubble shows **Chinese / pinyin / English** (with buttons to hide pinyin or English).
 2. Meme card in chat (image + Chinese + pinyin + "Break it down" button).
+   Load the image with `ContentLoader.LoadImage(meme.images[0], …)`. If a meme has no image yet, show a text-only card.
 3. **Meme Lab** with 3 steps, all from `memes.json`:
    - 拆字 characters (tap a tile → show pinyin + meaning)
    - 出處 origin (lines one by one)
    - 怎麼用 usage (A/B example)
 4. Player reply: tap a reply option, send a meme sticker, or type freely.
+   The **sticker panel** works like stickers/GIFs in LINE or Messenger: a grid of meme images the player has **learned** (tap to send).
 5. Game flow: `chat` → `drop_meme` → Meme Lab → practice → `vibe_check` → next meme.
 6. Save each conversation to a text file in `Logs-Transcripts/` (for the leader).
 7. Debug panel in game that shows the last AI JSON (the teacher will love it).
@@ -226,6 +228,20 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 
 **Big milestone (end of week 2): one meme works from start to end** — chat → Meme Lab → vibe check → the room reacts. Placeholders are OK.
 
+### Later (stretch goal): room decor — do NOT start before the main game works
+Idea: 迷友 can also **add or remove decor items** in the room (a reward when the player uses a meme well, or an item disappears when friendship drops), so every player's room looks different.
+- Planned action (not in the contract yet):
+  ```json
+  { "type": "decor", "value": "add",    "item": "plant" }
+  { "type": "decor", "value": "remove", "item": "plant" }
+  ```
+- Draft item list (the leader decides the final list): `plant, bubble_tea_cup, scooter_helmet, night_market_lantern, cat_plush, gaming_chair, typhoon_snacks, mahjong_set`
+- Order of work, only after the big milestone is done:
+  1. Leader adds `decor` + the item list to `actions_contract.json`, `buddy_tool.json` and `persona.md`.
+  2. Visual B makes the models (`Decor_<item>`, e.g. `Decor_plant`).
+  3. Programmer B adds an `onDecor` event in `ActionDispatcher` and shows/hides the items in the room.
+- Until step 1 is done, `ActionDispatcher` skips any `decor` action (unknown type). That is expected.
+
 ---
 
 ## 8. Hand-off: the leader tests the real AI
@@ -242,6 +258,10 @@ When the game is playable with sample replies, the leader tests it with their ow
 ---
 
 ## 9. Daily Git workflow
+
+**How new memes reach the game:** the repo is **private**, so the game cannot download from GitHub by itself.
+The leader pushes changes to `Content/` → programmers run `git pull` → right-click `ContentLoader` → **Reload content**. No rebuild needed.
+
 
 ```
 git pull                                 # 1. get the newest work (and the leader's content)
