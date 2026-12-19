@@ -32,7 +32,7 @@ The visual team sends files in Google Drive `/Handoff/`. **Programmer B** puts t
 ## 3. Golden rules (for people AND for Claude)
 
 1. **Do not edit `Assets/StreamingAssets/Content/`.** It belongs to the leader. If you need a change, ask the leader.
-2. **Never commit the API key.** It lives only in `LocalConfig/claude_config.json`, which git ignores. Never paste it into code, chat or screenshots.
+2. **Each person uses their own Claude account.** The game talks to Claude through **Claude Code** on your computer, signed in with your account. Never share your login. We do not use API keys.
 3. **Use the exact names** from `Content/actions_contract.json` and `Docs/ASSET_CONTRACT.md` (emotions, moods, room spots, prop names).
 4. **Never crash on bad AI data.** If the AI sends an unknown action or value, skip it and write a log line. (`ActionDispatcher` already does this.)
 5. **Meme facts come from `memes.json`, not from the AI.** The Meme Lab (characters, origin, usage) reads `memes.json` directly.
@@ -74,14 +74,36 @@ com.unity.nuget.newtonsoft-json
 ```
 (All our scripts use Newtonsoft JSON. Unity's own JsonUtility cannot read Claude's answer.)
 
-### Step 5 · Add your API key (every computer)
-1. Go to the `LocalConfig/` folder (next to `Assets/`).
-2. Copy `claude_config.example.json` and rename the copy to `claude_config.json`.
-3. Open it and paste the key the leader gave you:
-   ```json
-   { "api_key": "PASTE-KEY", "model": "claude-haiku-5-5", "max_tokens": 1024 }
+### Step 5 · Install Claude Code and sign in (every computer that runs the game)
+The game does not use an API key. It runs **Claude Code** on your computer (`claude -p`), with **your own Claude account**.
+
+1. Install Claude Code with the **native installer** (official guide: https://code.claude.com/docs/en/setup):
+   - **Windows** (PowerShell):
+     ```
+     irm https://claude.ai/install.ps1 | iex
+     ```
+   - **Mac** (Terminal):
+     ```
+     curl -fsSL https://claude.ai/install.sh | bash
+     ```
+2. Open a **new** terminal and run:
    ```
-4. Check: `git status` must **not** show `claude_config.json`.
+   claude
+   ```
+   Log in with your Claude account. You need **Pro or higher**: the free Claude plan does not include Claude Code. Then type `/exit`.
+3. Test it (should print a short answer):
+   ```
+   claude -p "say hi"
+   ```
+4. Find where it is installed (you may need this path in Unity):
+   - Windows: `where claude`
+   - Mac: `which claude`
+
+Good to know:
+- Every reply from 迷友 counts toward **your** Claude usage limits.
+- One reply takes a few seconds (Claude Code starts each time). Show a "迷友 is typing…" animation.
+- Works in the Unity Editor and desktop builds (Windows/Mac/Linux), not on phones or WebGL.
+- This is for our own development and class demo, on our own computers. Don't ship the game to other people this way.
 
 ### Step 6 · Chinese font
 TextMeshPro's default font has no Chinese characters (you will see boxes □□□).
@@ -98,7 +120,8 @@ Goal: **talk to 迷友 from inside Unity and see the actions.** No real UI or ar
 1. Create a new scene called `AITest`.
 2. Create an empty GameObject called `AI`.
 3. Add these 4 components to it: `ContentLoader`, `ClaudeClient`, `ActionDispatcher`, `AITestHarness`.
-4. Press **Play**. The panel should say **"Content: 15 memes"**.
+4. Press **Play**. The panel should say **"Content: 15 memes"**, and the Console shows `[Claude] Using Claude Code at: …`.
+   If the path is wrong, paste the path from Step 5.4 into **Claude Path** on the `ClaudeClient` component.
 5. Try the 3 modes:
 
 | Mode | Meme id | Type this | You should see |
@@ -118,13 +141,13 @@ If it works: commit your test scene and tell the team in LINE. 🎉
 ```
 Player says something
    ↓
-ClaudeClient  → sends to Claude:
+ClaudeClient  → runs Claude Code on your computer (claude -p) and sends:
                  • system prompt = Content/persona.md + the meme list
                  • MODE (chat / drop_meme / vibe_check)
                  • GAME STATE (current meme, friendship, free spots…)
                  • what the player said
    ↓
-Claude must answer with the tool "buddy_turn" (schema: Content/buddy_tool.json)
+Claude must answer in the "buddy_turn" JSON format (schema: Content/buddy_tool.json)
    ↓
 BuddyTurn object: lines, drop_meme_id, vibe, tip, better, reply_options, actions, next_meme_id
    ↓
@@ -142,9 +165,8 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 | `Content/actions_contract.json` | Allowed emotions, actions, moods, room spots, modes | Everyone agrees |
 | `Scripts/Content/ContentLoader.cs` | Loads the 4 files above. Has **Reload content** | Programmer A |
 | `Scripts/Content/MemeData.cs` | C# classes for memes.json | Programmer A |
-| `Scripts/AI/ClaudeClient.cs` | Calls the Claude API, keeps short memory | Programmer A |
+| `Scripts/AI/ClaudeClient.cs` | Runs Claude Code (`claude -p`) with your account, keeps short memory | Programmer A |
 | `Scripts/AI/BuddyTurn.cs` | C# classes for Claude's answer | Programmer A |
-| `Scripts/AI/ClaudeConfig.cs` | Reads the API key file | Programmer A |
 | `Scripts/World/ActionDispatcher.cs` | Checks each action, then fires a UnityEvent | Programmer B |
 | `Scripts/Debug/AITestHarness.cs` | Simple on-screen test panel | Both |
 
@@ -218,10 +240,12 @@ git push -u origin feature/chat-bubbles
 
 | Problem | Fix |
 |---|---|
-| `Missing API key` | You skipped Step 5, or the file name is wrong. It must be `LocalConfig/claude_config.json`. |
-| `HTTP 401` | The key is wrong or was turned off. Ask the leader. |
-| `HTTP 400` | Read the message under it. Usually a broken request or a wrong model name. |
-| `HTTP 429` or `529` | Too many requests / the service is busy. Wait a few seconds and try again. |
+| `Claude Code was not found` | Do Step 5. Then paste the path from `where claude` / `which claude` into **Claude Path** on `ClaudeClient`. |
+| `Claude Code is not signed in` | Open a terminal, run `claude`, log in, `/exit`. Try again. |
+| `usage limit is reached` | Your Claude account hit its limit. Wait for the reset, or let the other programmer test. |
+| `took longer than 90s` | Claude was slow or busy. Try again. You can raise **Timeout Seconds** on `ClaudeClient`. |
+| `No structured answer` | Claude didn't follow the format this time. Try again; if it repeats, tell the leader (prompt may need fixing). |
+| Works in a terminal but not in Unity (Mac) | Unity doesn't see your terminal PATH. Set **Claude Path** to the full path from `which claude`. |
 | `Content not loaded yet` | `ContentLoader` is missing from the scene, or a JSON file is broken (see Console). |
 | Errors about `Newtonsoft` | You skipped Step 4. |
 | Chinese shows as □□□ | You skipped Step 6 (Chinese font). |
@@ -241,7 +265,8 @@ Open the repo folder with **Claude Code** (Claude reads this file automatically)
 
 ### Notes for Claude (AI assistant)
 - Follow the **Golden rules** in section 3. Do **not** edit files in `Assets/StreamingAssets/Content/` or `Docs/` unless the leader asks.
-- Never print, log, or commit the API key. Never move it out of `LocalConfig/`.
+- The game uses **Claude Code with each person's own account** (`claude -p` in `ClaudeClient`). Do not add API keys or switch to the HTTP API unless the leader asks.
+- Never log or commit anyone's Claude login files or tokens.
 - Use Newtonsoft JSON and the existing classes (`Meme`, `BuddyTurn`, `BuddyAction`) instead of new ones.
 - Keep code simple and commented in plain English — the team are students.
 - If a change needs a new action, emotion, mood or memes.json field, **stop and say the leader must update the contract first**.

@@ -1,6 +1,6 @@
 {
   "name": "buddy_turn",
-  "description": "Your whole turn as 迷友: what you say in the chat, and what happens in the 3D room. Always call this tool.",
+  "description": "Your whole turn as 迷友: what you say in the chat, and what happens in the 3D room. Always answer in this format.",
   "input_schema": {
     "type": "object",
     "properties": {

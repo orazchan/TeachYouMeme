@@ -26,8 +26,9 @@ Programmers: never edit `Content/` directly. Ask the leader, or open a PR (CODEO
 
 ```
 Player types / taps a reply
-   → ClaudeClient sends: persona.md + meme list (system) + MODE + GAME STATE + player text
-   → Claude must answer with the tool buddy_turn (lines with pinyin, vibe, actions, next meme)
+   → ClaudeClient runs Claude Code on this computer (claude -p, the player's own Claude account)
+     with persona.md + meme list (system prompt) + MODE + GAME STATE + player text
+   → Claude answers in the buddy_turn JSON format (lines with pinyin, vibe, actions, next meme)
    → Chat UI shows the lines   → ActionDispatcher runs the actions in the 3D room
 ```
 

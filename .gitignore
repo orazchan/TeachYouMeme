@@ -1,6 +1,3 @@
-# --- secrets: NEVER commit ---
-LocalConfig/claude_config.json
-
 # --- Unity ---
 /[Ll]ibrary/
 /[Tt]emp/
