@@ -158,7 +158,7 @@ ClaudeClient  → runs Claude Code on your computer (claude -p) and sends:
    ↓
 Claude must answer in the "buddy_turn" JSON format (schema: Content/buddy_tool.json)
    ↓
-BuddyTurn object: lines, drop_meme_id, vibe, tip, better, reply_options, actions, next_meme_id
+BuddyTurn object: lines (zh, py, en, note), drop_meme_id, vibe, tip, better, reply_options, actions, next_meme_id
    ↓
 Chat UI shows the lines          ActionDispatcher runs the actions one by one
                                   → events for the 3D room
@@ -201,6 +201,7 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 
 ### Programmer A — AI & chat
 1. Chat UI: each bubble shows **Chinese / pinyin / English** (with buttons to hide pinyin or English).
+   If a line has a `note` (迷友 explains its joke or pun), show it as a small hint under the line, e.g. a "?" the player can tap.
 2. Meme card in chat (image + Chinese + pinyin + "Break it down" button).
    Load the image with `ContentLoader.LoadImage(meme.images[0], …)`. If a meme has no image yet, show a text-only card.
 3. **Meme Lab** with 3 steps, all from `memes.json`:

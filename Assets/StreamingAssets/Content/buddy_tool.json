@@ -6,7 +6,7 @@
     "properties": {
       "lines": {
         "type": "array",
-        "description": "1-3 chat lines you send, in order.",
+        "description": "1-3 SHORT chat lines you send, in order (usually 1-2).",
         "items": {
           "type": "object",
           "properties": {
@@ -21,6 +21,10 @@
             "en": {
               "type": "string",
               "description": "short English gloss"
+            },
+            "note": {
+              "type": "string",
+              "description": "Only if this line has a joke, pun, sound-alike, slang or sarcasm: one short English sentence explaining it. Otherwise empty."
             }
           },
           "required": [
@@ -63,6 +67,10 @@
           "en": {
             "type": "string",
             "description": "short English gloss"
+          },
+          "note": {
+            "type": "string",
+            "description": "Only if this line has a joke, pun, sound-alike, slang or sarcasm: one short English sentence explaining it. Otherwise empty."
           }
         },
         "required": [

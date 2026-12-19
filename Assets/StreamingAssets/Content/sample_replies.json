@@ -3,14 +3,16 @@
   "chat": {
     "lines": [
       {
-        "zh": "哈哈，報告寫不完喔？",
-        "py": "Hāhā, bàogào xiě bù wán o?",
-        "en": "Haha, can't finish the report?"
+        "zh": "報告還沒寫完？",
+        "py": "Bàogào hái méi xiě wán?",
+        "en": "Report still not done?",
+        "note": ""
       },
       {
-        "zh": "我陪你，加油！",
-        "py": "Wǒ péi nǐ, jiāyóu!",
-        "en": "I'm with you, you got this!"
+        "zh": "你要芭比Q了啦～",
+        "py": "Nǐ yào bābǐ Q le la~",
+        "en": "You're toast~",
+        "note": "芭比Q sounds like 'BBQ': you're getting grilled, i.e. you're done for."
       }
     ],
     "vibe": "none",

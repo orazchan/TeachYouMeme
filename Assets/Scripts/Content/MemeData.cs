@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace TeachYouMeme.Content
 {
-    [Serializable] public class Line { public string zh; public string py; public string en; }
+    [Serializable] public class Line { public string zh; public string py; public string en; public string note; }   // note = joke explanation (from the AI), may be empty
     [Serializable] public class CharTile { public string c; public string py; public string meaning; }
     [Serializable] public class UsageLine : Line { public string speaker; }
     [Serializable] public class PracticeOption : Line { public string vibe; }   // natural | awkward | misused | no_meme
