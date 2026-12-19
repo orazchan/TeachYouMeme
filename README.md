@@ -18,7 +18,7 @@ Programmers: never edit `Content/` directly. Ask the leader, or open a PR (CODEO
 
 ## Start here
 
-- Programmers: [Docs/PROGRAMMERS_START_HERE.md](Docs/PROGRAMMERS_START_HERE.md)
+- Programmers: **[CLAUDE.md](CLAUDE.md)** (step-by-step setup and tasks; Claude Code reads it automatically)
 - Everyone: [Docs/WORKFLOW.md](Docs/WORKFLOW.md)
 - Visual team: [Docs/ASSET_CONTRACT.md](Docs/ASSET_CONTRACT.md)
 
