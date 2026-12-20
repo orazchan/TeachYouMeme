@@ -20,8 +20,8 @@ People can read it. Claude (Claude Code, or Claude in chat) also reads it, so it
 | Person | Owns | Does NOT touch |
 |---|---|---|
 | **Leader** (orazchan) | Everything in `Assets/StreamingAssets/Content/` (memes, AI personality, action list) and `Docs/` | Code, scenes |
-| **Programmer A** — AI & chat | `Assets/Scripts/AI/`, `Assets/Scripts/Content/`, chat UI, Meme Lab UI | 3D room, art |
-| **Programmer B** — 3D world | `Assets/Scripts/World/`, the main scene, importing art | Meme content |
+| **Programmer A** — AI, game flow & UI | `Assets/Scripts/AI/`, `Content/`, `Game/`, `UI/`, `Debug/` | 3D room, art |
+| **Programmer B** — 3D world | `Assets/Scripts/World/`, the main scene `Main.unity`, importing art | Meme content |
 | **Visual A** — robot | Robot model, faces, animations | — |
 | **Visual B** — room | Room, meme props, light looks | — |
 
@@ -143,6 +143,9 @@ Do it first with **Use Sample Replies = ON** (works for everyone). Then, on a co
 
 If it works: commit your test scene and tell the team in LINE. 🎉
 
+**Next: build the real game scene → [Docs/SCENE_SETUP.md](Docs/SCENE_SETUP.md)** (4 GameObjects, 13 components, ~15 minutes).
+After that the whole game runs with placeholders: chat → meme → Meme Lab → practice → vibe check → the room reacts.
+
 ---
 
 ## 6. How the code works
@@ -177,8 +180,20 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 | `Scripts/Content/MemeData.cs` | C# classes for memes.json | Programmer A |
 | `Scripts/AI/ClaudeClient.cs` | Runs Claude Code (`claude -p`) with your account, keeps short memory | Programmer A |
 | `Scripts/AI/BuddyTurn.cs` | C# classes for Claude's answer | Programmer A |
+| `Scripts/Game/GameFlow.cs` | The game loop: chat → drop meme → Meme Lab → practice → vibe check → next meme | Programmer A |
+| `Scripts/Game/GameState.cs` | Friendship, learned memes, stats; builds the GAME STATE sent to Claude | Programmer A |
+| `Scripts/Game/TranscriptLogger.cs` | Saves each conversation to `Logs-Transcripts/` | Programmer A |
+| `Scripts/UI/UIStyle.cs` | Palette + helpers to build UI from code | Programmer A |
+| `Scripts/UI/ChatUI.cs` | Chat panel: bubbles (zh/py/en/joke note), meme cards, vibe box, choices, input, sticker panel | Programmer A |
+| `Scripts/UI/MemeLabUI.cs` | Meme Lab: characters → origin → usage | Programmer A |
+| `Scripts/Debug/DebugPanel.cs` | "AI debug" button in the game: actions + last AI JSON | Programmer A |
+| `Scripts/Debug/AITestHarness.cs` | Simple test panel for the `AITest` scene | Both |
 | `Scripts/World/ActionDispatcher.cs` | Checks each action, then fires a UnityEvent | Programmer B |
-| `Scripts/Debug/AITestHarness.cs` | Simple on-screen test panel | Both |
+| `Scripts/World/RobotController.cs` | 迷友: visor emotions + body moves (placeholder robot until the model arrives) | Programmer B |
+| `Scripts/World/MoodController.cs` | 5 mood lighting presets | Programmer B |
+| `Scripts/World/RoomSpots.cs` | Greybox room, 8 spots, posters/figures of learned memes, camera position | Programmer B |
+| `Scripts/World/MemeSceneSpawner.cs` | Meme scenes: props + robot animation | Programmer B |
+| `Scripts/World/Placeholder.cs` | Palette + helpers for placeholder 3D objects | Programmer B |
 
 ### The 3 modes
 - **chat** — small talk. 迷友 replies and may give 2 reply options.
@@ -199,35 +214,32 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 
 ## 7. Your tasks
 
-### Programmer A — AI & chat
-1. Chat UI: each bubble shows **Chinese / pinyin / English** (with buttons to hide pinyin or English).
-   If a line has a `note` (迷友 explains its joke or pun), show it as a small hint under the line, e.g. a "?" the player can tap.
-2. Meme card in chat (image + Chinese + pinyin + "Break it down" button).
-   Load the image with `ContentLoader.LoadImage(meme.images[0], …)`. If a meme has no image yet, show a text-only card.
-3. **Meme Lab** with 3 steps, all from `memes.json`:
-   - 拆字 characters (tap a tile → show pinyin + meaning)
-   - 出處 origin (lines one by one)
-   - 怎麼用 usage (A/B example)
-4. Player reply: tap a reply option, send a meme sticker, or type freely.
-   The **sticker panel** works like stickers/GIFs in LINE or Messenger: a grid of meme images the player has **learned** (tap to send).
-5. Game flow: `chat` → `drop_meme` → Meme Lab → practice → `vibe_check` → next meme.
-6. Save each conversation to a text file in `Logs-Transcripts/` (for the leader).
-7. Debug panel in game that shows the last AI JSON (the teacher will love it).
+**All scripts already exist and work together with placeholders** (box robot, greybox room, simple UI built from code).
+Your job: **build the scene, test the flow, make it look and feel good, and plug in the real art.**
+The scripts listen to `ActionDispatcher` by themselves: don't wire its events in the Inspector.
 
-### Programmer B — 3D world
-1. Greybox room with 8 spots: `wall_left, wall_center, shelf_1, shelf_2, shelf_3, sill, floor_left, floor_right`.
-2. Placeholder robot (a capsule + a quad as the visor).
-3. Connect the `ActionDispatcher` events:
-   - `onEmotion` → change visor texture/material
-   - `onBuddyAction` → play animation (use simple tweens until real animations arrive)
-   - `onPlayMemeScene` → spawn placeholders named like the real props (`Prop_m01_RedX`)
-   - `onMood` → 5 lighting presets
-   - `onPlaceInRoom` → poster/figure at the spot (first free spot if `spot` is empty)
-   - `onFriendship` → meter
-4. Swap placeholders for real art from the visual team (same names = easy swap).
-5. Make the builds for playtests.
+| Part | Script(s) | Owner | What is done | What YOU do |
+|---|---|---|---|---|
+| Game flow | `GameFlow`, `GameState` | A | Full loop, fallback when Claude fails | Test every path (natural / wrong / skip / all learned), fix bugs, tune timing |
+| Chat UI | `ChatUI`, `UIStyle` | A | Bubbles with zh/py/en, "?" joke notes, meme cards with images, vibe box, choices, input | Make it beautiful with the palette: bubble shapes, avatars, animations, sounds |
+| Meme Lab | `MemeLabUI` | A | 3 steps from `memes.json` | Polish: tile flip animation, transitions, layout |
+| Sticker panel | inside `ChatUI` | A | Grid of learned memes (with images), tap to send | Style it like LINE stickers |
+| Transcript + debug | `TranscriptLogger`, `DebugPanel` | A | Text log per play, "AI debug" overlay | Make the debug panel nice for the class demo |
+| Robot | `RobotController` | B | Placeholder robot, 10 emotions, 8 moves, meme animations (tweens) | Import Visual A's model, faces (`Face_<emotion>`) and Animator |
+| Moods | `MoodController` | B | 5 lighting presets | Better lighting, window/skybox, post-processing |
+| Room + spots | `RoomSpots` | B | Greybox room, 8 spots, posters/figures, camera | Import Visual B's room, place the 8 spots, poster/figure prefabs |
+| Meme scenes | `MemeSceneSpawner` | B | Props by name (placeholder boxes) | Add Visual B's prop prefabs (exact names) |
+| Friendship meter | `GameState` + `ChatUI` header | A | Bar in the chat header | Optional: show it in the 3D room too |
+| Scene + builds | `Main.unity` | B | — | Build it with [Docs/SCENE_SETUP.md](Docs/SCENE_SETUP.md), make playtest builds |
 
-**Big milestone (end of week 2): one meme works from start to end** — chat → Meme Lab → vibe check → the room reacts. Placeholders are OK.
+### Order of work
+1. **Both:** First test (section 5) in the `AITest` scene.
+2. **Programmer B:** build `Main.unity` with `Docs/SCENE_SETUP.md`, push it. **Programmer A:** pull and play it.
+3. **Programmer A:** play through 3 memes with sample replies, fix anything broken in the flow/UI.
+4. **Both:** polish your parts. **Programmer B** swaps in art as the visual team delivers it.
+5. **Leader:** tests with the real AI (section 8).
+
+**Big milestone (end of week 2): one meme works from start to end** — chat → Meme Lab → vibe check → the room reacts. With these scripts you should reach it in the first days; spend the rest of the time on polish and art.
 
 ### Later (stretch goal): room decor — do NOT start before the main game works
 Idea: 迷友 can also **add or remove decor items** in the room (a reward when the player uses a meme well, or an item disappears when friendship drops), so every player's room looks different.

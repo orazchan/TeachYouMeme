@@ -1,0 +1,252 @@
+// The game loop. One meme at a time:
+//
+//   1. CHAT      迷友 opens with a daily-life question (memes.json → scene.opener); the player taps a reply or types.
+//   2. DROP      AI (mode drop_meme) answers and drops the meme naturally → meme card in chat + meme scene in the room.
+//   3. MEME LAB  "Break it down": characters → origin → usage (from memes.json).
+//   4. PRACTICE  迷友 asks the practice question; the player picks an option, sends a sticker, or types.
+//   5. VIBE      AI (mode vibe_check) judges the vibe, explains, changes the room (actions), picks the next meme.
+//   6. NEXT      natural → meme learned (sticker + poster in the room) → next meme. Not natural → try again or skip.
+//
+// If Claude fails (offline, not signed in, limit…), the game keeps going with simple built-in replies.
+// OWNER: Programmer A. It finds all other components by itself.
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using TeachYouMeme.AI;
+using TeachYouMeme.Content;
+using TeachYouMeme.UI;
+using TeachYouMeme.World;
+using UnityEngine;
+
+namespace TeachYouMeme.Game
+{
+    public class GameFlow : MonoBehaviour
+    {
+        public string startMemeId = "m01";
+
+        enum Stage { Chat, Dropped, Lab, Practice, Waiting }
+        Stage stage = Stage.Waiting;
+
+        ContentLoader content;
+        ClaudeClient client;
+        ActionDispatcher dispatcher;
+        GameState state;
+        ChatUI chat;
+        MemeLabUI lab;
+        MemeSceneSpawner spawner;
+        TranscriptLogger log;
+        Meme meme;
+
+        IEnumerator Start()
+        {
+            content = FindObjectOfType<ContentLoader>();
+            client = FindObjectOfType<ClaudeClient>();
+            dispatcher = FindObjectOfType<ActionDispatcher>();
+            state = FindObjectOfType<GameState>();
+            chat = FindObjectOfType<ChatUI>();
+            lab = FindObjectOfType<MemeLabUI>();
+            spawner = FindObjectOfType<MemeSceneSpawner>();
+            log = FindObjectOfType<TranscriptLogger>();
+
+            var missing = new List<string>();
+            if (content == null) missing.Add("ContentLoader");
+            if (client == null) missing.Add("ClaudeClient");
+            if (dispatcher == null) missing.Add("ActionDispatcher");
+            if (state == null) missing.Add("GameState");
+            if (chat == null) missing.Add("ChatUI");
+            if (lab == null) missing.Add("MemeLabUI");
+            if (missing.Count > 0)
+            {
+                Debug.LogError("[GameFlow] Missing components in the scene: " + string.Join(", ", missing) + ". See Docs/SCENE_SETUP.md.");
+                yield break;
+            }
+
+            while (!content.IsLoaded || !chat.IsReady) yield return null;
+            state.OnChanged += () => chat.SetFriendship(state.friendship);
+            chat.SetFriendship(state.friendship);
+            chat.AddSystem("Welcome to Taipei, alien classmate! 迷友 is texting you…");
+            StartMeme(content.Memes.Get(startMemeId) ?? content.Memes.memes[0]);
+        }
+
+        // ---------- 1. CHAT ----------
+        void StartMeme(Meme m)
+        {
+            meme = m;
+            state.current = m;
+            stage = Stage.Chat;
+            spawner?.Clear();
+            RobotController.Instance?.ResetPose();
+            RobotController.Instance?.SetEmotion("happy");
+            chat.SetStickers(null, null);
+            Bot(m.scene.opener);
+            chat.ShowChoices(m.scene.chips, l => SmallTalk(l.zh));
+            chat.SetInput(true, "Reply to 迷友…", SmallTalk);
+        }
+
+        // ---------- 2. DROP ----------
+        void SmallTalk(string text)
+        {
+            if (stage != Stage.Chat) return;
+            stage = Stage.Waiting;
+            chat.ClearChoices();
+            chat.SetInput(false, null, null);
+            chat.AddPlayerText(text);
+            Log("Player", text);
+            chat.SetTyping(true);
+            client.SendTurn("drop_meme", state.Build(("meme_to_drop", meme.id)), text,
+                turn =>
+                {
+                    chat.SetTyping(false);
+                    Bot(turn.lines != null && turn.lines.Count > 0 ? turn.lines : new List<Line> { meme.scene.drop });
+                    ShowDrop(turn.actions);
+                },
+                err =>
+                {
+                    chat.SetTyping(false);
+                    Offline(err);
+                    Bot(meme.scene.drop);
+                    ShowDrop(null);
+                });
+        }
+
+        void ShowDrop(List<BuddyAction> actions)
+        {
+            stage = Stage.Dropped;
+            chat.AddMemeCard(meme, true, OpenLab);
+            if (actions != null && actions.Count > 0) dispatcher.Run(actions);
+            if (actions == null || !actions.Exists(a => a.type == "play_meme_scene")) spawner?.Play(meme.id);
+            chat.ShowButtons(("拆解 chāijiě · Break it down", (System.Action)OpenLab));
+        }
+
+        // ---------- 3. MEME LAB ----------
+        void OpenLab()
+        {
+            if (stage != Stage.Dropped) return;
+            stage = Stage.Lab;
+            chat.ClearChoices();
+            Log("Game", "Meme Lab opened: " + meme.zh);
+            lab.Open(meme, () => spawner?.Play(meme.id), () => StartPractice(true));
+        }
+
+        // ---------- 4. PRACTICE ----------
+        void StartPractice(bool askQuestion)
+        {
+            stage = Stage.Practice;
+            spawner?.Clear();
+            RobotController.Instance?.ResetPose();
+            if (askQuestion) Bot(new Line { zh = "換你了！我問你喔：", py = "Huàn nǐ le! Wǒ wèn nǐ o:", en = "Your turn! Let me ask you:" }, meme.practice.prompt);
+            var options = meme.practice.options.Cast<Line>().OrderBy(_ => Random.value).ToList();
+            chat.ShowChoices(options, l => TryIt(l.zh, null, (l as PracticeOption)?.vibe));
+            var stickers = state.LearnedMemes();
+            if (!stickers.Contains(meme)) stickers.Add(meme);
+            chat.SetStickers(stickers, s => TryIt(null, s, null));
+            chat.SetInput(true, "Try using " + meme.zh + "…", t => TryIt(t, null, null));
+        }
+
+        // ---------- 5. VIBE ----------
+        void TryIt(string text, Meme sticker, string knownVibe)
+        {
+            if (stage != Stage.Practice) return;
+            stage = Stage.Waiting;
+            chat.ClearChoices();
+            chat.SetInput(false, null, null);
+            chat.SetStickers(null, null);
+
+            string forAI;
+            if (sticker != null)
+            {
+                chat.AddPlayerSticker(sticker);
+                forAI = $"[sends the meme sticker {sticker.zh} ({sticker.py}) = {sticker.gloss}]";
+                Log("Player", "[sticker] " + sticker.zh);
+            }
+            else
+            {
+                chat.AddPlayerText(text);
+                var used = content.Memes.memes.FirstOrDefault(m => text.Contains(m.zh));
+                if (used != null) chat.AddMemeCard(used, false, null);   // show the meme the player used
+                forAI = text;
+                Log("Player", text);
+            }
+
+            chat.SetTyping(true);
+            client.SendTurn("vibe_check", state.Build(("your_last_question", meme.practice.prompt.zh)), forAI,
+                turn => { chat.SetTyping(false); OnVibe(turn); },
+                err => { chat.SetTyping(false); Offline(err); OnVibe(LocalVibe(text, sticker, knownVibe)); });
+        }
+
+        void OnVibe(BuddyTurn t)
+        {
+            string vibe = string.IsNullOrEmpty(t.vibe) || t.vibe == "none" ? "no_meme" : t.vibe;
+            if (t.lines != null) Bot(t.lines);
+            chat.AddVibe(vibe, t.tip, t.better);
+            Log("Vibe", vibe + " · " + t.tip);
+            bool natural = vibe == "natural";
+            state.Record(meme.tag, natural);
+            if (t.actions != null) dispatcher.Run(t.actions);
+
+            if (natural)
+            {
+                state.Learn(meme.id);
+                if (t.actions == null || !t.actions.Exists(a => a.type == "place_in_room")) RoomSpots.Instance?.PlaceMeme(meme.id, null);
+                if (t.actions == null || !t.actions.Exists(a => a.type == "friendship")) state.AddFriendship(5);
+                if (state.learned.Count >= content.Memes.memes.Count)
+                {
+                    chat.AddSystem("You learned every meme! 迷友 is proud of you (but will never admit it).");
+                    chat.ShowButtons(("Play again", (System.Action)(() => { state.learned.Clear(); StartMeme(content.Memes.memes[0]); })));
+                    return;
+                }
+                var next = state.NextMeme(t.next_meme_id);
+                chat.ShowButtons(("Next meme →", (System.Action)(() => StartMeme(next))));
+            }
+            else
+            {
+                var next = t.next_meme_id;
+                chat.ShowButtons(("Try again", (System.Action)(() => StartPractice(false))),
+                                 ("Skip this meme", (System.Action)(() => StartMeme(state.NextMeme(next)))));
+            }
+        }
+
+        // ---------- offline fallback ----------
+        BuddyTurn LocalVibe(string text, Meme sticker, string knownVibe)
+        {
+            string v = knownVibe ?? (sticker != null ? (sticker == meme ? "natural" : "awkward")
+                                                     : (text != null && text.Contains(meme.zh) ? "natural" : "no_meme"));
+            var good = meme.practice.options.FirstOrDefault(o => o.vibe == "natural");
+            return new BuddyTurn
+            {
+                vibe = v,
+                lines = new List<Line>
+                {
+                    v == "natural" ? new Line { zh = "哈哈，超道地！", py = "Hāhā, chāo dàodì!", en = "Haha, so natural!" }
+                                   : new Line { zh = "嗯…好像怪怪的。", py = "Ēn… hǎoxiàng guài guài de.", en = "Hmm… that sounds a bit off." }
+                },
+                tip = $"{meme.zh} ({meme.py}) means: {meme.gloss}.",
+                better = good,
+                actions = new List<BuddyAction>
+                {
+                    new BuddyAction { type = "buddy_emotion", value = v == "natural" ? "laughing" : "thinking" },
+                    new BuddyAction { type = "buddy_action", value = v == "natural" ? "laugh" : "shake" },
+                    new BuddyAction { type = "set_mood", value = v == "natural" ? "rave" : "neon" }
+                }
+            };
+        }
+
+        void Offline(string error)
+        {
+            Debug.LogWarning("[GameFlow] Claude error, using a simple reply: " + error);
+            chat.AddSystem("(迷友 couldn't reach Claude: using a simple reply. Details in the Console.)");
+        }
+
+        // ---------- helpers ----------
+        void Bot(params Line[] lines) => Bot((IEnumerable<Line>)lines);
+
+        void Bot(IEnumerable<Line> lines)
+        {
+            var list = lines.Where(l => l != null && !string.IsNullOrEmpty(l.zh)).ToList();
+            chat.AddBotLines(list);
+            foreach (var l in list) Log("迷友", $"{l.zh} | {l.py} | {l.en}" + (string.IsNullOrEmpty(l.note) ? "" : $" | note: {l.note}"));
+        }
+
+        void Log(string who, string text) => log?.Write(who, text);
+    }
+}
