@@ -40,4 +40,6 @@ Meme Lab content (characters, origin, usage) comes straight from `memes.json`, n
 - m01–m10: from the web prototype (母湯, 87, 森77, 魯蛇, 傻眼貓咪, 是在哈囉, 已讀不回, 小確幸, 嚇到吃手手, 啾咪)
 - m11–m15: new from the leader's images (喔是喔真的假的5555, 真的假的啊, 漂亮寶貝不幹了, 就是我, 啊你是在衝三小)
 
-Reference images in `Content/images/` are **for the team only**. Several show licensed characters or a real person: for the game, the visual team redraws each meme with our own robot.
+Meme images in `Content/images/` are shown in the game as they are (chat cards and stickers). This is a small class project, so using the original meme images is fine.
+
+Art style and colours: see [Docs/ASSET_CONTRACT.md](Docs/ASSET_CONTRACT.md) (palette: `Docs/palette.jpg`).

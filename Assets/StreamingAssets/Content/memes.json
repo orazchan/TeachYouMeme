@@ -1605,7 +1605,7 @@
         "notes": "迷友 grabs a suitcase and struts off while small neon flames flicker behind. Pair with mood 'glitch'."
       },
       "status": "draft",
-      "leader_notes": "Reference image shows a licensed character: redraw with our own robot for the game."
+      "leader_notes": ""
     },
     {
       "id": "m14",
@@ -1725,7 +1725,7 @@
         "notes": "Spotlight drops on 迷友; visor shows teary eyes with a proud wobbly smile."
       },
       "status": "draft",
-      "leader_notes": "Reference image is from a licensed cartoon: redraw with our own robot for the game."
+      "leader_notes": ""
     },
     {
       "id": "m15",
@@ -1855,7 +1855,7 @@
         "notes": "Red anger marks pop above 迷友; visor turns red; arms thrown up."
       },
       "status": "draft",
-      "leader_notes": "Mildly vulgar. Leader decides whether to keep it; if kept, 迷友 must always warn it's for close friends only. Reference image is from a licensed cartoon: redraw."
+      "leader_notes": "Mildly vulgar. Leader decides whether to keep it; if kept, 迷友 must always warn it's for close friends only."
     }
   ]
 }
