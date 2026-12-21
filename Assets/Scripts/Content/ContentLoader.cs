@@ -15,7 +15,10 @@ namespace TeachYouMeme.Content
     {
         public static ContentLoader Instance { get; private set; }
 
-        [Tooltip("Optional. If the repo is PUBLIC, the raw URL of the Content folder, e.g. https://raw.githubusercontent.com/<owner>/<repo>/main/Assets/StreamingAssets/Content/ . Then the leader's pushes show up after Reload, without pulling. Leave empty to use the local copy.")]
+        [Tooltip("Optional. Where to read the content from, instead of StreamingAssets/Content. Text AND meme images are read from here.\n" +
+                 "• A folder on this computer, e.g. C:\\Users\\me\\Desktop\\TeachYouMeme\\Assets\\StreamingAssets\\Content (git pull, then Reload content).\n" +
+                 "• A PUBLIC web address, e.g. https://raw.githubusercontent.com/<owner>/<repo>/main/Assets/StreamingAssets/Content\n" +
+                 "If a file fails here, the local copy in StreamingAssets is used. Leave empty to use only the local copy.")]
         public string remoteBaseUrl = "";
 
         public MemeDatabase Memes { get; private set; }
@@ -55,7 +58,7 @@ namespace TeachYouMeme.Content
                 Contract = JObject.Parse(contract);
                 SampleReplies = samples != null ? JObject.Parse(samples) : null;
                 IsLoaded = true;
-                Debug.Log($"[Content] Loaded {Memes.memes.Count} memes (v{Memes.version}, updated {Memes.updated}).");
+                Debug.Log($"[Content] Loaded {Memes.memes.Count} memes (v{Memes.version}, updated {Memes.updated}) from " + (string.IsNullOrWhiteSpace(remoteBaseUrl) ? "StreamingAssets" : remoteBaseUrl.Trim()) + ".");
                 OnLoaded?.Invoke();
             }
             catch (Exception e)
@@ -64,15 +67,31 @@ namespace TeachYouMeme.Content
             }
         }
 
+        /// Full address of a content file in remoteBaseUrl, or null if remoteBaseUrl is empty.
+        /// Works with a web address (http/https), a file:// address, or a plain folder path like C:\\...\\Content.
+        string RemoteUrl(string file)
+        {
+            if (string.IsNullOrWhiteSpace(remoteBaseUrl)) return null;
+            string baseUrl = remoteBaseUrl.Trim().Trim('"');
+            if (baseUrl.StartsWith("http://") || baseUrl.StartsWith("https://"))
+                // "?t=..." asks the web server for a fresh copy (no old cached file).
+                return baseUrl.TrimEnd('/') + "/" + file + "?t=" + DateTime.UtcNow.Ticks;
+            if (baseUrl.StartsWith("file://"))
+                return baseUrl.TrimEnd('/') + "/" + file;
+            // Plain folder path: turn it into a file:// address (spaces etc. are handled for us).
+            return new Uri(Path.GetFullPath(Path.Combine(baseUrl, file))).AbsoluteUri;
+        }
+
         IEnumerator Fetch(string file, Action<string> done)
         {
-            if (!string.IsNullOrEmpty(remoteBaseUrl))
+            string remote = RemoteUrl(file);
+            if (remote != null)
             {
-                using (var req = UnityWebRequest.Get(remoteBaseUrl.TrimEnd('/') + "/" + file + "?t=" + DateTime.UtcNow.Ticks))
+                using (var req = UnityWebRequest.Get(remote))
                 {
                     yield return req.SendWebRequest();
                     if (req.result == UnityWebRequest.Result.Success) { done(req.downloadHandler.text); yield break; }
-                    Debug.LogWarning($"[Content] Remote {file} failed ({req.error}); using the local copy.");
+                    Debug.LogWarning($"[Content] Remote {file} failed ({req.error}) at {remote} ; using the local copy.");
                 }
             }
             string path = Application.streamingAssetsPath + "/Content/" + file;
@@ -91,10 +110,21 @@ namespace TeachYouMeme.Content
         }
 
         /// Loads a meme image, e.g. meme.images[0] ("images/m12_zhen_de_jia_de_cat.png").
+        /// Tries remoteBaseUrl first (if set), then the local copy in StreamingAssets/Content.
         public IEnumerator LoadImage(string relativePath, Action<Texture2D> done)
         {
+            string remote = RemoteUrl(relativePath);
+            if (remote != null)
+            {
+                using (var req = UnityWebRequestTexture.GetTexture(remote))
+                {
+                    yield return req.SendWebRequest();
+                    if (req.result == UnityWebRequest.Result.Success) { done(DownloadHandlerTexture.GetContent(req)); yield break; }
+                    Debug.LogWarning($"[Content] Remote image {relativePath} failed ({req.error}) at {remote} ; trying the local copy.");
+                }
+            }
             string path = Application.streamingAssetsPath + "/Content/" + relativePath;
-            if (!path.Contains("://")) path = "file://" + path;
+            if (!path.Contains("://")) path = new Uri(path).AbsoluteUri;   // file:// address, spaces handled
             using (var req = UnityWebRequestTexture.GetTexture(path))
             {
                 yield return req.SendWebRequest();

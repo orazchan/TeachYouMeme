@@ -275,6 +275,16 @@ When the game is playable with sample replies, the leader tests it with their ow
 **How new memes reach the game:** the repo is **private**, so the game cannot download from GitHub by itself.
 The leader pushes changes to `Content/` → programmers run `git pull` → right-click `ContentLoader` → **Reload content**. No rebuild needed.
 
+**Shortcut: read the content straight from your repo folder (no copying).**
+If your Unity project is NOT the repo folder (for example a separate art-test project), put the repo's Content folder path in
+**Remote Base Url** on `ContentLoader`, for example:
+```
+C:\Users\<you>\Desktop\TeachYouMeme\Assets\StreamingAssets\Content
+```
+Then `git pull` in the repo folder → **Reload content**. Text and meme images are both read from there.
+If the content ever lives in a PUBLIC repo, you can also put its raw address here
+(`https://raw.githubusercontent.com/<owner>/<repo>/main/...`). A private repo's raw address does not work (404). Never put a GitHub token in the game.
+
 
 ```
 git pull                                 # 1. get the newest work (and the leader's content)
