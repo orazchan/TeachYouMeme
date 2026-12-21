@@ -138,8 +138,15 @@ namespace TeachYouMeme.Game
             RobotController.Instance?.ResetPose();
             if (askQuestion)
             {
-                Bot(new Line { zh = "換你了！我問你喔：", py = "Huàn nǐ le! Wǒ wèn nǐ o:", en = "Your turn! Let me ask you:" }, meme.practice.prompt);
-                client.NoteBotLine("換你了！我問你喔：" + meme.practice.prompt?.zh);
+                // 迷友 says something about ITS OWN day; the player answers using the meme.
+                var turnLine = new Line
+                {
+                    zh = "換你了！用「" + meme.zh + "」回我：",
+                    py = "Huàn nǐ le! Yòng \"" + meme.py + "\" huí wǒ:",
+                    en = "Your turn! Reply to me with " + meme.zh + ":"
+                };
+                Bot(turnLine, meme.practice.prompt);
+                client.NoteBotLine(turnLine.zh + " " + meme.practice.prompt?.zh);
             }
             var options = meme.practice.options.Cast<Line>().OrderBy(_ => Random.value).ToList();
             chat.ShowChoices(options, l => TryIt(l.zh, null, (l as PracticeOption)?.vibe));
@@ -175,7 +182,10 @@ namespace TeachYouMeme.Game
             }
 
             chat.SetTyping(true);
-            client.SendTurn("vibe_check", state.Build(("your_last_question", meme.practice.prompt.zh)), forAI,
+            // you_just_said = what 迷友 told the player (about 迷友's OWN life). The player is answering THAT.
+            client.SendTurn("vibe_check", state.Build(
+                    ("you_just_said", $"{meme.practice.prompt.zh} ({meme.practice.prompt.en})"),
+                    ("meme_to_use", $"{meme.id} {meme.zh}")), forAI,
                 turn => { chat.SetTyping(false); OnVibe(turn); },
                 err => { chat.SetTyping(false); Offline(err); OnVibe(LocalVibe(text, sticker, knownVibe)); });
         }

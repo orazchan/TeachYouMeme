@@ -66,7 +66,7 @@ namespace TeachYouMeme.DebugTools
             {
                 ["current_meme_id"] = memeId,
                 ["current_meme"] = meme != null ? $"{meme.zh} ({meme.py}): {meme.gloss}" : "",
-                ["your_last_question"] = meme != null && modes[mode] == "vibe_check" ? meme.practice.prompt.zh : "",
+                ["you_just_said"] = meme != null && modes[mode] == "vibe_check" ? meme.practice.prompt.zh : "",
                 ["friendship"] = friendship,
                 ["free_spots"] = new JArray(((JArray)c.Contract["room_spots"]).Select(s => (string)s).Where(s => !taken.Contains(s))),
                 ["tip_language"] = tipLanguage
