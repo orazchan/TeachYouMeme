@@ -97,6 +97,10 @@ namespace TeachYouMeme.UI
             var le = img.gameObject.AddComponent<LayoutElement>();
             le.minHeight = minHeight;
             le.preferredHeight = minHeight;
+            // Never let a layout squeeze the button narrower than its label
+            // (otherwise the text wraps one letter per line).
+            le.minWidth = t.GetPreferredValues(label).x + 24;
+            le.preferredWidth = le.minWidth;
             return b;
         }
 
