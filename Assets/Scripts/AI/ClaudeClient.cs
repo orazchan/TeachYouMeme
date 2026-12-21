@@ -124,6 +124,9 @@ namespace TeachYouMeme.AI
                     StandardOutputEncoding = Encoding.UTF8,
                     StandardErrorEncoding = Encoding.UTF8
                 };
+                // Faster start: skip update checks, telemetry and other background network calls.
+                psi.EnvironmentVariables["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1";
+                psi.EnvironmentVariables["DISABLE_AUTOUPDATER"] = "1";
 
                 // 2. Start Claude Code and send the message through stdin
                 p = Process.Start(psi);
@@ -156,6 +159,7 @@ namespace TeachYouMeme.AI
                 yield return null;
             }
             while (!outTask.IsCompleted || !errTask.IsCompleted) yield return null;
+            UnityEngine.Debug.Log($"[Claude] {mode} reply took {Time.realtimeSinceStartup - started:0.0}s");
             string stdout = outTask.Result, stderr = errTask.Result;
             p.Dispose();
             Busy = false;
@@ -199,7 +203,8 @@ namespace TeachYouMeme.AI
                 "--model", Q(model),
                 "--max-turns", "5",
                 "--no-session-persistence",       // don't save these chats in Claude Code's history
-                "--strict-mcp-config"             // don't load MCP servers
+                "--strict-mcp-config",            // don't load MCP servers
+                "--disable-slash-commands"        // don't load skills/commands (faster start)
             });
         }
 
