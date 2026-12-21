@@ -9,10 +9,10 @@
         "note": ""
       },
       {
-        "zh": "你要芭比Q了啦～",
-        "py": "Nǐ yào bābǐ Q le la~",
-        "en": "You're toast~",
-        "note": "芭比Q sounds like 'BBQ': you're getting grilled, i.e. you're done for."
+        "zh": "三點還在滑手機…就是你。",
+        "py": "Sān diǎn hái zài huá shǒujī… jiù shì nǐ.",
+        "en": "Still scrolling at 3am… that's you.",
+        "note": "Twist on the meme 就是我 ('that's me'): 迷友 calls you out instead."
       }
     ],
     "vibe": "none",
@@ -82,11 +82,11 @@
       }
     ],
     "vibe": "natural",
-    "tip": "Nice! 母湯 means \"Don't do it!\" and fits this moment perfectly.",
+    "tip": "Nice! 真的假的啊！！ is a real \"For real?! No way!\" and fits big surprising news perfectly.",
     "better": {
-      "zh": "母湯啦，杯子會融化！",
-      "py": "Mǔ tāng la, bēizi huì rónghuà!",
-      "en": "Don't, the cup will melt!"
+      "zh": "真的假的啊！！好好喔！",
+      "py": "Zhēn de jiǎ de a!! Hǎo hǎo o!",
+      "en": "For real?! Lucky you!"
     },
     "actions": [
       {
@@ -103,7 +103,7 @@
       },
       {
         "type": "place_in_room",
-        "meme_id": "m01",
+        "meme_id": "m12",
         "spot": "wall_left"
       },
       {
@@ -112,6 +112,6 @@
       }
     ],
     "weak_tag": "react",
-    "next_meme_id": "m05"
+    "next_meme_id": "m14"
   }
 }

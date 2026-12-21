@@ -34,11 +34,11 @@ Player types / taps a reply
 
 Meme Lab content (characters, origin, usage) comes straight from `memes.json`, not from the AI, so it is always accurate.
 
-## Content status (2026-12-19)
+## Content status (2026-12-21)
 
-15 memes, all `status: draft`. The leader verifies each one and sets `status: verified`.
-- m01–m10: from the web prototype (母湯, 87, 森77, 魯蛇, 傻眼貓咪, 是在哈囉, 已讀不回, 小確幸, 嚇到吃手手, 啾咪)
-- m11–m15: new from the leader's images (喔是喔真的假的5555, 真的假的啊, 漂亮寶貝不幹了, 就是我, 啊你是在衝三小)
+6 memes, all from the leader's images, all `status: draft`. The leader verifies each one and sets `status: verified`.
+m06 是在哈囉 · m11 喔是喔，真的假的 5555 · m12 真的假的啊！！ · m13 漂亮寶貝不幹了 · m14 就是我 · m15 啊你是在衝三小
+(The ids are kept as they were, so image names and saves don't break. 迷友 may only use these memes, also in small talk.)
 
 Meme images in `Content/images/` are shown in the game as they are (chat cards and stickers). This is a small class project, so using the original meme images is fine.
 

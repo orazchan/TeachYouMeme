@@ -30,7 +30,7 @@ Alien / robotic palette, inspired by Gillet. Picture: `Docs/palette.jpg`.
 | Robot animation | `Anim_Robot_<Name>` | `Anim_Robot_Shocked`, `Anim_Robot_WalkAway` |
 | Robot visor face | `Face_<emotion>` | `Face_happy` … one per emotion below |
 | Mood look | `Mood_<mood>` | `Mood_neon`, `Mood_glitch`, `Mood_acid_rain`, `Mood_rave`, `Mood_blackout` |
-| Room poster/figure | `Poster_<memeId>`, `Figure_<memeId>` | `Poster_m07` |
+| Room poster/figure | `Poster_<memeId>`, `Figure_<memeId>` | `Poster_m12` |
 
 ## Visual A: robot 迷友
 - Emotions (visor faces): neutral, happy, laughing, shocked, sad, smug, thinking, sleepy, cracked, angry

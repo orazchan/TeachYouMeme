@@ -22,7 +22,7 @@ namespace TeachYouMeme.Game
 {
     public class GameFlow : MonoBehaviour
     {
-        public string startMemeId = "m01";
+        public string startMemeId = "m12";   // if this id is not in memes.json, the first meme is used
 
         enum Stage { Chat, Dropped, Lab, Practice, Waiting }
         Stage stage = Stage.Waiting;

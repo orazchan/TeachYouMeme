@@ -59,7 +59,7 @@ Select each GameObject → **Add Component** → type the name.
 | `ClaudeClient` | Model | `haiku` |
 | `ChatUI` | **Chinese Font** | your **Noto Sans TC** TMP font asset (Step 6). Without it Chinese shows as □□□. |
 | `GameState` | Tip Language | `English` (or `Tiếng Việt`, `繁體中文`) |
-| `GameFlow` | Start Meme Id | `m01` |
+| `GameFlow` | Start Meme Id | `m12` |
 | `RoomSpots` | Build Greybox Room / Place Camera | ✅ ON / ✅ ON |
 | `MoodController` | Presets | leave empty: the 5 moods are filled in automatically |
 | `MemeSceneSpawner` | Prop Anchor | drag the `Robot` GameObject here |
@@ -75,10 +75,10 @@ Select each GameObject → **Add Component** → type the name.
 1. A dark room on the left (floor, walls, a window, a green shelf) and a **green box robot** with pink eyes.
 2. A **chat panel** on the right: header "迷友 Mí Yǒu", friendship bar, Pinyin/English buttons.
 3. 迷友 says `你今天晚上要做什麼？` with pinyin + English, and 2 reply buttons.
-4. Tap a reply → "typing…" → 迷友 answers → a **母湯 meme card** appears, and a placeholder prop pops up next to the robot.
+4. Tap a reply → "typing…" → 迷友 answers → a **真的假的啊！！ meme card** (with the cat image) appears, and a placeholder prop pops up next to the robot.
 5. Tap **拆解 · Break it down** → the **Meme Lab** opens top-left. Tap both tiles → Next → origin lines → usage → **Your turn**.
 6. 迷友 asks the practice question. Pick an answer (or tap **Memes** to send a sticker, or type).
-7. A **vibe check** box appears, the robot reacts, the lights change, and (if natural) a **母湯 poster appears on the wall**.
+7. A **vibe check** box appears, the robot reacts, the lights change, and (if natural) a **真的假的啊！！ poster appears on the wall**.
 8. **Next meme →** starts the next one.
 9. Click **AI debug** (top-left): you see every action and the last AI answer (JSON).
 10. A transcript file appears in `Logs-Transcripts/` (project folder).
