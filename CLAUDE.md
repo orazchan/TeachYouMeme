@@ -178,7 +178,7 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 | `Content/sample_replies.json` | Fake 迷友 answers (one per mode) for building without Claude | Leader |
 | `Scripts/Content/ContentLoader.cs` | Loads the 4 files above. Has **Reload content** | Programmer A |
 | `Scripts/Content/MemeData.cs` | C# classes for memes.json | Programmer A |
-| `Scripts/AI/ClaudeClient.cs` | Runs Claude Code (`claude -p`) with your account, keeps short memory | Programmer A |
+| `Scripts/AI/ClaudeClient.cs` | Runs Claude Code (`claude -p`) with your account, keeps short memory. **Keep Claude Running** (ON by default) keeps one Claude Code process open for faster replies | Programmer A |
 | `Scripts/AI/BuddyTurn.cs` | C# classes for Claude's answer | Programmer A |
 | `Scripts/Game/GameFlow.cs` | The game loop: chat → drop meme → Meme Lab → practice → vibe check → next meme | Programmer A |
 | `Scripts/Game/GameState.cs` | Friendship, learned memes, stats; builds the GAME STATE sent to Claude | Programmer A |
@@ -310,6 +310,7 @@ git push -u origin feature/chat-bubbles
 | `Claude Code is not signed in` | Open a terminal, run `claude`, log in, `/exit`. Try again. |
 | `usage limit is reached` | Your Claude account hit its limit. Wait for the reset, or let the other programmer test. |
 | `took longer than 90s` | Claude was slow or busy. Try again. You can raise **Timeout Seconds** on `ClaudeClient`. |
+| Replies fail or look strange only with **Keep Claude Running** ON | Untick **Keep Claude Running** on `ClaudeClient` (slower, but starts Claude Code fresh for every reply) and tell Programmer A. |
 | `No structured answer` | Claude didn't follow the format this time. Try again; if it repeats, tell the leader (prompt may need fixing). |
 | Works in a terminal but not in Unity (Mac) | Unity doesn't see your terminal PATH. Set **Claude Path** to the full path from `which claude`. |
 | `No sample reply for mode …` | `Content/sample_replies.json` is missing or has no answer for that mode. Pull again. |
