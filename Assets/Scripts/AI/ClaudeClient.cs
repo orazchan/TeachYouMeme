@@ -60,6 +60,20 @@ namespace TeachYouMeme.AI
 
         public void ResetConversation() => history.Clear();
 
+        /// A line the GAME showed as 迷友 without asking Claude (for example the opening question from memes.json).
+        /// Claude sees it under RECENT CONVERSATION, so it knows what "it" already said.
+        public void NoteBotLine(string zh)
+        {
+            if (string.IsNullOrEmpty(zh)) return;
+            history.Add("迷友: " + zh);
+            TrimHistory();
+        }
+
+        void TrimHistory()
+        {
+            while (history.Count > maxExchanges * 2) history.RemoveAt(0);
+        }
+
         /// mode: "chat" | "drop_meme" | "vibe_check"  (see actions_contract.json)
         public void SendTurn(string mode, JObject gameState, string playerText,
                              Action<BuddyTurn> onDone, Action<string> onError)
@@ -251,7 +265,7 @@ namespace TeachYouMeme.AI
             if (!string.IsNullOrEmpty(turn.vibe) && turn.vibe != "none") said.Append($"[vibe: {turn.vibe}]");
             history.Add("PLAYER: " + playerText);
             history.Add("迷友: " + said.ToString().Trim());
-            while (history.Count > maxExchanges * 2) history.RemoveRange(0, 2);
+            TrimHistory();
         }
 
         static string FriendlyError(string result)

@@ -79,6 +79,7 @@ namespace TeachYouMeme.Game
             RobotController.Instance?.SetEmotion("happy");
             chat.SetStickers(null, null);
             Bot(m.scene.opener);
+            client.NoteBotLine(m.scene.opener?.zh);   // so Claude knows it asked this question
             chat.ShowChoices(m.scene.chips, l => SmallTalk(l.zh));
             chat.SetInput(true, "Reply to 迷友…", SmallTalk);
         }
@@ -93,7 +94,8 @@ namespace TeachYouMeme.Game
             chat.AddPlayerText(text);
             Log("Player", text);
             chat.SetTyping(true);
-            client.SendTurn("drop_meme", state.Build(("meme_to_drop", meme.id)), text,
+            // story_idea = the little "news" from memes.json that leads to the meme, so 迷友 has something real to say.
+            client.SendTurn("drop_meme", state.Build(("meme_to_drop", meme.id), ("story_idea", meme.scene.drop?.en ?? "")), text,
                 turn =>
                 {
                     chat.SetTyping(false);
@@ -134,7 +136,11 @@ namespace TeachYouMeme.Game
             stage = Stage.Practice;
             spawner?.Clear();
             RobotController.Instance?.ResetPose();
-            if (askQuestion) Bot(new Line { zh = "換你了！我問你喔：", py = "Huàn nǐ le! Wǒ wèn nǐ o:", en = "Your turn! Let me ask you:" }, meme.practice.prompt);
+            if (askQuestion)
+            {
+                Bot(new Line { zh = "換你了！我問你喔：", py = "Huàn nǐ le! Wǒ wèn nǐ o:", en = "Your turn! Let me ask you:" }, meme.practice.prompt);
+                client.NoteBotLine("換你了！我問你喔：" + meme.practice.prompt?.zh);
+            }
             var options = meme.practice.options.Cast<Line>().OrderBy(_ => Random.value).ToList();
             chat.ShowChoices(options, l => TryIt(l.zh, null, (l as PracticeOption)?.vibe));
             var stickers = state.LearnedMemes();
