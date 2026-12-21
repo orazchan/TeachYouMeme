@@ -112,7 +112,7 @@ namespace TeachYouMeme.Game
         void ShowDrop(List<BuddyAction> actions)
         {
             stage = Stage.Dropped;
-            chat.AddMemeCard(meme, true, OpenLab);
+            chat.AddMemeCard(meme, true, null);   // no button inside the card: the big "Break it down" button below is enough
             if (actions != null && actions.Count > 0) dispatcher.Run(actions);
             if (actions == null || !actions.Exists(a => a.type == "play_meme_scene")) spawner?.Play(meme.id);
             chat.ShowButtons(("拆解 chāijiě · Break it down", (System.Action)OpenLab));
