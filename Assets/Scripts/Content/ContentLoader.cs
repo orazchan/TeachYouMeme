@@ -109,7 +109,7 @@ namespace TeachYouMeme.Content
             }
         }
 
-        /// Loads a meme image, e.g. meme.images[0] ("images/m12_zhen_de_jia_de_cat.png").
+        /// Loads a meme image, e.g. meme.images[0] ("images/m03_zhen_de_jia_de_cat.png").
         /// Tries remoteBaseUrl first (if set), then the local copy in StreamingAssets/Content.
         public IEnumerator LoadImage(string relativePath, Action<Texture2D> done)
         {

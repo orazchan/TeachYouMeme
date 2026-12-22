@@ -56,12 +56,12 @@
         "en": "For real?!"
       }
     ],
-    "drop_meme_id": "m12",
+    "drop_meme_id": "m03",
     "vibe": "none",
     "actions": [
       {
         "type": "play_meme_scene",
-        "meme_id": "m12"
+        "meme_id": "m03"
       },
       {
         "type": "buddy_emotion",
@@ -103,7 +103,7 @@
       },
       {
         "type": "place_in_room",
-        "meme_id": "m12",
+        "meme_id": "m03",
         "spot": "wall_left"
       },
       {
@@ -112,6 +112,6 @@
       }
     ],
     "weak_tag": "react",
-    "next_meme_id": "m14"
+    "next_meme_id": "m05"
   }
 }

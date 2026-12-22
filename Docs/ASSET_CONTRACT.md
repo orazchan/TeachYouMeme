@@ -26,11 +26,11 @@ Alien / robotic palette, inspired by Gillet. Picture: `Docs/palette.jpg`.
 ## Names (must match exactly — the game finds assets by name)
 | Kind | Pattern | Example |
 |---|---|---|
-| Meme prop | `Prop_<memeId>_<Thing>` | `Prop_m01_RedX` (full list: `memes.json` → `scene_3d.props`) |
+| Meme prop | `Prop_<memeId>_<Thing>` | `Prop_m03_QuestionMarks` (full list: `memes.json` → `scene_3d.props`) |
 | Robot animation | `Anim_Robot_<Name>` | `Anim_Robot_Shocked`, `Anim_Robot_WalkAway` |
 | Robot visor face | `Face_<emotion>` | `Face_happy` … one per emotion below |
 | Mood look | `Mood_<mood>` | `Mood_neon`, `Mood_glitch`, `Mood_acid_rain`, `Mood_rave`, `Mood_blackout` |
-| Room poster/figure | `Poster_<memeId>`, `Figure_<memeId>` | `Poster_m12` |
+| Room poster/figure | `Poster_<memeId>`, `Figure_<memeId>` | `Poster_m03` |
 
 ## Visual A: robot 迷友
 - Emotions (visor faces): neutral, happy, laughing, shocked, sad, smug, thinking, sleepy, cracked, angry

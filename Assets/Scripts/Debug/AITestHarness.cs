@@ -18,7 +18,7 @@ namespace TeachYouMeme.DebugTools
 
         readonly string[] modes = { "chat", "drop_meme", "vibe_check" };
         int mode;
-        string memeId = "m12";
+        string memeId = "m03";
         string input = "還沒，報告還沒寫完…";
         string log = "";
         Vector2 scroll;

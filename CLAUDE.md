@@ -126,7 +126,7 @@ Do it first with **Use Sample Replies = ON** (works for everyone). Then, on a co
 2. Create an empty GameObject called `AI`.
 3. Add these 4 components to it: `ContentLoader`, `ClaudeClient`, `ActionDispatcher`, `AITestHarness`.
 4. On `ClaudeClient`, tick **Use Sample Replies** (no Claude needed).
-   Press **Play**. The panel should say **"Content: 19 memes"**, and the Console shows `[Claude] Using SAMPLE replies`.
+   Press **Play**. The panel should say **"Content: 21 memes"**, and the Console shows `[Claude] Using SAMPLE replies`.
    Later, untick it to use real Claude: the Console then shows `[Claude] Using Claude Code at: …`.
    If the path is wrong, paste the path from Step 5.4 into **Claude Path** on the `ClaudeClient` component.
 5. Try the 3 modes:
@@ -134,8 +134,8 @@ Do it first with **Use Sample Replies = ON** (works for everyone). Then, on a co
 | Mode | Meme id | Type this | You should see |
 |---|---|---|---|
 | `chat` | (any) | `還沒，報告還沒寫完…` | 迷友 answers with Chinese + pinyin + English, plus some actions |
-| `drop_meme` | `m12` | `(drop the current meme naturally)` | `drop_meme_id: m12` and a `play_meme_scene` action |
-| `vibe_check` | `m12` | `真的假的啊！！好好喔！` | `vibe: natural`, a tip, and `place_in_room` |
+| `drop_meme` | `m03` | `(drop the current meme naturally)` | `drop_meme_id: m03` and a `play_meme_scene` action |
+| `vibe_check` | `m03` | `真的假的啊！！好好喔！` | `vibe: natural`, a tip, and `place_in_room` |
 
 (With sample replies, each mode always gives the same answer, whatever you type. With real Claude, answers change.)
 

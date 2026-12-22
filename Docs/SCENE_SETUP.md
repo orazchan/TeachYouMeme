@@ -59,7 +59,7 @@ Select each GameObject → **Add Component** → type the name.
 | `ClaudeClient` | Model | `haiku` |
 | `ChatUI` | **Chinese Font** | your **Noto Sans TC** TMP font asset (Step 6). Without it Chinese shows as □□□. |
 | `GameState` | Tip Language | `English` (or `Tiếng Việt`, `繁體中文`) |
-| `GameFlow` | Start Meme Id | `m12` |
+| `GameFlow` | Start Meme Id | `m03` |
 | `RoomSpots` | Build Greybox Room / Place Camera | ✅ ON / ✅ ON |
 | `MoodController` | Presets | leave empty: the 5 moods are filled in automatically |
 | `MemeSceneSpawner` | Prop Anchor | drag the `Robot` GameObject here |
@@ -92,7 +92,7 @@ With sample replies, 迷友's answers are always the same. That's expected.
 | Box robot | Visual A's robot model | `RobotController` → drag the model into **Model**, its visor mesh into **Visor Renderer** |
 | Pink-dot eyes | `Face_<emotion>` textures (10) | `RobotController` → **Face Textures** list |
 | Code tweens | Animator with triggers named `bounce, jump, laugh, shake, droop, spin, lie_flat, hide` and `Anim_Robot_*` | `RobotController` → tick **Use Animator**, drag the **Animator** |
-| Coloured prop boxes | Prefabs named exactly like `scene_3d.props` (e.g. `Prop_m01_RedX`) | `MemeSceneSpawner` → **Prop Prefabs** list (or put them in `Assets/Resources/MemeProps/`) |
+| Coloured prop boxes | Prefabs named exactly like `scene_3d.props` (e.g. `Prop_m03_QuestionMarks`) | `MemeSceneSpawner` → **Prop Prefabs** list (or put them in `Assets/Resources/MemeProps/`) |
 | Greybox room | Visual B's room | Put the room in the scene, turn **Build Greybox Room** OFF, create 8 empty GameObjects named `wall_left, wall_center, shelf_1, shelf_2, shelf_3, sill, floor_left, floor_right` at the right places and drag them into **Spots** |
 | Window colour | Real window | The window object must be named `Window` (or keep the greybox one) |
 | Quad posters | Poster / figure prefabs | `RoomSpots` → **Poster Prefab**, **Figure Prefab** |

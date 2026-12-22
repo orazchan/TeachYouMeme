@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "updated": "2026-12-22",
   "owner": "leader (orazchan)",
   "tags": {
@@ -28,7 +28,7 @@
   ],
   "memes": [
     {
-      "id": "m06",
+      "id": "m01",
       "zh": "是在哈囉",
       "py": "shì zài hā luō",
       "tag": "react",
@@ -140,12 +140,12 @@
         ]
       },
       "images": [
-        "images/m06_shi_zai_ha_luo.png",
-        "images/m06_chick.jpg"
+        "images/m01_shi_zai_ha_luo.png",
+        "images/m01_chick.jpg"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m06_SpeechBubbleHello"
+          "Prop_m01_SpeechBubbleHello"
         ],
         "buddy_anim": "Anim_Robot_Laugh",
         "notes": "Speech bubble '哈囉??'."
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "id": "m11",
+      "id": "m02",
       "zh": "喔是喔，真的假的 5555",
       "py": "ō shì ō, zhēn de jiǎ de 5555",
       "tag": "react",
@@ -275,11 +275,11 @@
         ]
       },
       "images": [
-        "images/m11_o_shi_o.png"
+        "images/m02_o_shi_o.png"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m11_Floating5555"
+          "Prop_m02_Floating5555"
         ],
         "buddy_anim": "Anim_Robot_DismissWave",
         "notes": "迷友 waves a hand lazily with a bored face; '5555' floats up like bubbles."
@@ -288,7 +288,7 @@
       "leader_notes": "New from leader's images. Confirm what 5555 means in this meme."
     },
     {
-      "id": "m12",
+      "id": "m03",
       "zh": "真的假的啊！！",
       "py": "zhēn de jiǎ de a!!",
       "tag": "react",
@@ -405,11 +405,11 @@
         ]
       },
       "images": [
-        "images/m12_zhen_de_jia_de_cat.png"
+        "images/m03_zhen_de_jia_de_cat.png"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m12_QuestionMarks"
+          "Prop_m03_QuestionMarks"
         ],
         "buddy_anim": "Anim_Robot_Shocked",
         "notes": "Big floating '?!' marks; 迷友 jumps back with round eyes."
@@ -418,7 +418,7 @@
       "leader_notes": ""
     },
     {
-      "id": "m13",
+      "id": "m04",
       "zh": "漂亮寶貝不幹了",
       "py": "piàoliang bǎobèi bù gàn le",
       "tag": "life",
@@ -535,12 +535,12 @@
         ]
       },
       "images": [
-        "images/m13_piao_liang_bao_bei.png"
+        "images/m04_piao_liang_bao_bei.png"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m13_Suitcase",
-          "Prop_m13_FireFX"
+          "Prop_m04_Suitcase",
+          "Prop_m04_FireFX"
         ],
         "buddy_anim": "Anim_Robot_WalkAway",
         "notes": "迷友 grabs a suitcase and struts off while small neon flames flicker behind. Pair with mood 'glitch'."
@@ -549,7 +549,7 @@
       "leader_notes": ""
     },
     {
-      "id": "m14",
+      "id": "m05",
       "zh": "就是我",
       "py": "jiù shì wǒ",
       "tag": "react",
@@ -656,11 +656,11 @@
         ]
       },
       "images": [
-        "images/m14_jiu_shi_wo.png"
+        "images/m05_jiu_shi_wo.png"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m14_Spotlight"
+          "Prop_m05_Spotlight"
         ],
         "buddy_anim": "Anim_Robot_ProudCry",
         "notes": "Spotlight drops on 迷友; visor shows teary eyes with a proud wobbly smile."
@@ -669,7 +669,7 @@
       "leader_notes": ""
     },
     {
-      "id": "m15",
+      "id": "m06",
       "zh": "啊你是在衝三小",
       "py": "a nǐ shì zài chōng sān xiǎo",
       "tag": "sound",
@@ -786,11 +786,11 @@
         ]
       },
       "images": [
-        "images/m15_chong_san_xiao.png"
+        "images/m06_chong_san_xiao.png"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m15_AngryMarks"
+          "Prop_m06_AngryMarks"
         ],
         "buddy_anim": "Anim_Robot_Angry",
         "notes": "Red anger marks pop above 迷友; visor turns red; arms thrown up."
@@ -799,7 +799,7 @@
       "leader_notes": "Mildly vulgar. Leader decides whether to keep it; if kept, 迷友 must always warn it's for close friends only."
     },
     {
-      "id": "m16",
+      "id": "m07",
       "zh": "87分，不能再高了",
       "py": "bāshíqī fēn, bù néng zài gāo le",
       "tag": "sound",
@@ -921,7 +921,7 @@
         ]
       },
       "images": [
-        "images/m16_87_fen.jpg"
+        "images/m07_87_fen.jpg"
       ],
       "aliases": [
         "最高87分不能再高了",
@@ -929,7 +929,7 @@
       ],
       "scene_3d": {
         "props": [
-          "Prop_m16_ScoreCards"
+          "Prop_m07_ScoreCards"
         ],
         "buddy_anim": "Anim_Robot_Laugh",
         "notes": "Judges hold up \"87\" score cards; 迷友 laughs."
@@ -938,7 +938,7 @@
       "leader_notes": "Image subtitle has the common typo 在 for 再; aliases accept both."
     },
     {
-      "id": "m17",
+      "id": "m08",
       "zh": "李組長眉頭一皺，發覺案情並不單純",
       "py": "Lǐ zǔzhǎng méitóu yí zhòu, fājué ànqíng bìng bù dānchún",
       "tag": "react",
@@ -1060,7 +1060,7 @@
         ]
       },
       "images": [
-        "images/m17_li_zu_zhang.jpg"
+        "images/m08_li_zu_zhang.jpg"
       ],
       "aliases": [
         "發覺案情並不單純",
@@ -1069,7 +1069,7 @@
       ],
       "scene_3d": {
         "props": [
-          "Prop_m17_MagnifyingGlass"
+          "Prop_m08_MagnifyingGlass"
         ],
         "buddy_anim": "Anim_Robot_Hide",
         "notes": "A giant magnifying glass; 迷友 peeks out like a detective."
@@ -1078,7 +1078,7 @@
       "leader_notes": "Origin: an old TV commercial parodying a police drama (the image shows a health-supplement brand logo). Leader: confirm the exact ad if you want to name it."
     },
     {
-      "id": "m18",
+      "id": "m09",
       "zh": "本來應該從從容容、游刃有餘",
       "py": "Běnlái yīnggāi cóngcóngróngróng, yóurènyǒuyú",
       "tag": "life",
@@ -1200,7 +1200,7 @@
         ]
       },
       "images": [
-        "images/m18_cong_cong_rong_rong.jpg"
+        "images/m09_cong_cong_rong_rong.jpg"
       ],
       "aliases": [
         "從從容容游刃有餘",
@@ -1209,7 +1209,7 @@
       ],
       "scene_3d": {
         "props": [
-          "Prop_m18_Clock"
+          "Prop_m09_Clock"
         ],
         "buddy_anim": "Anim_Robot_Shake",
         "notes": "A big ticking clock; 迷友 waves its arms in panic."
@@ -1218,7 +1218,7 @@
       "leader_notes": "Quote from Taipei city councilor Wang Shih-chien (real person). Leader: check you are OK showing his photo."
     },
     {
-      "id": "m19",
+      "id": "m10",
       "zh": "是這樣嗎",
       "py": "shì zhèyàng ma",
       "tag": "react",
@@ -1325,12 +1325,12 @@
         ]
       },
       "images": [
-        "images/m19_shi_zhe_yang_ma.jpg"
+        "images/m10_shi_zhe_yang_ma.jpg"
       ],
       "aliases": [],
       "scene_3d": {
         "props": [
-          "Prop_m19_Sparkles"
+          "Prop_m10_Sparkles"
         ],
         "buddy_anim": "Anim_Robot_Laugh",
         "notes": "Drama-style sparkles; 迷友 squints with a doubtful look."
@@ -1339,7 +1339,7 @@
       "leader_notes": "Screenshot of a real actress from the drama."
     },
     {
-      "id": "m20",
+      "id": "m11",
       "zh": "你是在哭喔",
       "py": "nǐ shì zài kū o",
       "tag": "react",
@@ -1451,14 +1451,14 @@
         ]
       },
       "images": [
-        "images/m20_ni_shi_zai_ku_o.jpg"
+        "images/m11_ni_shi_zai_ku_o.jpg"
       ],
       "aliases": [
         "你是在哭喔"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m20_Tissues"
+          "Prop_m11_Tissues"
         ],
         "buddy_anim": "Anim_Robot_Laugh",
         "notes": "A tissue box pops up; 迷友 laughs at you."
@@ -1467,7 +1467,7 @@
       "leader_notes": "Screenshot of a real actress from the drama. The image writes 喔 (same as 喔 here)."
     },
     {
-      "id": "m21",
+      "id": "m12",
       "zh": "蛋雕！",
       "py": "dàn diāo!",
       "tag": "sound",
@@ -1579,7 +1579,7 @@
         ]
       },
       "images": [
-        "images/m21_dan_diao.jpg"
+        "images/m12_dan_diao.jpg"
       ],
       "aliases": [
         "蛋雕",
@@ -1587,7 +1587,7 @@
       ],
       "scene_3d": {
         "props": [
-          "Prop_m21_TrashCan"
+          "Prop_m12_TrashCan"
         ],
         "buddy_anim": "Anim_Robot_Spin",
         "notes": "A trash can appears; 迷友 spins and \"throws\" something away."
@@ -1596,7 +1596,7 @@
       "leader_notes": "Hokkien romanization (tàn-tiāu) follows the Taiwanese Romanization system; leader may double-check."
     },
     {
-      "id": "m22",
+      "id": "m13",
       "zh": "修但幾勒",
       "py": "xiū dàn jǐ lè",
       "tag": "sound",
@@ -1708,9 +1708,9 @@
         ]
       },
       "images": [
-        "images/m22_xiu_dan_ji_le.jpg",
-        "images/m22_xian_bu_yao.jpg",
-        "images/m22_xiu_dan_ji_le_2.jpg"
+        "images/m13_xiu_dan_ji_le.jpg",
+        "images/m13_xian_bu_yao.jpg",
+        "images/m13_xiu_dan_ji_le_2.jpg"
       ],
       "aliases": [
         "先不要",
@@ -1719,7 +1719,7 @@
       ],
       "scene_3d": {
         "props": [
-          "Prop_m22_StopSign"
+          "Prop_m13_StopSign"
         ],
         "buddy_anim": "Anim_Robot_Shake",
         "notes": "A big stop sign; 迷友 holds out both hands: \"wait!\""
@@ -1728,7 +1728,7 @@
       "leader_notes": "One meme type with 3 images (修但幾勒 / 先不要). The classroom photo shows real students; leader: check you are OK using it."
     },
     {
-      "id": "m23",
+      "id": "m14",
       "zh": "真嗣拿你沒辦法",
       "py": "Zhēnsì ná nǐ méi bànfǎ",
       "tag": "sound",
@@ -1835,14 +1835,14 @@
         ]
       },
       "images": [
-        "images/m23_zhen_si.jpg"
+        "images/m14_zhen_si.jpg"
       ],
       "aliases": [
         "真是拿你沒辦法"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m23_Umbrella"
+          "Prop_m14_Umbrella"
         ],
         "buddy_anim": "Anim_Robot_Happy",
         "notes": "An umbrella pops open; 迷友 scratches its head with a soft smile."
@@ -1851,7 +1851,7 @@
       "leader_notes": "Evangelion is Japanese; the pun only works in Mandarin, popular with Taiwanese netizens."
     },
     {
-      "id": "m24",
+      "id": "m15",
       "zh": "好敢講，真是不要臉",
       "py": "hǎo gǎn jiǎng, zhēn shì bú yào liǎn",
       "tag": "react",
@@ -1963,7 +1963,7 @@
         ]
       },
       "images": [
-        "images/m24_hao_gan_jiang.jpg"
+        "images/m15_hao_gan_jiang.jpg"
       ],
       "aliases": [
         "好敢講",
@@ -1971,7 +1971,7 @@
       ],
       "scene_3d": {
         "props": [
-          "Prop_m24_Megaphone"
+          "Prop_m15_Megaphone"
         ],
         "buddy_anim": "Anim_Robot_Laugh",
         "notes": "A megaphone; 迷友 gives a flat, unimpressed stare, then laughs."
@@ -1980,7 +1980,7 @@
       "leader_notes": "Only between friends: 不要臉 can sound rude if said seriously."
     },
     {
-      "id": "m25",
+      "id": "m16",
       "zh": "與其噓寒問暖，不如匯筆巨款",
       "py": "yǔqí xū hán wèn nuǎn, bùrú huì bǐ jùkuǎn",
       "tag": "life",
@@ -2097,7 +2097,7 @@
         ]
       },
       "images": [
-        "images/m25_hui_bi_ju_kuan.jpg"
+        "images/m16_hui_bi_ju_kuan.jpg"
       ],
       "aliases": [
         "不如匯筆巨款",
@@ -2106,7 +2106,7 @@
       ],
       "scene_3d": {
         "props": [
-          "Prop_m25_GoldCoins"
+          "Prop_m16_GoldCoins"
         ],
         "buddy_anim": "Anim_Robot_Happy",
         "notes": "A shower of gold nuggets; 迷友 holds out its hands."
@@ -2115,7 +2115,7 @@
       "leader_notes": ""
     },
     {
-      "id": "m26",
+      "id": "m17",
       "zh": "蛤？",
       "py": "há?",
       "tag": "sound",
@@ -2217,14 +2217,14 @@
         ]
       },
       "images": [
-        "images/m26_ha_clams.jpg"
+        "images/m17_ha_clams.jpg"
       ],
       "aliases": [
         "蛤"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m26_Clams"
+          "Prop_m17_Clams"
         ],
         "buddy_anim": "Anim_Robot_Shocked",
         "notes": "A bowl of clams with floating \"?\" marks; 迷友 jumps back."
@@ -2233,7 +2233,7 @@
       "leader_notes": "Single-character meme: any message containing 蛤 counts as using it."
     },
     {
-      "id": "m27",
+      "id": "m18",
       "zh": "關我屁事",
       "py": "guān wǒ pì shì",
       "tag": "react",
@@ -2345,12 +2345,12 @@
         ]
       },
       "images": [
-        "images/m27_guan_wo_pi_shi.jpg"
+        "images/m18_guan_wo_pi_shi.jpg"
       ],
       "aliases": [],
       "scene_3d": {
         "props": [
-          "Prop_m27_Shrug"
+          "Prop_m18_Shrug"
         ],
         "buddy_anim": "Anim_Robot_WalkAway",
         "notes": "迷友 shrugs and walks away."
@@ -2359,7 +2359,7 @@
       "leader_notes": "Mildly rude. Leader decides whether to keep it; if kept, 迷友 must say it is for close friends only."
     },
     {
-      "id": "m28",
+      "id": "m19",
       "zh": "有本事你就開除我",
       "py": "yǒu běnshì nǐ jiù kāichú wǒ",
       "tag": "life",
@@ -2466,20 +2466,296 @@
         ]
       },
       "images": [
-        "images/m28_pingu_fire_me.jpg"
+        "images/m19_pingu_fire_me.jpg"
       ],
       "aliases": [
         "有本事就開除我"
       ],
       "scene_3d": {
         "props": [
-          "Prop_m28_ChefHat"
+          "Prop_m19_ChefHat"
         ],
         "buddy_anim": "Anim_Robot_LieFlat",
         "notes": "迷友 lies flat, totally done with work."
       },
       "status": "draft",
       "leader_notes": "The image is a 2-panel Pingu comic (made by an IG account, watermark visible)."
+    },
+    {
+      "id": "m20",
+      "zh": "謝謝你像巧克力一樣出現在我的生活裡，但是我是狗，你差點要了我的命",
+      "py": "xièxie nǐ xiàng qiǎokèlì yíyàng chūxiàn zài wǒ de shēnghuó lǐ, dànshì wǒ shì gǒu, nǐ chàdiǎn yào le wǒ de mìng",
+      "tag": "life",
+      "emotion": "cracked",
+      "color": "#e8d5c4",
+      "gloss": "\"Thanks for coming into my life like chocolate… but I'm a dog, you nearly killed me\": a sweet start with a twist, for something that looked sweet but was bad for you.",
+      "chars": [
+        {
+          "c": "巧克力",
+          "py": "qiǎokèlì",
+          "meaning": "chocolate"
+        },
+        {
+          "c": "像…一樣",
+          "py": "xiàng… yíyàng",
+          "meaning": "just like"
+        },
+        {
+          "c": "出現",
+          "py": "chūxiàn",
+          "meaning": "to appear"
+        },
+        {
+          "c": "狗",
+          "py": "gǒu",
+          "meaning": "dog"
+        },
+        {
+          "c": "差點",
+          "py": "chàdiǎn",
+          "meaning": "almost"
+        },
+        {
+          "c": "要了我的命",
+          "py": "yào le wǒ de mìng",
+          "meaning": "\"took my life\": nearly killed me"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "巧克力對人來說很甜，但對狗來說是有毒的。",
+          "py": "Qiǎokèlì duì rén lái shuō hěn tián, dàn duì gǒu lái shuō shì yǒu dú de.",
+          "en": "Chocolate is sweet for people, but poisonous for dogs."
+        },
+        {
+          "zh": "這張狗狗圖先說很浪漫的話，最後卻說：你差點要了我的命。",
+          "py": "Zhè zhāng gǒugou tú xiān shuō hěn làngmàn de huà, zuìhòu què shuō: nǐ chàdiǎn yào le wǒ de mìng.",
+          "en": "The dog starts with a romantic line, then ends with: you nearly killed me."
+        },
+        {
+          "zh": "用來吐槽看起來很甜，其實害慘你的人或事。",
+          "py": "Yòng lái tǔcáo kàn qǐlái hěn tián, qíshí hài cǎn nǐ de rén huò shì.",
+          "en": "Use it to roast someone or something that seemed sweet but made your life hard."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我幫你報名了三個社團喔！",
+          "py": "Wǒ bāng nǐ bàomíng le sān ge shètuán o!",
+          "en": "I signed you up for three clubs!"
+        },
+        {
+          "speaker": "B",
+          "zh": "謝謝你像巧克力一樣出現在我的生活裡…但是我是狗，你差點要了我的命。",
+          "py": "Xièxie nǐ xiàng qiǎokèlì yíyàng chūxiàn zài wǒ de shēnghuó lǐ… dànshì wǒ shì gǒu, nǐ chàdiǎn yào le wǒ de mìng.",
+          "en": "Thanks for coming into my life like chocolate… but I'm a dog, you nearly killed me."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你最近有收到什麼禮物嗎？",
+          "py": "Nǐ zuìjìn yǒu shōudào shénme lǐwù ma?",
+          "en": "Did you get any gifts lately?"
+        },
+        "chips": [
+          {
+            "zh": "有啊！",
+            "py": "Yǒu a!",
+            "en": "Yes!"
+          },
+          {
+            "zh": "沒有欸。",
+            "py": "Méiyǒu ei.",
+            "en": "No."
+          }
+        ],
+        "drop": {
+          "zh": "我朋友送我一大包超辣的洋芋片，可是我完全不能吃辣…謝謝你像巧克力一樣出現在我的生活裡，但是我是狗，你差點要了我的命。",
+          "py": "Wǒ péngyǒu sòng wǒ yí dà bāo chāo là de yángyùpiàn, kěshì wǒ wánquán bù néng chī là… Xièxie nǐ xiàng qiǎokèlì yíyàng chūxiàn zài wǒ de shēnghuó lǐ, dànshì wǒ shì gǒu, nǐ chàdiǎn yào le wǒ de mìng.",
+          "en": "My friend gave me a huge bag of super spicy chips, but I can't eat spicy at all… thanks for coming into my life like chocolate, but I'm a dog, you nearly killed me."
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我幫你把早八、打工和報告都排在同一天了，很有效率吧！",
+          "py": "Wǒ bāng nǐ bǎ zǎo bā, dǎgōng hé bàogào dōu pái zài tóng yì tiān le, hěn yǒu xiàolǜ ba!",
+          "en": "I put your 8 a.m. class, part-time job and report all on the same day. Efficient, right?"
+        },
+        "options": [
+          {
+            "zh": "謝謝你像巧克力一樣出現在我的生活裡…但是我是狗，你差點要了我的命。",
+            "py": "Xièxie nǐ xiàng qiǎokèlì yíyàng chūxiàn zài wǒ de shēnghuó lǐ… dànshì wǒ shì gǒu, nǐ chàdiǎn yào le wǒ de mìng.",
+            "en": "Thanks for coming into my life like chocolate… but I'm a dog, you nearly killed me.",
+            "vibe": "natural"
+          },
+          {
+            "zh": "謝謝你像巧克力一樣，我好想吃巧克力喔！",
+            "py": "Xièxie nǐ xiàng qiǎokèlì yíyàng, wǒ hǎo xiǎng chī qiǎokèlì o!",
+            "en": "Thanks, you're like chocolate, I really want chocolate now!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "太累了吧！",
+            "py": "Tài lèi le ba!",
+            "en": "That's way too tiring!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m20_chocolate_dog.jpg"
+      ],
+      "aliases": [
+        "你差點要了我的命",
+        "謝謝你像巧克力一樣出現在我的生活裡",
+        "谢谢你像巧克力一样出现在我的生活里",
+        "你差点要了我的命"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m20_Chocolate"
+        ],
+        "buddy_anim": "Anim_Robot_LieFlat",
+        "notes": "A chocolate bar appears; 迷友 falls flat."
+      },
+      "status": "draft",
+      "leader_notes": "Kept at the leader's request. The image uses simplified characters (from the Chinese internet); the game writes it in Traditional. Long meme: best sent as a sticker."
+    },
+    {
+      "id": "m21",
+      "zh": "對得起自己就好，剩下的就交給報應吧",
+      "py": "duìdeqǐ zìjǐ jiù hǎo, shèngxià de jiù jiāo gěi bàoyìng ba",
+      "tag": "life",
+      "emotion": "smug",
+      "color": "#cdb4db",
+      "gloss": "\"As long as I'm true to myself, I'll leave the rest to karma\": sounds calm and kind, but secretly means \"they'll get what they deserve\".",
+      "chars": [
+        {
+          "c": "對得起",
+          "py": "duìdeqǐ",
+          "meaning": "to do right by"
+        },
+        {
+          "c": "自己",
+          "py": "zìjǐ",
+          "meaning": "oneself"
+        },
+        {
+          "c": "剩下的",
+          "py": "shèngxià de",
+          "meaning": "the rest"
+        },
+        {
+          "c": "交給",
+          "py": "jiāo gěi",
+          "meaning": "to hand over to"
+        },
+        {
+          "c": "報應",
+          "py": "bàoyìng",
+          "meaning": "karma, retribution"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "圖片是一個小孩在小熊維尼玩偶旁邊，跪在床邊禱告。",
+          "py": "Túpiàn shì yí ge xiǎohái zài Xiǎoxióng Wéiní wán'ǒu pángbiān, guì zài chuáng biān dǎogào.",
+          "en": "The picture shows a child praying by the bed, next to a Winnie the Pooh doll."
+        },
+        {
+          "zh": "「報應」就是做了壞事，以後會有壞結果。",
+          "py": "\"Bàoyìng\" jiùshì zuò le huàishì, yǐhòu huì yǒu huài jiéguǒ.",
+          "en": "報應 means karma: do bad things and bad things come back to you."
+        },
+        {
+          "zh": "表面上很善良、很佛系，其實是在說：那個人一定會有報應！",
+          "py": "Biǎomiàn shàng hěn shànliáng, hěn fóxì, qíshí shì zài shuō: nà ge rén yídìng huì yǒu bàoyìng!",
+          "en": "It sounds kind and zen, but really says: that person will get what's coming!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "那個人又說我們的報告是他做的！",
+          "py": "Nà ge rén yòu shuō wǒmen de bàogào shì tā zuò de!",
+          "en": "That guy said our report was his work again!"
+        },
+        {
+          "speaker": "B",
+          "zh": "對得起自己就好，剩下的就交給報應吧。",
+          "py": "Duìdeqǐ zìjǐ jiù hǎo, shèngxià de jiù jiāo gěi bàoyìng ba.",
+          "en": "As long as I'm true to myself, I'll leave the rest to karma."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你們小組報告還順利嗎？",
+          "py": "Nǐmen xiǎozǔ bàogào hái shùnlì ma?",
+          "en": "Is your group project going OK?"
+        },
+        "chips": [
+          {
+            "zh": "有人都不做事…",
+            "py": "Yǒu rén dōu bú zuò shì…",
+            "en": "Someone does nothing…"
+          },
+          {
+            "zh": "很順利！",
+            "py": "Hěn shùnlì!",
+            "en": "Going well!"
+          }
+        ],
+        "drop": {
+          "zh": "我室友吃了我的布丁，還說不是他…對得起自己就好，剩下的就交給報應吧。",
+          "py": "Wǒ shìyǒu chī le wǒ de bùdīng, hái shuō bú shì tā… Duìdeqǐ zìjǐ jiù hǎo, shèngxià de jiù jiāo gěi bàoyìng ba.",
+          "en": "My roommate ate my pudding and says it wasn't him… as long as I'm true to myself, I'll leave the rest to karma."
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "剛剛有人在公車上插隊，還踩到我的腳…",
+          "py": "Gānggāng yǒu rén zài gōngchē shàng chāduì, hái cǎi dào wǒ de jiǎo…",
+          "en": "Someone just cut in line for the bus and stepped on my foot…"
+        },
+        "options": [
+          {
+            "zh": "對得起自己就好，剩下的就交給報應吧。",
+            "py": "Duìdeqǐ zìjǐ jiù hǎo, shèngxià de jiù jiāo gěi bàoyìng ba.",
+            "en": "As long as you're true to yourself, leave the rest to karma.",
+            "vibe": "natural"
+          },
+          {
+            "zh": "對得起自己就好，所以我們也去插隊吧！",
+            "py": "Duìdeqǐ zìjǐ jiù hǎo, suǒyǐ wǒmen yě qù chāduì ba!",
+            "en": "Be true to yourself, so let's cut in line too!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好過分喔！",
+            "py": "Hǎo guòfèn o!",
+            "en": "That's so rude!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m21_bao_ying.jpg"
+      ],
+      "aliases": [
+        "剩下的就交給報應吧",
+        "交給報應",
+        "對得起自己就好"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m21_Candle"
+        ],
+        "buddy_anim": "Anim_Robot_Happy",
+        "notes": "A small candle glows; 迷友 puts its hands together, smiling a little too calmly."
+      },
+      "status": "draft",
+      "leader_notes": "Image is from a Disney Winnie the Pooh cartoon with Chinese captions added by netizens."
     }
   ]
 }

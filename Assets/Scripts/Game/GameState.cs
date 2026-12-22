@@ -71,7 +71,7 @@ namespace TeachYouMeme.Game
             return db.memes.Where(m => learned.Contains(m.id)).ToList();
         }
 
-        /// GAME STATE sent to Claude. extra = mode-specific facts, e.g. ("meme_to_drop", "m12").
+        /// GAME STATE sent to Claude. extra = mode-specific facts, e.g. ("meme_to_drop", "m03").
         public JObject Build(params (string key, string value)[] extra)
         {
             var o = new JObject
