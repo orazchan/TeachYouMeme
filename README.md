@@ -18,7 +18,7 @@ Programmers: never edit `Content/` directly. Ask the leader, or open a PR (CODEO
 
 ## Start here
 
-- Programmers: **[CLAUDE.md](CLAUDE.md)** (step-by-step setup and tasks; Claude Code reads it automatically), then **[Docs/SCENE_SETUP.md](Docs/SCENE_SETUP.md)** (build the game scene)
+- Programmers: **[CLAUDE.md](CLAUDE.md)** (step-by-step setup and tasks; Claude Code reads it automatically), then **[Docs/SCENE_SETUP.md](Docs/SCENE_SETUP.md)** (build the game scene), then **[Docs/ROOM_STYLES.md](Docs/ROOM_STYLES.md)** (next feature: 迷友 redecorates the lab)
 - Everyone: [Docs/WORKFLOW.md](Docs/WORKFLOW.md)
 - Visual team: [Docs/ASSET_CONTRACT.md](Docs/ASSET_CONTRACT.md)
 

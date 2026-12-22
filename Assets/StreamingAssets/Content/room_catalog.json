@@ -1,0 +1,29 @@
+{
+  "_comment": "Room styles and decor items 迷友 may choose from. OWNER: leader. DRAFT. Guide: Docs/ROOM_STYLES.md. An item is ready only when its prefab exists in Unity.",
+  "version": 1,
+  "default_style": "meme_lab",
+  "styles": [
+    { "id": "meme_lab",     "feeling": "the normal neon lab",                "default_decor": {} },
+    { "id": "night_market", "feeling": "busy, warm, hungry",                 "default_decor": { "ceiling": "night_market_lantern", "floor_l": "food_stall",   "desk_r": "bubble_tea_cup" } },
+    { "id": "student_dorm", "feeling": "cosy, messy, up at 3 a.m.",          "default_decor": { "ceiling": "fairy_lights",         "floor_l": "gaming_chair", "desk_r": "cat_plush" } },
+    { "id": "typhoon_day",  "feeling": "storm outside, snacks inside",       "default_decor": { "ceiling": "storm_lamp",           "floor_l": "sandbags",     "desk_r": "typhoon_snacks" } }
+  ],
+  "slots": {
+    "ceiling": "ceiling",
+    "floor_l": "floor",
+    "floor_r": "floor",
+    "desk_l": "desk",
+    "desk_r": "desk"
+  },
+  "items": {
+    "night_market_lantern": "ceiling",
+    "fairy_lights": "ceiling",
+    "storm_lamp": "ceiling",
+    "food_stall": "floor",
+    "gaming_chair": "floor",
+    "sandbags": "floor",
+    "bubble_tea_cup": "desk",
+    "cat_plush": "desk",
+    "typhoon_snacks": "desk"
+  }
+}

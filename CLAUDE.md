@@ -175,6 +175,7 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 | `Content/persona.md` | 迷友's personality = the system prompt | Leader |
 | `Content/buddy_tool.json` | The exact shape of Claude's answer | Leader (with programmers) |
 | `Content/actions_contract.json` | Allowed emotions, actions, moods, room spots, modes | Everyone agrees |
+| `Content/room_catalog.json` | Room styles and decor items 迷友 may choose (draft, see Docs/ROOM_STYLES.md) | Leader |
 | `Content/sample_replies.json` | Fake 迷友 answers (one per mode) for building without Claude | Leader |
 | `Scripts/Content/ContentLoader.cs` | Loads the 4 files above. Has **Reload content** | Programmer A |
 | `Scripts/Content/MemeData.cs` | C# classes for memes.json | Programmer A |
@@ -242,19 +243,11 @@ The scripts listen to `ActionDispatcher` by themselves: don't wire its events in
 
 **Big milestone (end of week 2): one meme works from start to end** — chat → Meme Lab → vibe check → the room reacts. With these scripts you should reach it in the first days; spend the rest of the time on polish and art.
 
-### Later (stretch goal): room decor — do NOT start before the main game works
-Idea: 迷友 can also **add or remove decor items** in the room (a reward when the player uses a meme well, or an item disappears when friendship drops), so every player's room looks different.
-- Planned action (not in the contract yet):
-  ```json
-  { "type": "decor", "value": "add",    "item": "plant" }
-  { "type": "decor", "value": "remove", "item": "plant" }
-  ```
-- Draft item list (the leader decides the final list): `plant, bubble_tea_cup, scooter_helmet, night_market_lantern, cat_plush, gaming_chair, typhoon_snacks, mahjong_set`
-- Order of work, only after the big milestone is done:
-  1. Leader adds `decor` + the item list to `actions_contract.json`, `buddy_tool.json` and `persona.md`.
-  2. Visual B makes the models (`Decor_<item>`, e.g. `Decor_plant`).
-  3. Programmer B adds an `onDecor` event in `ActionDispatcher` and shows/hides the items in the room.
-- Until step 1 is done, `ActionDispatcher` skips any `decor` action (unknown type). That is expected.
+### Next feature: room styles — start only after the main game works
+迷友 can **redecorate the lab by itself**: the player asks for a feeling (night market, student dorm, typhoon day), Claude edits `room.json`, Unity checks it and changes the room.
+- Full guide with the tasks for Programmer A and B: **[Docs/ROOM_STYLES.md](Docs/ROOM_STYLES.md)**
+- Allowed styles, slots and items (leader, draft): `Content/room_catalog.json`
+- This replaces the old idea of a `decor` action in `buddy_turn`. Do not add that action.
 
 ---
 
