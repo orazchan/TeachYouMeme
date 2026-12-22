@@ -126,7 +126,7 @@ Do it first with **Use Sample Replies = ON** (works for everyone). Then, on a co
 2. Create an empty GameObject called `AI`.
 3. Add these 4 components to it: `ContentLoader`, `ClaudeClient`, `ActionDispatcher`, `AITestHarness`.
 4. On `ClaudeClient`, tick **Use Sample Replies** (no Claude needed).
-   Press **Play**. The panel should say **"Content: 6 memes"**, and the Console shows `[Claude] Using SAMPLE replies`.
+   Press **Play**. The panel should say **"Content: 19 memes"**, and the Console shows `[Claude] Using SAMPLE replies`.
    Later, untick it to use real Claude: the Console then shows `[Claude] Using Claude Code at: …`.
    If the path is wrong, paste the path from Step 5.4 into **Claude Path** on the `ClaudeClient` component.
 5. Try the 3 modes:

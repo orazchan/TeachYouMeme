@@ -34,11 +34,19 @@ Player types / taps a reply
 
 Meme Lab content (characters, origin, usage) comes straight from `memes.json`, not from the AI, so it is always accurate.
 
-## Content status (2026-12-21)
+## Content status (2026-12-22)
 
-6 memes, all from the leader's images, all `status: draft`. The leader verifies each one and sets `status: verified`.
-m06 是在哈囉 · m11 喔是喔，真的假的 5555 · m12 真的假的啊！！ · m13 漂亮寶貝不幹了 · m14 就是我 · m15 啊你是在衝三小
-(The ids are kept as they were, so image names and saves don't break. 迷友 may only use these memes, also in small talk.)
+19 memes, all from the leader's images, all `status: draft`. The leader verifies each one and sets `status: verified`.
+Only memes whose meaning and origin are clear are kept; simplified-Chinese and mainland-origin memes were left out.
+
+- m06 是在哈囉 (2 images) · m11 喔是喔，真的假的 5555 · m12 真的假的啊！！ · m13 漂亮寶貝不幹了 · m14 就是我 · m15 啊你是在衝三小
+- m16 87分，不能再高了 · m17 李組長眉頭一皺，發覺案情並不單純 · m18 本來應該從從容容、游刃有餘 · m19 是這樣嗎 · m20 你是在哭喔
+- m21 蛋雕！ · m22 修但幾勒 / 先不要 (3 images) · m23 真嗣拿你沒辦法 · m24 好敢講，真是不要臉 · m25 與其噓寒問暖，不如匯筆巨款
+- m26 蛤？ · m27 關我屁事 · m28 有本事你就開除我
+
+**One meme, many images:** a meme can list several `images` (versions with the same meaning). 迷友 shows a random one;
+when the player answers with the same meme, the game shows a *different* image. `aliases` lists other spellings
+(e.g. 是在哈囉？), so the game still recognises the meme in the player's text.
 
 Meme images in `Content/images/` are shown in the game as they are (chat cards and stickers). This is a small class project, so using the original meme images is fine.
 

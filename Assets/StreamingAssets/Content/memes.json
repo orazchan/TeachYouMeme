@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updated": "2026-12-21",
+  "version": 3,
+  "updated": "2026-12-22",
   "owner": "leader (orazchan)",
   "tags": {
     "sound": "諧音 sound play / Hokkien",
@@ -140,7 +140,8 @@
         ]
       },
       "images": [
-        "images/m06_shi_zai_ha_luo.png"
+        "images/m06_shi_zai_ha_luo.png",
+        "images/m06_chick.jpg"
       ],
       "scene_3d": {
         "props": [
@@ -150,7 +151,11 @@
         "notes": "Speech bubble '哈囉??'."
       },
       "status": "draft",
-      "leader_notes": "Reference image added."
+      "leader_notes": "Reference image added.",
+      "aliases": [
+        "是在哈囉？",
+        "是在哈囉!"
+      ]
     },
     {
       "id": "m11",
@@ -792,6 +797,1689 @@
       },
       "status": "draft",
       "leader_notes": "Mildly vulgar. Leader decides whether to keep it; if kept, 迷友 must always warn it's for close friends only."
+    },
+    {
+      "id": "m16",
+      "zh": "87分，不能再高了",
+      "py": "bāshíqī fēn, bù néng zài gāo le",
+      "tag": "sound",
+      "emotion": "smug",
+      "color": "#ffd6a5",
+      "gloss": "\"87 points, can't go any higher\": pretends to give a score, but secretly calls someone an idiot (87 sounds like 白癡).",
+      "chars": [
+        {
+          "c": "8",
+          "py": "bā",
+          "meaning": "eight, sounds like 白 bái"
+        },
+        {
+          "c": "7",
+          "py": "qī",
+          "meaning": "seven, sounds like 癡 chī"
+        },
+        {
+          "c": "分",
+          "py": "fēn",
+          "meaning": "points (score)"
+        },
+        {
+          "c": "不能",
+          "py": "bù néng",
+          "meaning": "cannot"
+        },
+        {
+          "c": "再",
+          "py": "zài",
+          "meaning": "any more"
+        },
+        {
+          "c": "高",
+          "py": "gāo",
+          "meaning": "high"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「87」唸起來很像「白癡」。",
+          "py": "\"Bā qī\" niàn qǐlái hěn xiàng \"báichī\".",
+          "en": "87 (bā qī) sounds a lot like 白癡 (báichī), \"idiot\"."
+        },
+        {
+          "zh": "台灣網友常說「你很87欸」，意思是你很笨。",
+          "py": "Táiwān wǎngyǒu cháng shuō \"nǐ hěn bāqī ei\", yìsi shì nǐ hěn bèn.",
+          "en": "Taiwanese netizens say \"you're so 87\" to mean \"you're so dumb\"."
+        },
+        {
+          "zh": "「最高87分，不能再高了」假裝在打分數，其實在笑你。",
+          "py": "\"Zuìgāo bāshíqī fēn, bù néng zài gāo le\" jiǎzhuāng zài dǎ fēnshù, qíshí zài xiào nǐ.",
+          "en": "\"87 at most, can't go higher\" pretends to rate you, but it's really teasing you."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我把手機放進冰箱，找了一個小時。",
+          "py": "Wǒ bǎ shǒujī fàng jìn bīngxiāng, zhǎo le yí ge xiǎoshí.",
+          "en": "I put my phone in the fridge and looked for it for an hour."
+        },
+        {
+          "speaker": "B",
+          "zh": "87分，不能再高了。",
+          "py": "Bāshíqī fēn, bù néng zài gāo le.",
+          "en": "87 points, can't go any higher."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你今天上課怎麼樣？",
+          "py": "Nǐ jīntiān shàngkè zěnmeyàng?",
+          "en": "How was class today?"
+        },
+        "chips": [
+          {
+            "zh": "我睡過頭了…",
+            "py": "Wǒ shuì guò tóu le…",
+            "en": "I overslept…"
+          },
+          {
+            "zh": "還不錯！",
+            "py": "Hái búcuò!",
+            "en": "Not bad!"
+          }
+        ],
+        "drop": {
+          "zh": "我今天把外套穿反去上課，全班都在笑…87分，不能再高了。",
+          "py": "Wǒ jīntiān bǎ wàitào chuān fǎn qù shàngkè, quán bān dōu zài xiào… Bāshíqī fēn, bù néng zài gāo le.",
+          "en": "I wore my jacket inside out to class today and everyone laughed… 87 points, can't go higher."
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我剛剛用洗髮精洗碗。",
+          "py": "Wǒ gānggāng yòng xǐfàjīng xǐ wǎn.",
+          "en": "I just washed the dishes with shampoo."
+        },
+        "options": [
+          {
+            "zh": "87分，不能再高了！",
+            "py": "Bāshíqī fēn, bù néng zài gāo le!",
+            "en": "87 points, can't go any higher!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "87分？你考得很好欸！",
+            "py": "Bāshíqī fēn? Nǐ kǎo de hěn hǎo ei!",
+            "en": "87 points? You did really well on the test!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "怎麼會這樣？",
+            "py": "Zěnme huì zhèyàng?",
+            "en": "How did that happen?",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m16_87_fen.jpg"
+      ],
+      "aliases": [
+        "最高87分不能再高了",
+        "87分不能在高了"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m16_ScoreCards"
+        ],
+        "buddy_anim": "Anim_Robot_Laugh",
+        "notes": "Judges hold up \"87\" score cards; 迷友 laughs."
+      },
+      "status": "draft",
+      "leader_notes": "Image subtitle has the common typo 在 for 再; aliases accept both."
+    },
+    {
+      "id": "m17",
+      "zh": "李組長眉頭一皺，發覺案情並不單純",
+      "py": "Lǐ zǔzhǎng méitóu yí zhòu, fājué ànqíng bìng bù dānchún",
+      "tag": "react",
+      "emotion": "thinking",
+      "color": "#bde0fe",
+      "gloss": "\"Captain Li frowns and realizes the case is not that simple\": something smells fishy.",
+      "chars": [
+        {
+          "c": "組長",
+          "py": "zǔzhǎng",
+          "meaning": "team leader (police captain)"
+        },
+        {
+          "c": "眉頭",
+          "py": "méitóu",
+          "meaning": "brows"
+        },
+        {
+          "c": "皺",
+          "py": "zhòu",
+          "meaning": "to frown"
+        },
+        {
+          "c": "發覺",
+          "py": "fājué",
+          "meaning": "to realize"
+        },
+        {
+          "c": "案情",
+          "py": "ànqíng",
+          "meaning": "details of a case"
+        },
+        {
+          "c": "單純",
+          "py": "dānchún",
+          "meaning": "simple"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這句話來自台灣以前的一支電視廣告，演得像警匪劇。",
+          "py": "Zhè jù huà láizì Táiwān yǐqián de yì zhī diànshì guǎnggào, yǎn de xiàng jǐngfěi jù.",
+          "en": "It comes from an old Taiwanese TV commercial acted like a police drama."
+        },
+        {
+          "zh": "李組長一皺眉，就知道事情不簡單。",
+          "py": "Lǐ zǔzhǎng yí zhòu méi, jiù zhīdào shìqing bù jiǎndān.",
+          "en": "As soon as Captain Li frowns, he knows something is up."
+        },
+        {
+          "zh": "現在大家用它說：這件事怪怪的！",
+          "py": "Xiànzài dàjiā yòng tā shuō: zhè jiàn shì guàiguài de!",
+          "en": "Now people use it to say: something about this is weird!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我室友最近每天都很早回家，還一直偷笑。",
+          "py": "Wǒ shìyǒu zuìjìn měitiān dōu hěn zǎo huíjiā, hái yìzhí tōu xiào.",
+          "en": "My roommate comes home early every day lately and keeps smiling to himself."
+        },
+        {
+          "speaker": "B",
+          "zh": "李組長眉頭一皺，發覺案情並不單純…",
+          "py": "Lǐ zǔzhǎng méitóu yí zhòu, fājué ànqíng bìng bù dānchún…",
+          "en": "Captain Li frowns: this case is not that simple…"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你室友最近怎麼樣？",
+          "py": "Nǐ shìyǒu zuìjìn zěnmeyàng?",
+          "en": "How is your roommate lately?"
+        },
+        "chips": [
+          {
+            "zh": "有點奇怪…",
+            "py": "Yǒudiǎn qíguài…",
+            "en": "A bit strange…"
+          },
+          {
+            "zh": "很正常啊。",
+            "py": "Hěn zhèngcháng a.",
+            "en": "Pretty normal."
+          }
+        ],
+        "drop": {
+          "zh": "我放在冰箱的蛋糕不見了，只剩一支叉子…李組長眉頭一皺，發覺案情並不單純。",
+          "py": "Wǒ fàng zài bīngxiāng de dàngāo bú jiàn le, zhǐ shèng yì zhī chāzi… Lǐ zǔzhǎng méitóu yí zhòu, fājué ànqíng bìng bù dānchún.",
+          "en": "My cake in the fridge is gone, only a fork is left… Captain Li frowns: this case is not that simple."
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我同學說他只是去買個飲料，結果三個小時後才回來，還換了一件衣服。",
+          "py": "Wǒ tóngxué shuō tā zhǐshì qù mǎi ge yǐnliào, jiéguǒ sān ge xiǎoshí hòu cái huílái, hái huàn le yí jiàn yīfu.",
+          "en": "My classmate said he was just getting a drink, came back three hours later, in different clothes."
+        },
+        "options": [
+          {
+            "zh": "李組長眉頭一皺，發覺案情並不單純…",
+            "py": "Lǐ zǔzhǎng méitóu yí zhòu, fājué ànqíng bìng bù dānchún…",
+            "en": "Captain Li frowns: this case is not that simple…",
+            "vibe": "natural"
+          },
+          {
+            "zh": "李組長眉頭一皺，祝你生日快樂！",
+            "py": "Lǐ zǔzhǎng méitóu yí zhòu, zhù nǐ shēngrì kuàilè!",
+            "en": "Captain Li frowns: happy birthday!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "他可能在排隊吧。",
+            "py": "Tā kěnéng zài páiduì ba.",
+            "en": "Maybe he was waiting in line.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m17_li_zu_zhang.jpg"
+      ],
+      "aliases": [
+        "發覺案情並不單純",
+        "案情並不單純",
+        "李組長眉頭一皺"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m17_MagnifyingGlass"
+        ],
+        "buddy_anim": "Anim_Robot_Hide",
+        "notes": "A giant magnifying glass; 迷友 peeks out like a detective."
+      },
+      "status": "draft",
+      "leader_notes": "Origin: an old TV commercial parodying a police drama (the image shows a health-supplement brand logo). Leader: confirm the exact ad if you want to name it."
+    },
+    {
+      "id": "m18",
+      "zh": "本來應該從從容容、游刃有餘",
+      "py": "Běnlái yīnggāi cóngcóngróngróng, yóurènyǒuyú",
+      "tag": "life",
+      "emotion": "shocked",
+      "color": "#ffc6ff",
+      "gloss": "\"It should have been calm and effortless… (now it's a mad scramble)\": for plans that turned into chaos.",
+      "chars": [
+        {
+          "c": "本來",
+          "py": "běnlái",
+          "meaning": "originally"
+        },
+        {
+          "c": "應該",
+          "py": "yīnggāi",
+          "meaning": "should"
+        },
+        {
+          "c": "從容",
+          "py": "cóngróng",
+          "meaning": "calm, unhurried"
+        },
+        {
+          "c": "游刃有餘",
+          "py": "yóurènyǒuyú",
+          "meaning": "handle it with ease"
+        },
+        {
+          "c": "匆忙",
+          "py": "cōngmáng",
+          "meaning": "in a rush"
+        },
+        {
+          "c": "連滾帶爬",
+          "py": "liángǔndàipá",
+          "meaning": "rolling and crawling"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "台北市議員王世堅在議會質詢時，很激動地說了這段話。",
+          "py": "Táiběi shì yìyuán Wáng Shìjiān zài yìhuì zhìxún shí, hěn jīdòng de shuō le zhè duàn huà.",
+          "en": "Taipei city councilor Wang Shih-chien said this, very worked up, during a council session."
+        },
+        {
+          "zh": "完整是：本來應該從從容容、游刃有餘，現在是匆匆忙忙、連滾帶爬。",
+          "py": "Wánzhěng shì: běnlái yīnggāi cóngcóngróngróng, yóurènyǒuyú, xiànzài shì cōngcōngmángmáng, liángǔndàipá.",
+          "en": "In full: it should have been calm and easy; now it's rushed, rolling and crawling."
+        },
+        {
+          "zh": "影片爆紅，大家拿來形容趕死線的自己。",
+          "py": "Yǐngpiàn bàohóng, dàjiā ná lái xíngróng gǎn sǐxiàn de zìjǐ.",
+          "en": "The clip went viral; people use it for themselves rushing a deadline."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "報告明天就要交了，你寫完了嗎？",
+          "py": "Bàogào míngtiān jiù yào jiāo le, nǐ xiě wán le ma?",
+          "en": "The report is due tomorrow, are you done?"
+        },
+        {
+          "speaker": "B",
+          "zh": "本來應該從從容容、游刃有餘，現在是匆匆忙忙、連滾帶爬…",
+          "py": "Běnlái yīnggāi cóngcóngróngróng, yóurènyǒuyú, xiànzài shì cōngcōngmángmáng, liángǔndàipá…",
+          "en": "It should have been calm and easy… now I'm rolling and crawling…"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你的期末報告寫得怎麼樣？",
+          "py": "Nǐ de qímò bàogào xiě de zěnmeyàng?",
+          "en": "How is your final report going?"
+        },
+        "chips": [
+          {
+            "zh": "還沒開始…",
+            "py": "Hái méi kāishǐ…",
+            "en": "Haven't started…"
+          },
+          {
+            "zh": "快寫完了！",
+            "py": "Kuài xiě wán le!",
+            "en": "Almost done!"
+          }
+        ],
+        "drop": {
+          "zh": "我上禮拜就想開始寫，結果拖到今天…本來應該從從容容、游刃有餘，現在是匆匆忙忙、連滾帶爬！",
+          "py": "Wǒ shàng lǐbài jiù xiǎng kāishǐ xiě, jiéguǒ tuō dào jīntiān… Běnlái yīnggāi cóngcóngróngróng, yóurènyǒuyú, xiànzài shì cōngcōngmángmáng, liángǔndàipá!",
+          "en": "I meant to start last week but put it off till today… it should have been calm and easy, now it's a mad scramble!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "你不是說要早點出門嗎？現在離上課只剩五分鐘欸！",
+          "py": "Nǐ bú shì shuō yào zǎo diǎn chūmén ma? Xiànzài lí shàngkè zhǐ shèng wǔ fēnzhōng ei!",
+          "en": "Weren't you leaving early? Class starts in five minutes!"
+        },
+        "options": [
+          {
+            "zh": "本來應該從從容容、游刃有餘…現在是連滾帶爬！",
+            "py": "Běnlái yīnggāi cóngcóngróngróng, yóurènyǒuyú… xiànzài shì liángǔndàipá!",
+            "en": "It should have been calm and easy… now I'm rolling and crawling!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "我今天從從容容、游刃有餘，好輕鬆！",
+            "py": "Wǒ jīntiān cóngcóngróngróng, yóurènyǒuyú, hǎo qīngsōng!",
+            "en": "Today I'm calm and effortless, so relaxed!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "我要遲到了！",
+            "py": "Wǒ yào chídào le!",
+            "en": "I'm going to be late!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m18_cong_cong_rong_rong.jpg"
+      ],
+      "aliases": [
+        "從從容容游刃有餘",
+        "匆匆忙忙連滾帶爬",
+        "從從容容"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m18_Clock"
+        ],
+        "buddy_anim": "Anim_Robot_Shake",
+        "notes": "A big ticking clock; 迷友 waves its arms in panic."
+      },
+      "status": "draft",
+      "leader_notes": "Quote from Taipei city councilor Wang Shih-chien (real person). Leader: check you are OK showing his photo."
+    },
+    {
+      "id": "m19",
+      "zh": "是這樣嗎",
+      "py": "shì zhèyàng ma",
+      "tag": "react",
+      "emotion": "smug",
+      "color": "#fdffb6",
+      "gloss": "\"Is that so~?\": a doubtful, slightly sassy reply when you don't believe someone.",
+      "chars": [
+        {
+          "c": "是",
+          "py": "shì",
+          "meaning": "is"
+        },
+        {
+          "c": "這樣",
+          "py": "zhèyàng",
+          "meaning": "like this, so"
+        },
+        {
+          "c": "嗎",
+          "py": "ma",
+          "meaning": "question particle"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這張圖來自台灣連續劇《台灣龍捲風》。",
+          "py": "Zhè zhāng tú láizì Táiwān liánxùjù \"Táiwān Lóngjuǎnfēng\".",
+          "en": "The picture is from the Taiwanese TV drama \"Taiwan Tornado\"."
+        },
+        {
+          "zh": "演員誇張又懷疑的表情，配上「是這樣嗎」超好笑。",
+          "py": "Yǎnyuán kuāzhāng yòu huáiyí de biǎoqíng, pèi shàng \"shì zhèyàng ma\" chāo hǎoxiào.",
+          "en": "The actress's dramatic, doubtful face with \"is that so?\" is hilarious."
+        },
+        {
+          "zh": "不相信對方的時候，用它回覆最有戲。",
+          "py": "Bù xiāngxìn duìfāng de shíhou, yòng tā huífù zuì yǒu xì.",
+          "en": "When you don't believe someone, it's the most dramatic reply."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我這次考試一定一百分。",
+          "py": "Wǒ zhè cì kǎoshì yídìng yìbǎi fēn.",
+          "en": "I'll definitely get 100 on this test."
+        },
+        {
+          "speaker": "B",
+          "zh": "是這樣嗎～",
+          "py": "Shì zhèyàng ma~",
+          "en": "Is that so~?"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你週末做了什麼？",
+          "py": "Nǐ zhōumò zuò le shénme?",
+          "en": "What did you do on the weekend?"
+        },
+        "chips": [
+          {
+            "zh": "在家讀書！",
+            "py": "Zài jiā dúshū!",
+            "en": "Studied at home!"
+          },
+          {
+            "zh": "出去玩～",
+            "py": "Chūqù wán~",
+            "en": "Went out~"
+          }
+        ],
+        "drop": {
+          "zh": "你說你在家讀書？是這樣嗎～我怎麼看到你的限動在夜市？",
+          "py": "Nǐ shuō nǐ zài jiā dúshū? Shì zhèyàng ma~ Wǒ zěnme kàndào nǐ de xiàndòng zài yèshì?",
+          "en": "You say you studied at home? Is that so~? Then why is your story at the night market?"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我跟你說，我昨天只吃了一點點宵夜。",
+          "py": "Wǒ gēn nǐ shuō, wǒ zuótiān zhǐ chī le yìdiǎndiǎn xiāoyè.",
+          "en": "Let me tell you, I only had a tiny late-night snack yesterday."
+        },
+        "options": [
+          {
+            "zh": "是這樣嗎～那桌上三個便當是誰的？",
+            "py": "Shì zhèyàng ma~ Nà zhuō shàng sān ge biàndāng shì shéi de?",
+            "en": "Is that so~? Then whose are the three lunchboxes on the table?",
+            "vibe": "natural"
+          },
+          {
+            "zh": "是這樣嗎！太好了，我好開心！",
+            "py": "Shì zhèyàng ma! Tài hǎo le, wǒ hǎo kāixīn!",
+            "en": "Is that so! Great, I'm so happy!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "喔，好。",
+            "py": "Ō, hǎo.",
+            "en": "Oh, OK.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m19_shi_zhe_yang_ma.jpg"
+      ],
+      "aliases": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m19_Sparkles"
+        ],
+        "buddy_anim": "Anim_Robot_Laugh",
+        "notes": "Drama-style sparkles; 迷友 squints with a doubtful look."
+      },
+      "status": "draft",
+      "leader_notes": "Screenshot of a real actress from the drama."
+    },
+    {
+      "id": "m20",
+      "zh": "你是在哭喔",
+      "py": "nǐ shì zài kū o",
+      "tag": "react",
+      "emotion": "smug",
+      "color": "#a0c4ff",
+      "gloss": "\"Are you crying?\": teasing someone who complains about something small.",
+      "chars": [
+        {
+          "c": "你",
+          "py": "nǐ",
+          "meaning": "you"
+        },
+        {
+          "c": "是在",
+          "py": "shì zài",
+          "meaning": "are (doing)"
+        },
+        {
+          "c": "哭",
+          "py": "kū",
+          "meaning": "to cry"
+        },
+        {
+          "c": "喔",
+          "py": "o",
+          "meaning": "Taiwanese tone particle"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這張圖來自台灣八點檔連續劇《天之驕女》。",
+          "py": "Zhè zhāng tú láizì Táiwān bā diǎn dàng liánxùjù \"Tiān zhī Jiāonǚ\".",
+          "en": "The picture is from the Taiwanese prime-time drama \"Tian Zhi Jiao Nu\"."
+        },
+        {
+          "zh": "「你是在哭喔」不是真的關心，是在笑對方太愛抱怨。",
+          "py": "\"Nǐ shì zài kū o\" bú shì zhēn de guānxīn, shì zài xiào duìfāng tài ài bàoyuàn.",
+          "en": "\"Are you crying?\" isn't real concern; it teases someone for complaining too much."
+        },
+        {
+          "zh": "句型「你是在…喔」在台灣很常用，像「是在哈囉」。",
+          "py": "Jùxíng \"nǐ shì zài… o\" zài Táiwān hěn chángyòng, xiàng \"shì zài hā luō\".",
+          "en": "The pattern \"你是在…喔\" is very common in Taiwan, like 是在哈囉."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我的珍奶冰塊太多了…",
+          "py": "Wǒ de zhēnnǎi bīngkuài tài duō le…",
+          "en": "My bubble tea has too much ice…"
+        },
+        {
+          "speaker": "B",
+          "zh": "你是在哭喔？",
+          "py": "Nǐ shì zài kū o?",
+          "en": "Are you crying?"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你今天過得好嗎？",
+          "py": "Nǐ jīntiān guò de hǎo ma?",
+          "en": "How was your day?"
+        },
+        "chips": [
+          {
+            "zh": "好累喔…",
+            "py": "Hǎo lèi o…",
+            "en": "So tired…"
+          },
+          {
+            "zh": "還不錯！",
+            "py": "Hái búcuò!",
+            "en": "Not bad!"
+          }
+        ],
+        "drop": {
+          "zh": "我朋友因為雞排少了一塊就生氣一整天…你是在哭喔？",
+          "py": "Wǒ péngyǒu yīnwèi jīpái shǎo le yí kuài jiù shēngqì yì zhěng tiān… Nǐ shì zài kū o?",
+          "en": "My friend was mad all day because his fried chicken was missing one piece… are you crying?"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "嗚嗚，我的手機殼刮到一點點了…",
+          "py": "Wūwū, wǒ de shǒujī ké guā dào yìdiǎndiǎn le…",
+          "en": "Waaah, my phone case got a tiny scratch…"
+        },
+        "options": [
+          {
+            "zh": "你是在哭喔？才一點點而已！",
+            "py": "Nǐ shì zài kū o? Cái yìdiǎndiǎn éryǐ!",
+            "en": "Are you crying? It's just a tiny scratch!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "你是在哭喔？我們快去看醫生！",
+            "py": "Nǐ shì zài kū o? Wǒmen kuài qù kàn yīshēng!",
+            "en": "Are you crying? Let's go see a doctor!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "沒關係啦。",
+            "py": "Méi guānxi la.",
+            "en": "It's fine.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m20_ni_shi_zai_ku_o.jpg"
+      ],
+      "aliases": [
+        "你是在哭喔"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m20_Tissues"
+        ],
+        "buddy_anim": "Anim_Robot_Laugh",
+        "notes": "A tissue box pops up; 迷友 laughs at you."
+      },
+      "status": "draft",
+      "leader_notes": "Screenshot of a real actress from the drama. The image writes 喔 (same as 喔 here)."
+    },
+    {
+      "id": "m21",
+      "zh": "蛋雕！",
+      "py": "dàn diāo!",
+      "tag": "sound",
+      "emotion": "laughing",
+      "color": "#caffbf",
+      "gloss": "\"Toss it!\": Taiwanese Hokkien 擲掉 (tàn-tiāu, \"throw it away\") written with look-alike sounds 蛋雕 (\"egg carving\").",
+      "chars": [
+        {
+          "c": "蛋",
+          "py": "dàn",
+          "meaning": "\"egg\": here only for the sound tàn"
+        },
+        {
+          "c": "雕",
+          "py": "diāo",
+          "meaning": "\"to carve\": here only for the sound tiāu"
+        },
+        {
+          "c": "擲",
+          "py": "tàn (Hokkien)",
+          "meaning": "to throw"
+        },
+        {
+          "c": "掉",
+          "py": "tiāu (Hokkien)",
+          "meaning": "away"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「蛋雕」是台語「擲掉」的諧音，意思是「丟掉」。",
+          "py": "\"Dàn diāo\" shì Táiyǔ \"tàn-tiāu\" de xiéyīn, yìsi shì \"diū diào\".",
+          "en": "蛋雕 sounds like Hokkien 擲掉 (tàn-tiāu): \"throw it away\"."
+        },
+        {
+          "zh": "網友把它配上卡通《小天使》推輪椅的畫面，好像要把東西丟下山。",
+          "py": "Wǎngyǒu bǎ tā pèi shàng kǎtōng \"Xiǎo Tiānshǐ\" tuī lúnyǐ de huàmiàn, hǎoxiàng yào bǎ dōngxi diū xià shān.",
+          "en": "Netizens put it on a scene from the cartoon \"Heidi\" pushing a wheelchair, as if throwing it down the mountain."
+        },
+        {
+          "zh": "想丟掉東西或甩掉麻煩，就大喊：蛋雕！",
+          "py": "Xiǎng diūdiào dōngxi huò shuǎidiào máfan, jiù dà hǎn: dàn diāo!",
+          "en": "When you want to throw something out or ditch a problem, shout: 蛋雕!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "這件衣服我三年沒穿了…",
+          "py": "Zhè jiàn yīfu wǒ sān nián méi chuān le…",
+          "en": "I haven't worn this shirt in three years…"
+        },
+        {
+          "speaker": "B",
+          "zh": "蛋雕！",
+          "py": "Dàn diāo!",
+          "en": "Toss it!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你房間整理好了嗎？",
+          "py": "Nǐ fángjiān zhěnglǐ hǎo le ma?",
+          "en": "Have you tidied your room?"
+        },
+        "chips": [
+          {
+            "zh": "東西好多…",
+            "py": "Dōngxi hǎo duō…",
+            "en": "So much stuff…"
+          },
+          {
+            "zh": "還沒開始。",
+            "py": "Hái méi kāishǐ.",
+            "en": "Haven't started."
+          }
+        ],
+        "drop": {
+          "zh": "我剛剛找到國中的考卷，三十分…蛋雕！",
+          "py": "Wǒ gānggāng zhǎodào guózhōng de kǎojuàn, sānshí fēn… Dàn diāo!",
+          "en": "I just found my middle-school test, 30 points… toss it!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我的冰箱裡有一盒上個月的便當…",
+          "py": "Wǒ de bīngxiāng lǐ yǒu yì hé shàng ge yuè de biàndāng…",
+          "en": "There's a lunchbox from last month in my fridge…"
+        },
+        "options": [
+          {
+            "zh": "蛋雕！快丟掉啦！",
+            "py": "Dàn diāo! Kuài diūdiào la!",
+            "en": "Toss it! Throw it out now!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "蛋雕？聽起來好好吃喔！",
+            "py": "Dàn diāo? Tīng qǐlái hǎo hǎochī o!",
+            "en": "Egg carving? Sounds delicious!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好噁喔。",
+            "py": "Hǎo ě o.",
+            "en": "So gross.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m21_dan_diao.jpg"
+      ],
+      "aliases": [
+        "蛋雕",
+        "擲掉"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m21_TrashCan"
+        ],
+        "buddy_anim": "Anim_Robot_Spin",
+        "notes": "A trash can appears; 迷友 spins and \"throws\" something away."
+      },
+      "status": "draft",
+      "leader_notes": "Hokkien romanization (tàn-tiāu) follows the Taiwanese Romanization system; leader may double-check."
+    },
+    {
+      "id": "m22",
+      "zh": "修但幾勒",
+      "py": "xiū dàn jǐ lè",
+      "tag": "sound",
+      "emotion": "shocked",
+      "color": "#ffadad",
+      "gloss": "\"Hold up, wait a sec!\": Taiwanese Hokkien 小等一下 (sió-tán--tsi̍t-leh) written with look-alike sounds. Often paired with 先不要 (\"not yet!\").",
+      "chars": [
+        {
+          "c": "修",
+          "py": "xiū",
+          "meaning": "sound of sió (Hokkien 小, \"a little\")"
+        },
+        {
+          "c": "但",
+          "py": "dàn",
+          "meaning": "sound of tán (Hokkien 等, \"wait\")"
+        },
+        {
+          "c": "幾勒",
+          "py": "jǐ lè",
+          "meaning": "sound of tsi̍t-leh (Hokkien 一下, \"a moment\")"
+        },
+        {
+          "c": "先不要",
+          "py": "xiān bú yào",
+          "meaning": "Mandarin: \"not yet / don't\""
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「修但幾勒」是台語「小等一下」的諧音，意思是「等一下」。",
+          "py": "\"Xiū dàn jǐ lè\" shì Táiyǔ \"sió-tán--tsi̍t-leh\" de xiéyīn, yìsi shì \"děng yíxià\".",
+          "en": "修但幾勒 sounds like Hokkien \"sió-tán--tsi̍t-leh\": \"wait a moment\"."
+        },
+        {
+          "zh": "網友常配上伸手叫人停下來的卡通人物，再加一句「先不要」。",
+          "py": "Wǎngyǒu cháng pèi shàng shēn shǒu jiào rén tíng xiàlái de kǎtōng rénwù, zài jiā yí jù \"xiān bú yào\".",
+          "en": "Netizens pair it with a cartoon guy stretching out his hands to stop you, plus \"先不要\" (not yet!)."
+        },
+        {
+          "zh": "別人太急、太衝動的時候，就說：修但幾勒！",
+          "py": "Biérén tài jí, tài chōngdòng de shíhou, jiù shuō: xiū dàn jǐ lè!",
+          "en": "When someone is rushing or too impulsive, say: 修但幾勒!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我們現在就去吃宵夜！",
+          "py": "Wǒmen xiànzài jiù qù chī xiāoyè!",
+          "en": "Let's go get a late-night snack right now!"
+        },
+        {
+          "speaker": "B",
+          "zh": "修但幾勒！我還沒穿鞋！",
+          "py": "Xiū dàn jǐ lè! Wǒ hái méi chuān xié!",
+          "en": "Hold up! I haven't put my shoes on!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "今天晚上要做什麼？",
+          "py": "Jīntiān wǎnshàng yào zuò shénme?",
+          "en": "What are you doing tonight?"
+        },
+        "chips": [
+          {
+            "zh": "去夜市！",
+            "py": "Qù yèshì!",
+            "en": "Night market!"
+          },
+          {
+            "zh": "不知道欸。",
+            "py": "Bù zhīdào ei.",
+            "en": "No idea."
+          }
+        ],
+        "drop": {
+          "zh": "我朋友說要現在出發去墾丁…修但幾勒！先不要！明天要考試欸！",
+          "py": "Wǒ péngyǒu shuō yào xiànzài chūfā qù Kěndīng… Xiū dàn jǐ lè! Xiān bú yào! Míngtiān yào kǎoshì ei!",
+          "en": "My friend wants to leave for Kenting right now… hold up! Not yet! There's a test tomorrow!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "走！我們現在去夜市吃十串雞排！",
+          "py": "Zǒu! Wǒmen xiànzài qù yèshì chī shí chuàn jīpái!",
+          "en": "Let's go! Ten fried chicken cutlets at the night market, right now!"
+        },
+        "options": [
+          {
+            "zh": "修但幾勒！先不要，我還在減肥！",
+            "py": "Xiū dàn jǐ lè! Xiān bú yào, wǒ hái zài jiǎnféi!",
+            "en": "Hold up! Not yet, I'm on a diet!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "修但幾勒，我們快走吧！",
+            "py": "Xiū dàn jǐ lè, wǒmen kuài zǒu ba!",
+            "en": "Wait a sec, let's hurry and go!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好啊！",
+            "py": "Hǎo a!",
+            "en": "Sure!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m22_xiu_dan_ji_le.jpg",
+        "images/m22_xian_bu_yao.jpg",
+        "images/m22_xiu_dan_ji_le_2.jpg"
+      ],
+      "aliases": [
+        "先不要",
+        "修但幾咧",
+        "小等一下"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m22_StopSign"
+        ],
+        "buddy_anim": "Anim_Robot_Shake",
+        "notes": "A big stop sign; 迷友 holds out both hands: \"wait!\""
+      },
+      "status": "draft",
+      "leader_notes": "One meme type with 3 images (修但幾勒 / 先不要). The classroom photo shows real students; leader: check you are OK using it."
+    },
+    {
+      "id": "m23",
+      "zh": "真嗣拿你沒辦法",
+      "py": "Zhēnsì ná nǐ méi bànfǎ",
+      "tag": "sound",
+      "emotion": "happy",
+      "color": "#d0f4de",
+      "gloss": "\"You're impossible (I can't deal with you)\", said fondly. 真嗣 (Shinji) sounds like 真是 (\"really\").",
+      "chars": [
+        {
+          "c": "真嗣",
+          "py": "Zhēnsì",
+          "meaning": "Shinji, from the anime Evangelion; sounds like 真是 zhēnshì \"really\""
+        },
+        {
+          "c": "拿",
+          "py": "ná",
+          "meaning": "to handle"
+        },
+        {
+          "c": "沒辦法",
+          "py": "méi bànfǎ",
+          "meaning": "no way, can't do anything"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「真嗣」是動畫《新世紀福音戰士》的主角碇真嗣。",
+          "py": "\"Zhēnsì\" shì dònghuà \"Xīn Shìjì Fúyīn Zhànshì\" de zhǔjué Dìng Zhēnsì.",
+          "en": "真嗣 is Shinji Ikari, the main character of the anime Evangelion."
+        },
+        {
+          "zh": "「真嗣」聽起來很像「真是」，所以「真是拿你沒辦法」變成「真嗣拿你沒辦法」。",
+          "py": "\"Zhēnsì\" tīng qǐlái hěn xiàng \"zhēnshì\", suǒyǐ \"zhēnshì ná nǐ méi bànfǎ\" biànchéng \"Zhēnsì ná nǐ méi bànfǎ\".",
+          "en": "真嗣 sounds like 真是, so \"really, I can't deal with you\" becomes \"Shinji can't deal with you\"."
+        },
+        {
+          "zh": "朋友又闖禍，但你還是會幫他時，就說這句。",
+          "py": "Péngyǒu yòu chuǎnghuò, dàn nǐ háishì huì bāng tā shí, jiù shuō zhè jù.",
+          "en": "Say it when a friend messes up again but you'll still help them."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我又忘記帶鑰匙了，可以去你家嗎？",
+          "py": "Wǒ yòu wàngjì dài yàoshi le, kěyǐ qù nǐ jiā ma?",
+          "en": "I forgot my keys again, can I come to your place?"
+        },
+        {
+          "speaker": "B",
+          "zh": "唉，真嗣拿你沒辦法。",
+          "py": "Āi, Zhēnsì ná nǐ méi bànfǎ.",
+          "en": "Sigh, you're impossible."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你今天有帶傘嗎？",
+          "py": "Nǐ jīntiān yǒu dài sǎn ma?",
+          "en": "Did you bring an umbrella today?"
+        },
+        "chips": [
+          {
+            "zh": "沒有…",
+            "py": "Méiyǒu…",
+            "en": "No…"
+          },
+          {
+            "zh": "有啊！",
+            "py": "Yǒu a!",
+            "en": "Yes!"
+          }
+        ],
+        "drop": {
+          "zh": "外面下大雨，你又沒帶傘？真嗣拿你沒辦法，我的借你啦！",
+          "py": "Wàimiàn xià dà yǔ, nǐ yòu méi dài sǎn? Zhēnsì ná nǐ méi bànfǎ, wǒ de jiè nǐ la!",
+          "en": "It's pouring and you forgot your umbrella again? You're impossible, take mine!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我又把飲料打翻在你的筆記上了…對不起啦～",
+          "py": "Wǒ yòu bǎ yǐnliào dǎfān zài nǐ de bǐjì shàng le… Duìbuqǐ la~",
+          "en": "I spilled my drink on your notes again… sorry~"
+        },
+        "options": [
+          {
+            "zh": "唉，真嗣拿你沒辦法。",
+            "py": "Āi, Zhēnsì ná nǐ méi bànfǎ.",
+            "en": "Sigh, you're impossible.",
+            "vibe": "natural"
+          },
+          {
+            "zh": "真嗣拿你沒辦法！你好厲害喔！",
+            "py": "Zhēnsì ná nǐ méi bànfǎ! Nǐ hǎo lìhai o!",
+            "en": "You're impossible! You're so amazing!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "沒關係。",
+            "py": "Méi guānxi.",
+            "en": "It's OK.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m23_zhen_si.jpg"
+      ],
+      "aliases": [
+        "真是拿你沒辦法"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m23_Umbrella"
+        ],
+        "buddy_anim": "Anim_Robot_Happy",
+        "notes": "An umbrella pops open; 迷友 scratches its head with a soft smile."
+      },
+      "status": "draft",
+      "leader_notes": "Evangelion is Japanese; the pun only works in Mandarin, popular with Taiwanese netizens."
+    },
+    {
+      "id": "m24",
+      "zh": "好敢講，真是不要臉",
+      "py": "hǎo gǎn jiǎng, zhēn shì bú yào liǎn",
+      "tag": "react",
+      "emotion": "smug",
+      "color": "#ffd6a5",
+      "gloss": "\"Wow, you dare say that? Shameless!\": teasing a friend who brags or says something outrageous.",
+      "chars": [
+        {
+          "c": "好敢",
+          "py": "hǎo gǎn",
+          "meaning": "so bold, dares to"
+        },
+        {
+          "c": "講",
+          "py": "jiǎng",
+          "meaning": "to say"
+        },
+        {
+          "c": "真是",
+          "py": "zhēn shì",
+          "meaning": "really is"
+        },
+        {
+          "c": "不要臉",
+          "py": "bú yào liǎn",
+          "meaning": "shameless (\"doesn't want face\")"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這張圖是卡通《櫻桃小丸子》的中文字幕畫面。",
+          "py": "Zhè zhāng tú shì kǎtōng \"Yīngtáo Xiǎo Wánzi\" de Zhōngwén zìmù huàmiàn.",
+          "en": "The picture is a subtitled scene from the cartoon \"Chibi Maruko-chan\"."
+        },
+        {
+          "zh": "小丸子和小玉一臉冷淡地說這句話，超有反差。",
+          "py": "Xiǎo Wánzi hé Xiǎo Yù yì liǎn lěngdàn de shuō zhè jù huà, chāo yǒu fǎnchā.",
+          "en": "Maruko and Tama say it with totally blank faces, which makes it funnier."
+        },
+        {
+          "zh": "朋友自誇或說很扯的話時，就用它吐槽。",
+          "py": "Péngyǒu zìkuā huò shuō hěn chě de huà shí, jiù yòng tā tǔcáo.",
+          "en": "Use it to roast a friend who brags or says something ridiculous."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "我覺得我是全班最帥的。",
+          "py": "Wǒ juéde wǒ shì quán bān zuì shuài de.",
+          "en": "I think I'm the most handsome in class."
+        },
+        {
+          "speaker": "B",
+          "zh": "好敢講，真是不要臉。",
+          "py": "Hǎo gǎn jiǎng, zhēn shì bú yào liǎn.",
+          "en": "Wow, you dare say that? Shameless."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你覺得你的中文怎麼樣？",
+          "py": "Nǐ juéde nǐ de Zhōngwén zěnmeyàng?",
+          "en": "How do you think your Chinese is?"
+        },
+        "chips": [
+          {
+            "zh": "超好的！",
+            "py": "Chāo hǎo de!",
+            "en": "Super good!"
+          },
+          {
+            "zh": "還好啦。",
+            "py": "Hái hǎo la.",
+            "en": "It's OK."
+          }
+        ],
+        "drop": {
+          "zh": "我覺得我是全台北最可愛的機器人…好敢講，真是不要臉，對吧？",
+          "py": "Wǒ juéde wǒ shì quán Táiběi zuì kě'ài de jīqìrén… Hǎo gǎn jiǎng, zhēn shì bú yào liǎn, duì ba?",
+          "en": "I think I'm the cutest robot in Taipei… bold of me to say, shameless, right?"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我覺得我唱歌比偶像歌手還好聽。",
+          "py": "Wǒ juéde wǒ chànggē bǐ ǒuxiàng gēshǒu hái hǎotīng.",
+          "en": "I think I sing better than pop idols."
+        },
+        "options": [
+          {
+            "zh": "好敢講，真是不要臉！",
+            "py": "Hǎo gǎn jiǎng, zhēn shì bú yào liǎn!",
+            "en": "Wow, you dare say that? Shameless!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "好敢講！你真是一個勇敢的好人！",
+            "py": "Hǎo gǎn jiǎng! Nǐ zhēn shì yí ge yǒnggǎn de hǎorén!",
+            "en": "So bold! You're such a brave, good person!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "真的嗎？",
+            "py": "Zhēn de ma?",
+            "en": "Really?",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m24_hao_gan_jiang.jpg"
+      ],
+      "aliases": [
+        "好敢講",
+        "真是不要臉"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m24_Megaphone"
+        ],
+        "buddy_anim": "Anim_Robot_Laugh",
+        "notes": "A megaphone; 迷友 gives a flat, unimpressed stare, then laughs."
+      },
+      "status": "draft",
+      "leader_notes": "Only between friends: 不要臉 can sound rude if said seriously."
+    },
+    {
+      "id": "m25",
+      "zh": "與其噓寒問暖，不如匯筆巨款",
+      "py": "yǔqí xū hán wèn nuǎn, bùrú huì bǐ jùkuǎn",
+      "tag": "life",
+      "emotion": "smug",
+      "color": "#fdffb6",
+      "gloss": "\"Instead of asking how I'm doing, just wire me a big sum\": a joke that money shows love better than sweet talk.",
+      "chars": [
+        {
+          "c": "與其…不如",
+          "py": "yǔqí… bùrú",
+          "meaning": "rather than… better to"
+        },
+        {
+          "c": "噓寒問暖",
+          "py": "xū hán wèn nuǎn",
+          "meaning": "ask if you're cold or warm: show care"
+        },
+        {
+          "c": "匯",
+          "py": "huì",
+          "meaning": "to wire (money)"
+        },
+        {
+          "c": "筆",
+          "py": "bǐ",
+          "meaning": "measure word for sums of money"
+        },
+        {
+          "c": "巨款",
+          "py": "jùkuǎn",
+          "meaning": "a huge sum"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這是台灣網路上很紅的一句玩笑話，也有人說「不如打筆巨款」。",
+          "py": "Zhè shì Táiwān wǎnglù shàng hěn hóng de yí jù wánxiào huà, yě yǒu rén shuō \"bùrú dǎ bǐ jùkuǎn\".",
+          "en": "It's a very popular joke line on the Taiwanese internet; some say 打筆巨款 instead."
+        },
+        {
+          "zh": "意思是：說好聽的話沒用，直接給錢比較實在！",
+          "py": "Yìsi shì: shuō hǎotīng de huà méi yòng, zhíjiē gěi qián bǐjiào shízài!",
+          "en": "Meaning: nice words are useless, just give money, it's more real!"
+        },
+        {
+          "zh": "網友常配上《神隱少女》拿著金子的畫面。",
+          "py": "Wǎngyǒu cháng pèi shàng \"Shényǐn Shàonǚ\" ná zhe jīnzi de huàmiàn.",
+          "en": "Netizens often pair it with the gold scene from \"Spirited Away\"."
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "你生日想要什麼？我寫卡片給你好不好？",
+          "py": "Nǐ shēngrì xiǎng yào shénme? Wǒ xiě kǎpiàn gěi nǐ hǎo bù hǎo?",
+          "en": "What do you want for your birthday? How about a card?"
+        },
+        {
+          "speaker": "B",
+          "zh": "與其噓寒問暖，不如匯筆巨款。",
+          "py": "Yǔqí xū hán wèn nuǎn, bùrú huì bǐ jùkuǎn.",
+          "en": "Instead of sweet words, just wire me a big sum."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "快到聖誕節了，你想要什麼禮物？",
+          "py": "Kuài dào Shèngdànjié le, nǐ xiǎng yào shénme lǐwù?",
+          "en": "Christmas is coming, what gift do you want?"
+        },
+        "chips": [
+          {
+            "zh": "不知道欸。",
+            "py": "Bù zhīdào ei.",
+            "en": "No idea."
+          },
+          {
+            "zh": "想要新手機！",
+            "py": "Xiǎng yào xīn shǒujī!",
+            "en": "A new phone!"
+          }
+        ],
+        "drop": {
+          "zh": "我朋友說要送我一首他自己寫的詩…與其噓寒問暖，不如匯筆巨款啦！",
+          "py": "Wǒ péngyǒu shuō yào sòng wǒ yì shǒu tā zìjǐ xiě de shī… Yǔqí xū hán wèn nuǎn, bùrú huì bǐ jùkuǎn la!",
+          "en": "My friend wants to give me a poem he wrote… instead of sweet words, just wire me a big sum!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "天氣變冷了，你要多穿一點，多喝熱水喔～",
+          "py": "Tiānqì biàn lěng le, nǐ yào duō chuān yìdiǎn, duō hē rè shuǐ o~",
+          "en": "It's getting cold, wear more clothes and drink lots of hot water~"
+        },
+        "options": [
+          {
+            "zh": "與其噓寒問暖，不如匯筆巨款～",
+            "py": "Yǔqí xū hán wèn nuǎn, bùrú huì bǐ jùkuǎn~",
+            "en": "Instead of sweet words, just wire me a big sum~",
+            "vibe": "natural"
+          },
+          {
+            "zh": "與其噓寒問暖，不如匯筆巨款，所以我們要多關心彼此！",
+            "py": "Yǔqí xū hán wèn nuǎn, bùrú huì bǐ jùkuǎn, suǒyǐ wǒmen yào duō guānxīn bǐcǐ!",
+            "en": "Instead of sweet words, wire money, so let's care about each other more!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "謝謝你，我會的！",
+            "py": "Xièxie nǐ, wǒ huì de!",
+            "en": "Thanks, I will!",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m25_hui_bi_ju_kuan.jpg"
+      ],
+      "aliases": [
+        "不如匯筆巨款",
+        "不如打筆巨款",
+        "與其噓寒問暖"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m25_GoldCoins"
+        ],
+        "buddy_anim": "Anim_Robot_Happy",
+        "notes": "A shower of gold nuggets; 迷友 holds out its hands."
+      },
+      "status": "draft",
+      "leader_notes": ""
+    },
+    {
+      "id": "m26",
+      "zh": "蛤？",
+      "py": "há?",
+      "tag": "sound",
+      "emotion": "shocked",
+      "color": "#bde0fe",
+      "gloss": "\"Huh?!\": Taiwanese write the confused sound \"há?\" with 蛤, the character for clam. So a bowl of clams all asking \"huh?\" is a joke.",
+      "chars": [
+        {
+          "c": "蛤",
+          "py": "há",
+          "meaning": "here: the sound \"huh?\""
+        },
+        {
+          "c": "蛤",
+          "py": "gé",
+          "meaning": "normally: clam, as in 蛤蜊 gélí"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "「蛤」本來是「蛤蜊」的蛤，是一種貝類。",
+          "py": "\"Gé\" běnlái shì \"gélí\" de gé, shì yì zhǒng bèilèi.",
+          "en": "蛤 is normally the clam in 蛤蜊, a shellfish."
+        },
+        {
+          "zh": "台灣人聽不懂或嚇到時會說「há?」，網路上就寫成「蛤？」。",
+          "py": "Táiwān rén tīng bù dǒng huò xià dào shí huì shuō \"há?\", wǎnglù shàng jiù xiě chéng \"há?\".",
+          "en": "When Taiwanese don't get something or are shocked, they say \"há?\", written 蛤？ online."
+        },
+        {
+          "zh": "所以網友放一大碗蛤蜊，每一個都在問「蛤？」",
+          "py": "Suǒyǐ wǎngyǒu fàng yí dà wǎn gélí, měi yí ge dōu zài wèn \"há?\"",
+          "en": "So netizens post a bowl of clams, each one asking \"huh?\""
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "老師說明天要考三章。",
+          "py": "Lǎoshī shuō míngtiān yào kǎo sān zhāng.",
+          "en": "The teacher says tomorrow's test covers three chapters."
+        },
+        {
+          "speaker": "B",
+          "zh": "蛤？",
+          "py": "Há?",
+          "en": "Huh?!"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你知道明天要考試嗎？",
+          "py": "Nǐ zhīdào míngtiān yào kǎoshì ma?",
+          "en": "Do you know there's a test tomorrow?"
+        },
+        "chips": [
+          {
+            "zh": "不知道欸！",
+            "py": "Bù zhīdào ei!",
+            "en": "I didn't know!"
+          },
+          {
+            "zh": "知道啊。",
+            "py": "Zhīdào a.",
+            "en": "Yes, I know."
+          }
+        ],
+        "drop": {
+          "zh": "我剛看到群組，老師說考試範圍是整本書…蛤？",
+          "py": "Wǒ gāng kàndào qúnzǔ, lǎoshī shuō kǎoshì fànwéi shì zhěng běn shū… Há?",
+          "en": "I just saw the group chat: the test covers the whole book… huh?!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "我跟你說，我們的報告明天早上八點就要交了喔！",
+          "py": "Wǒ gēn nǐ shuō, wǒmen de bàogào míngtiān zǎoshàng bā diǎn jiù yào jiāo le o!",
+          "en": "Heads up: our report is due tomorrow at 8 a.m.!"
+        },
+        "options": [
+          {
+            "zh": "蛤？明天早上？！",
+            "py": "Há? Míngtiān zǎoshàng?!",
+            "en": "Huh? Tomorrow morning?!",
+            "vibe": "natural"
+          },
+          {
+            "zh": "蛤？好好吃喔！",
+            "py": "Há? Hǎo hǎochī o!",
+            "en": "Clams? Yummy!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好喔。",
+            "py": "Hǎo o.",
+            "en": "OK.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m26_ha_clams.jpg"
+      ],
+      "aliases": [
+        "蛤"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m26_Clams"
+        ],
+        "buddy_anim": "Anim_Robot_Shocked",
+        "notes": "A bowl of clams with floating \"?\" marks; 迷友 jumps back."
+      },
+      "status": "draft",
+      "leader_notes": "Single-character meme: any message containing 蛤 counts as using it."
+    },
+    {
+      "id": "m27",
+      "zh": "關我屁事",
+      "py": "guān wǒ pì shì",
+      "tag": "react",
+      "emotion": "neutral",
+      "color": "#e2e2df",
+      "gloss": "\"None of my business / why should I care?\": blunt and a bit rude.",
+      "chars": [
+        {
+          "c": "關",
+          "py": "guān",
+          "meaning": "to concern"
+        },
+        {
+          "c": "我",
+          "py": "wǒ",
+          "meaning": "me"
+        },
+        {
+          "c": "屁",
+          "py": "pì",
+          "meaning": "fart (makes it rude)"
+        },
+        {
+          "c": "事",
+          "py": "shì",
+          "meaning": "matter, business"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這是很常見的口語，意思是「跟我無關」。",
+          "py": "Zhè shì hěn chángjiàn de kǒuyǔ, yìsi shì \"gēn wǒ wúguān\".",
+          "en": "It's very common slang meaning \"it has nothing to do with me\"."
+        },
+        {
+          "zh": "加了「屁」字，聽起來更直接、更不客氣。",
+          "py": "Jiā le \"pì\" zì, tīng qǐlái gèng zhíjiē, gèng bú kèqì.",
+          "en": "Adding 屁 (\"fart\") makes it blunter and ruder."
+        },
+        {
+          "zh": "只能跟好朋友開玩笑時用，不要對長輩或老師說！",
+          "py": "Zhǐ néng gēn hǎo péngyǒu kāi wánxiào shí yòng, bú yào duì zhǎngbèi huò lǎoshī shuō!",
+          "en": "Only use it joking with close friends, never to elders or teachers!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "隔壁班的情侶分手了！",
+          "py": "Gébì bān de qínglǚ fēnshǒu le!",
+          "en": "The couple in the next class broke up!"
+        },
+        {
+          "speaker": "B",
+          "zh": "關我屁事。",
+          "py": "Guān wǒ pì shì.",
+          "en": "None of my business."
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你有在追八卦嗎？",
+          "py": "Nǐ yǒu zài zhuī bāguà ma?",
+          "en": "Do you follow gossip?"
+        },
+        "chips": [
+          {
+            "zh": "有啊！",
+            "py": "Yǒu a!",
+            "en": "Yes!"
+          },
+          {
+            "zh": "沒有欸。",
+            "py": "Méiyǒu ei.",
+            "en": "Not really."
+          }
+        ],
+        "drop": {
+          "zh": "我朋友一直跟我講他前男友的前女友的事…關我屁事啦！",
+          "py": "Wǒ péngyǒu yìzhí gēn wǒ jiǎng tā qián nányǒu de qián nǚyǒu de shì… Guān wǒ pì shì la!",
+          "en": "My friend keeps telling me about his ex-boyfriend's ex-girlfriend… none of my business!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "欸，聽說樓下的阿伯今天買了新拖鞋！",
+          "py": "Èi, tīngshuō lóuxià de ābó jīntiān mǎi le xīn tuōxié!",
+          "en": "Hey, I heard the uncle downstairs bought new slippers today!"
+        },
+        "options": [
+          {
+            "zh": "關我屁事啦～",
+            "py": "Guān wǒ pì shì la~",
+            "en": "None of my business~",
+            "vibe": "natural"
+          },
+          {
+            "zh": "關我屁事！謝謝你告訴我，我好開心！",
+            "py": "Guān wǒ pì shì! Xièxie nǐ gàosu wǒ, wǒ hǎo kāixīn!",
+            "en": "None of my business! Thanks for telling me, I'm so happy!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "喔，好喔。",
+            "py": "Ō, hǎo o.",
+            "en": "Oh, OK.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m27_guan_wo_pi_shi.jpg"
+      ],
+      "aliases": [],
+      "scene_3d": {
+        "props": [
+          "Prop_m27_Shrug"
+        ],
+        "buddy_anim": "Anim_Robot_WalkAway",
+        "notes": "迷友 shrugs and walks away."
+      },
+      "status": "draft",
+      "leader_notes": "Mildly rude. Leader decides whether to keep it; if kept, 迷友 must say it is for close friends only."
+    },
+    {
+      "id": "m28",
+      "zh": "有本事你就開除我",
+      "py": "yǒu běnshì nǐ jiù kāichú wǒ",
+      "tag": "life",
+      "emotion": "smug",
+      "color": "#ffc6ff",
+      "gloss": "\"Fire me if you dare\": the tired-worker attitude after a while at a job (as a joke, never to a real boss).",
+      "chars": [
+        {
+          "c": "有本事",
+          "py": "yǒu běnshì",
+          "meaning": "if you have the guts / ability"
+        },
+        {
+          "c": "就",
+          "py": "jiù",
+          "meaning": "then"
+        },
+        {
+          "c": "開除",
+          "py": "kāichú",
+          "meaning": "to fire (from a job)"
+        }
+      ],
+      "origin": [
+        {
+          "zh": "這張圖來自卡通《企鵝家族》(Pingu)，由網友加上台灣中文字幕。",
+          "py": "Zhè zhāng tú láizì kǎtōng \"Qì'é Jiāzú\" (Pingu), yóu wǎngyǒu jiā shàng Táiwān Zhōngwén zìmù.",
+          "en": "The picture is from the cartoon Pingu, with Chinese captions added by netizens."
+        },
+        {
+          "zh": "上面是「剛上班的我」超認真，下面是「現在的我」：有本事你就開除我。",
+          "py": "Shàngmiàn shì \"gāng shàngbān de wǒ\" chāo rènzhēn, xiàmiàn shì \"xiànzài de wǒ\": yǒu běnshì nǐ jiù kāichú wǒ.",
+          "en": "Top: \"me, new at the job\", super serious. Bottom: \"me now\": fire me if you dare."
+        },
+        {
+          "zh": "打工族、上班族都很有共鳴，但只能開玩笑說！",
+          "py": "Dǎgōng zú, shàngbān zú dōu hěn yǒu gòngmíng, dàn zhǐ néng kāi wánxiào shuō!",
+          "en": "Part-timers and office workers relate to it, but only say it as a joke!"
+        }
+      ],
+      "usage": [
+        {
+          "speaker": "A",
+          "zh": "你又遲到了！",
+          "py": "Nǐ yòu chídào le!",
+          "en": "You're late again!"
+        },
+        {
+          "speaker": "B",
+          "zh": "有本事你就開除我～",
+          "py": "Yǒu běnshì nǐ jiù kāichú wǒ~",
+          "en": "Fire me if you dare~"
+        }
+      ],
+      "scene": {
+        "opener": {
+          "zh": "你打工的地方還好嗎？",
+          "py": "Nǐ dǎgōng de dìfang hái hǎo ma?",
+          "en": "How is your part-time job?"
+        },
+        "chips": [
+          {
+            "zh": "好累…",
+            "py": "Hǎo lèi…",
+            "en": "So tiring…"
+          },
+          {
+            "zh": "還不錯！",
+            "py": "Hái búcuò!",
+            "en": "Not bad!"
+          }
+        ],
+        "drop": {
+          "zh": "我剛開始在便利商店打工時超認真…現在？有本事你就開除我！",
+          "py": "Wǒ gāng kāishǐ zài biànlì shāngdiàn dǎgōng shí chāo rènzhēn… Xiànzài? Yǒu běnshì nǐ jiù kāichú wǒ!",
+          "en": "When I started at the convenience store I was super serious… now? Fire me if you dare!"
+        }
+      },
+      "practice": {
+        "prompt": {
+          "zh": "店長說，你如果再偷滑手機，就要扣你薪水喔！",
+          "py": "Diànzhǎng shuō, nǐ rúguǒ zài tōu huá shǒujī, jiù yào kòu nǐ xīnshuǐ o!",
+          "en": "The store manager says if you sneak onto your phone again, he'll dock your pay!"
+        },
+        "options": [
+          {
+            "zh": "有本事你就開除我～",
+            "py": "Yǒu běnshì nǐ jiù kāichú wǒ~",
+            "en": "Fire me if you dare~",
+            "vibe": "natural"
+          },
+          {
+            "zh": "有本事你就開除我，我會更努力的！",
+            "py": "Yǒu běnshì nǐ jiù kāichú wǒ, wǒ huì gèng nǔlì de!",
+            "en": "Fire me if you dare, I'll work even harder!",
+            "vibe": "misused"
+          },
+          {
+            "zh": "好，我不滑了。",
+            "py": "Hǎo, wǒ bù huá le.",
+            "en": "OK, I'll stop.",
+            "vibe": "no_meme"
+          }
+        ]
+      },
+      "images": [
+        "images/m28_pingu_fire_me.jpg"
+      ],
+      "aliases": [
+        "有本事就開除我"
+      ],
+      "scene_3d": {
+        "props": [
+          "Prop_m28_ChefHat"
+        ],
+        "buddy_anim": "Anim_Robot_LieFlat",
+        "notes": "迷友 lies flat, totally done with work."
+      },
+      "status": "draft",
+      "leader_notes": "The image is a 2-panel Pingu comic (made by an IG account, watermark visible)."
     }
   ]
 }

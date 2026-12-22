@@ -18,6 +18,7 @@
 *.md text eol=lf
 # Small reference images for the leader's content: stored as normal files (not LFS)
 Assets/StreamingAssets/Content/images/*.png -filter -diff -merge -text
+Assets/StreamingAssets/Content/images/*.jpg -filter -diff -merge -text
 # Small docs images (palette sheet): normal files, not LFS
 Docs/*.jpg -filter -diff -merge -text
 Docs/*.png -filter -diff -merge -text
