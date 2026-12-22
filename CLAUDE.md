@@ -244,7 +244,7 @@ The scripts listen to `ActionDispatcher` by themselves: don't wire its events in
 **Big milestone (end of week 2): one meme works from start to end** — chat → Meme Lab → vibe check → the room reacts. With these scripts you should reach it in the first days; spend the rest of the time on polish and art.
 
 ### Next feature: room styles — start only after the main game works
-迷友 can **redecorate the lab by itself**: the player asks for a feeling (night market, student dorm, typhoon day), Claude edits `room.json`, Unity checks it and changes the room.
+迷友 can **redecorate the lab by itself**: the player asks for a feeling (cosy student room, disco club, craft room), Claude edits `room.json`, Unity checks it and changes the room.
 - Full guide with the tasks for Programmer A and B: **[Docs/ROOM_STYLES.md](Docs/ROOM_STYLES.md)**
 - Allowed styles, slots and items (leader, draft): `Content/room_catalog.json`
 - This replaces the old idea of a `decor` action in `buddy_turn`. Do not add that action.

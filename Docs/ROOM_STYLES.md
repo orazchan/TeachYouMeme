@@ -1,6 +1,6 @@
 # Room styles: guide for programmers
 
-迷友 can redecorate the lab by itself. The player asks ("make it feel like a night market"), Claude edits one file called `room.json`, and Unity checks the file and changes the 3D room.
+迷友 can redecorate the lab by itself. The player asks ("turn this place into a disco"), Claude edits one file called `room.json`, and Unity checks the file and changes the 3D room.
 
 **Status:** this is a plan. The list of styles and items exists (`Content/room_catalog.json`, draft). The scripts in this guide are **not written yet**.
 Start only when the normal game loop works: chat → meme → Meme Lab → vibe check.
@@ -12,7 +12,7 @@ The visual team has its own guide (sizes, colours, files to deliver). Ask the le
 ## 1. How it works
 
 ```
-Player: "make it feel like a night market"
+Player: "turn this place into a disco"
    ↓
 RoomAgent (Programmer A)            starts a second Claude Code process, separate from the chat
    ↓
@@ -29,12 +29,15 @@ RoomStyleController (Programmer B)  sees that the file changed, checks it, chang
 
 | | Style (new) | Mood (exists) |
 |---|---|---|
-| Example | `night_market` | `rave` |
+| Example | `disco_club` | `rave` |
 | Lasts | Until 迷友 changes it, also after you quit the game | A short reaction |
 | Changes | Window pictures, base light colours, decor items | Lights and window, on top of the style |
 | Set by | `room.json` | `set_mood` action |
 
+The four styles are `meme_lab` (default), `student_room`, `disco_club` and `craft_room`.
+
 **Rule:** mood `neon` means "show the style's own look". Any other mood covers the style for a while. When the mood goes back to `neon`, the style shows again.
+`disco_club` uses steady lights and a turning disco ball. Flashing lights and fireworks belong to the `rave` mood only, so players can tell them apart.
 
 ---
 
@@ -56,15 +59,15 @@ It lives in `Application.persistentDataPath/MiyouWorld/`, not in the repo, so ea
 
 ```json
 {
-  "style": "night_market",
+  "style": "disco_club",
   "decor": {
-    "ceiling": "night_market_lantern",
-    "floor_l": "food_stall",
+    "ceiling": "disco_ball",
+    "floor_l": "dj_booth",
     "floor_r": "",
     "desk_l": "",
     "desk_r": "cat_plush"
   },
-  "say": { "zh": "夜市開張囉！", "py": "Yèshì kāizhāng luo!", "en": "The night market is open!" }
+  "say": { "zh": "舞廳開張囉！", "py": "Wǔtīng kāizhāng luo!", "en": "The disco is open!" }
 }
 ```
 
@@ -152,14 +155,14 @@ The arguments above are accepted by Claude Code 2.1.353, but nobody has tested t
 | 2. Edit `room.json` by hand → room changes | B | Style, items and colours change; a wrong name does not break anything |
 | 3. Sample mode + Redecorate button | A | Full path works without Claude |
 | 4. Real Claude edits the file | A + leader | 5 different requests all give a valid room |
-| 5. `night_market` art | Visual team → B | It looks good in every mood |
+| 5. `student_room` art | Visual team → B | It looks good in every mood |
 | 6. Other styles | Visual team → B | One at a time |
 
 Steps 1 and 2 do not wait for art. Step 4 does not wait for step 5.
 
 ## 6. Test before the demo
 
-- [ ] "Make it a night market" changes the style
+- [ ] "Turn this into a disco" changes the style
 - [ ] "Just add a cat plush" changes one slot and keeps the rest
 - [ ] "Make it a spaceship" gives the closest style and a joke, not an error
 - [ ] Quit and start again: the room is still the same
