@@ -5,7 +5,7 @@
 **Status:** this is a plan. The list of styles and items exists (`Content/room_catalog.json`, draft). The scripts in this guide are **not written yet**.
 Start only when the normal game loop works: chat → meme → Meme Lab → vibe check.
 
-The visual team has its own guide (sizes, colours, files to deliver). Ask the leader for the link.
+The visual team has its own guide: **[ROOM_STYLES_VISUAL.md](ROOM_STYLES_VISUAL.md)** (item sizes, colours, file names, files to deliver).
 
 ---
 
@@ -81,7 +81,7 @@ It lives in `Application.persistentDataPath/MiyouWorld/`, not in the repo, so ea
 
 **New script:** `Scripts/World/RoomStyleController.cs`, on the `Room` object.
 
-1. **Slots.** Add 5 empty GameObjects named `ceiling`, `floor_l`, `floor_r`, `desk_l`, `desk_r`. First put plain boxes in them, using the sizes in the visual guide. Check them in the Game view together with the visual team, **before** they model anything.
+1. **Slots.** Add 5 empty GameObjects named `ceiling`, `floor_l`, `floor_r`, `desk_l`, `desk_r`. First put plain boxes in them, using the sizes in [ROOM_STYLES_VISUAL.md](ROOM_STYLES_VISUAL.md#where-items-go). Check them in the Game view together with the visual team, **before** they model anything.
 2. **Style list in the Inspector.** For each style: `id`, left window picture, right window picture, main / accent / shadow colour.
 3. **Item list in the Inspector.** For each item: `id` and prefab (`Decor_<id>`). If there is no prefab yet, show a coloured box with the item's name (use `Placeholder`).
 4. **Watch the file.** Check the last write time of `room.json` every 0.5 s in a coroutine. Do not use `FileSystemWatcher`: its events arrive on another thread, where Unity calls fail.
