@@ -137,7 +137,7 @@ Do it first with **Use Sample Replies = ON** (works for everyone). Then, on a co
 | `drop_meme` | `m03` | `(drop the current meme naturally)` | `drop_meme_id: m03` and a `play_meme_scene` action |
 | `vibe_check` | `m03` | `真的假的啊！！好好喔！` | `vibe: natural`, a tip, and `place_in_room` |
 
-(With sample replies, each mode always gives the same answer, whatever you type. With real Claude, answers change.)
+(With sample replies, `drop_meme` and `vibe_check` are built from `memes.json` for the current meme, so **all 21 memes** can be played without Claude: tapping a practice option gives that option's vibe, typing the meme gives `natural`, anything else gives `no_meme`. `chat` always gives the same answer. With real Claude, answers change.)
 
 6. Read the `▶` lines in the panel. Those are the actions that will move the 3D room later.
 
@@ -180,6 +180,7 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 | `Scripts/Content/MemeData.cs` | C# classes for memes.json | Programmer A |
 | `Scripts/AI/ClaudeClient.cs` | Runs Claude Code (`claude -p`) with your account, keeps short memory. **Keep Claude Running** (ON by default) keeps one Claude Code process open for faster replies | Programmer A |
 | `Scripts/AI/BuddyTurn.cs` | C# classes for Claude's answer | Programmer A |
+| `Scripts/AI/SampleReplyBuilder.cs` | Sample mode (no Claude): builds 迷友's drop and vibe-check replies from `memes.json` for any meme | Programmer A |
 | `Scripts/Game/GameFlow.cs` | The game loop: chat → drop meme → Meme Lab → practice → vibe check → next meme | Programmer A |
 | `Scripts/Game/GameState.cs` | Friendship, learned memes, stats; builds the GAME STATE sent to Claude | Programmer A |
 | `Scripts/Game/TranscriptLogger.cs` | Saves each conversation to `Logs-Transcripts/` | Programmer A |

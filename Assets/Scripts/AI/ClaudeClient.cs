@@ -133,6 +133,16 @@ namespace TeachYouMeme.AI
             {
                 yield return new WaitForSeconds(1f);   // pretend 迷友 is typing
                 Busy = false;
+                // drop_meme / vibe_check: a fake reply built from memes.json for the CURRENT meme (works for every meme)
+                var built = SampleReplyBuilder.Build(mode, gameState, playerText, content.Memes);
+                if (built != null)
+                {
+                    built.rawJson = "// SAMPLE REPLY built from memes.json (not from Claude)\n" + JObject.FromObject(built).ToString(Formatting.Indented);
+                    OnRawResponse?.Invoke(built.rawJson);
+                    onDone?.Invoke(built);
+                    yield break;
+                }
+                // chat (or unknown meme): the fixed reply in sample_replies.json
                 if (!(content.SampleReplies?[mode] is JObject sample)) { onError?.Invoke("No sample reply for mode " + mode); yield break; }
                 var fake = sample.ToObject<BuddyTurn>();
                 fake.rawJson = "// SAMPLE REPLY (not from Claude)\n" + sample.ToString(Formatting.Indented);
