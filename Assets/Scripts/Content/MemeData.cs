@@ -23,8 +23,42 @@ namespace TeachYouMeme.Content
         public List<UsageLine> usage;     // Meme Lab step 3: 怎麼用
         public MemeScene scene;           // daily chat that leads to the meme
         public Practice practice;         // "your turn" situation + reply options
-        public List<string> images;       // relative to Content/
+        public List<string> images;       // relative to Content/. Several images = several versions of the SAME meme
+        public List<string> aliases;      // other ways people write the same meme (e.g. 是在哈囉？ / 是在哈囉!). Optional.
         public Scene3D scene_3d;          // what the 3D room shows for this meme
+
+        /// A random image of this meme. "avoid" = an image already shown, so the reply shows a different version.
+        public string PickImage(string avoid = null)
+        {
+            if (images == null || images.Count == 0) return null;
+            var choices = images.FindAll(i => i != avoid);
+            if (choices.Count == 0) choices = images;
+            return choices[UnityEngine.Random.Range(0, choices.Count)];
+        }
+
+        /// How long the longest form of this meme found in the text is (0 = not found).
+        /// Punctuation and spaces are ignored, so 是在哈囉! and 是在哈囉？ both match.
+        public int MatchLength(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return 0;
+            string t = Norm(text);
+            int best = 0;
+            var forms = new List<string> { zh };
+            if (aliases != null) forms.AddRange(aliases);
+            foreach (var f in forms)
+            {
+                string n = Norm(f);
+                if (n.Length > 0 && t.Contains(n) && n.Length > best) best = n.Length;
+            }
+            return best;
+        }
+
+        static string Norm(string s)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (char c in s ?? "") if (char.IsLetterOrDigit(c)) sb.Append(char.ToLowerInvariant(c));
+            return sb.ToString();
+        }
     }
 
     [Serializable]
@@ -39,5 +73,18 @@ namespace TeachYouMeme.Content
         public List<Meme> memes;
 
         public Meme Get(string id) => memes?.Find(m => m.id == id);
+
+        /// The meme the player used in a message (the longest match wins), or null.
+        public Meme FindIn(string text)
+        {
+            Meme best = null; int bestLen = 0;
+            if (memes != null)
+                foreach (var m in memes)
+                {
+                    int len = m.MatchLength(text);
+                    if (len > bestLen) { best = m; bestLen = len; }
+                }
+            return best;
+        }
     }
 }

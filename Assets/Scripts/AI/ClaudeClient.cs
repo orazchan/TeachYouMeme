@@ -259,7 +259,8 @@ namespace TeachYouMeme.AI
         // Sends one user message as a JSON line and waits for the matching "result" line.
         IEnumerator RunLive(string message, Action<JObject> done, Action<string> fail, Action onTimeout)
         {
-            while (liveLines.TryDequeue(out _)) { }            // forget old output
+            string l;
+            while (liveLines.TryDequeue(out l)) { }            // forget old output
             var line = new JObject
             {
                 ["type"] = "user",
@@ -276,7 +277,7 @@ namespace TeachYouMeme.AI
             float started = Time.realtimeSinceStartup;
             while (true)
             {
-                while (liveLines.TryDequeue(out var l))
+                while (liveLines.TryDequeue(out l))
                 {
                     if (!l.StartsWith("{")) continue;
                     JObject o;

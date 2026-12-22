@@ -36,6 +36,7 @@ namespace TeachYouMeme.Game
         MemeSceneSpawner spawner;
         TranscriptLogger log;
         Meme meme;
+        string lastBotImage;   // the image 迷友 showed for the current meme
 
         IEnumerator Start()
         {
@@ -114,7 +115,8 @@ namespace TeachYouMeme.Game
         void ShowDrop(List<BuddyAction> actions)
         {
             stage = Stage.Dropped;
-            chat.AddMemeCard(meme, true, null);   // no button inside the card: the big "Break it down" button below is enough
+            lastBotImage = meme.PickImage();   // a random version of this meme
+            chat.AddMemeCard(meme, true, null, lastBotImage);   // no button inside the card: the big "Break it down" button below is enough
             if (actions != null && actions.Count > 0) dispatcher.Run(actions);
             if (actions == null || !actions.Exists(a => a.type == "play_meme_scene")) spawner?.Play(meme.id);
             chat.ShowButtons(("拆解 chāijiě · Break it down", (System.Action)OpenLab));
@@ -168,15 +170,16 @@ namespace TeachYouMeme.Game
             string forAI;
             if (sticker != null)
             {
-                chat.AddPlayerSticker(sticker);
+                // Same meme as 迷友's → show a DIFFERENT image of it (same content, new picture).
+                chat.AddPlayerSticker(sticker, sticker.PickImage(sticker == meme ? lastBotImage : null));
                 forAI = $"[sends the meme sticker {sticker.zh} ({sticker.py}) = {sticker.gloss}]";
                 Log("Player", "[sticker] " + sticker.zh);
             }
             else
             {
                 chat.AddPlayerText(text);
-                var used = content.Memes.memes.FirstOrDefault(m => text.Contains(m.zh));
-                if (used != null) chat.AddMemeCard(used, false, null);   // show the meme the player used
+                var used = content.Memes.FindIn(text);   // also finds other spellings (aliases)
+                if (used != null) chat.AddMemeCard(used, false, null, used.PickImage(used == meme ? lastBotImage : null));   // show the meme the player used
                 forAI = text;
                 Log("Player", text);
             }
@@ -226,7 +229,7 @@ namespace TeachYouMeme.Game
         BuddyTurn LocalVibe(string text, Meme sticker, string knownVibe)
         {
             string v = knownVibe ?? (sticker != null ? (sticker == meme ? "natural" : "awkward")
-                                                     : (text != null && text.Contains(meme.zh) ? "natural" : "no_meme"));
+                                                     : (meme.MatchLength(text) > 0 ? "natural" : "no_meme"));
             var good = meme.practice.options.FirstOrDefault(o => o.vibe == "natural");
             return new BuddyTurn
             {

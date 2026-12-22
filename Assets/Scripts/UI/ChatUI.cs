@@ -65,22 +65,24 @@ namespace TeachYouMeme.UI
             ScrollDown();
         }
 
-        public void AddPlayerSticker(Meme meme) => AddMemeCard(meme, false, null);
+        public void AddPlayerSticker(Meme meme, string image = null) => AddMemeCard(meme, false, null, image);
 
         /// fromBot = 迷友 sent it (left). onBreakDown = show the "Break it down" button (null = no button).
-        public void AddMemeCard(Meme meme, bool fromBot, Action onBreakDown)
+        /// image = which version of the meme to show (null = the first image).
+        public void AddMemeCard(Meme meme, bool fromBot, Action onBreakDown, string image = null)
         {
+            if (string.IsNullOrEmpty(image) && meme.images != null && meme.images.Count > 0) image = meme.images[0];
             var bubble = NewBubble(!fromBot, fromBot ? UIStyle.Paper : UIStyle.Plum);
             var holder = UIStyle.Rect("ImageHolder", bubble);
             holder.gameObject.AddComponent<LayoutElement>().preferredHeight = 240;
-            if (meme.images != null && meme.images.Count > 0)
+            if (!string.IsNullOrEmpty(image))
             {
                 var raw = UIStyle.Rect("Image", holder).gameObject.AddComponent<RawImage>();
                 UIStyle.Stretch(raw.rectTransform, Vector2.zero, Vector2.one);
                 var fit = raw.gameObject.AddComponent<AspectRatioFitter>();
                 fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
                 raw.color = new Color(1, 1, 1, 0);
-                StartCoroutine(ContentLoader.Instance.LoadImage(meme.images[0], tex =>
+                StartCoroutine(ContentLoader.Instance.LoadImage(image, tex =>
                 {
                     if (raw == null) return;
                     raw.texture = tex;
