@@ -25,13 +25,13 @@ Make `student_room` first and get it working in Unity before you start the next 
 | Style | Feeling | Window view | Hanging item | Floor item | Desk item |
 |---|---|---|---|---|---|
 | `meme_lab` | The lab as it is now | Taipei at night (done) | none | none | none |
-| `student_room` | Cosy, warm, a little messy, full of alien classmates | Apartment windows and balconies at night | `fairy_lights` | `alien_student` (left), `scorpion_alien` (right) | `cat_plush` |
+| `student_room` | Cosy and warm: alien classmates resting in armchairs | Apartment windows and balconies at night | none | `alien_student` (left), `scorpion_alien` (right), each in an armchair | none |
 | `disco_club` | Loud, shiny, party all night | Street full of neon signs and light beams | `disco_ball` | `dj_booth` | `boombox` |
 | `craft_room` | Creative, colourful, handmade | Rooftops and plants in warm afternoon sun | `paper_garland` | `easel` | `paint_jars` |
 
 The AI can also mix items, for example the cat plush in the disco club. So each item must look right in every style.
 
-**Alien classmates:** `alien_student` and `scorpion_alien` are the aliens you already made. They face the player camera by themselves. If they have an idle animation, keep it on their Animator so they move in the room. `gaming_chair` stays in the catalog as a spare floor item.
+**Alien classmates:** `alien_student` and `scorpion_alien` are the aliens you already made, each sitting in a cosy armchair (prefabs `Decor_alien_student` and `Decor_scorpion_alien` in `Assets/Art/Aliens` of the art project; the alien's legs are posed to sit). They face the player camera by themselves. If they have an idle animation, keep it on their Animator so they move in the room. `gaming_chair` stays in the catalog as a spare floor item.
 
 **Look**
 

@@ -4,7 +4,7 @@
   "default_style": "meme_lab",
   "styles": [
     { "id": "meme_lab",     "feeling": "the normal neon lab",            "default_decor": {} },
-    { "id": "student_room", "feeling": "cosy, warm, a little messy",     "default_decor": { "ceiling": "fairy_lights",  "floor_l": "alien_student", "floor_r": "scorpion_alien", "desk_r": "cat_plush" } },
+    { "id": "student_room", "feeling": "cosy, warm, alien classmates resting in armchairs", "default_decor": { "floor_l": "alien_student", "floor_r": "scorpion_alien" } },
     { "id": "disco_club",   "feeling": "loud, shiny, party all night",   "default_decor": { "ceiling": "disco_ball",    "floor_l": "dj_booth",     "desk_r": "boombox" } },
     { "id": "craft_room",   "feeling": "creative, colourful, handmade",  "default_decor": { "ceiling": "paper_garland", "floor_l": "easel",        "desk_r": "paint_jars" } }
   ],
