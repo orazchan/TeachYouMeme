@@ -5,7 +5,8 @@
 //   3. MEME LAB  "Break it down": characters → origin → usage (from memes.json).
 //   4. PRACTICE  迷友 asks the practice question; the player picks an option, sends a sticker, or types.
 //   5. VIBE      AI (mode vibe_check) judges the vibe, explains, changes the room (actions), picks the next meme.
-//   6. NEXT      natural → meme learned (sticker + poster in the room) → next meme. Not natural → try again or skip.
+//   6. NEXT      natural → meme learned (sticker + poster in the room) → next meme.
+//                Not natural → 迷友 explains the mistake and asks the SAME question again (skip only after 2 mistakes).
 //
 // If Claude fails (offline, not signed in, limit…), the game keeps going with simple built-in replies.
 // OWNER: Programmer A. It finds all other components by itself.
@@ -37,6 +38,8 @@ namespace TeachYouMeme.Game
         TranscriptLogger log;
         Meme meme;
         string lastBotImage;   // the image 迷友 showed for the current meme
+        int wrongTries;        // how many times the player got the CURRENT meme wrong
+        readonly HashSet<string> wrongOptions = new HashSet<string>();   // practice options already tried and wrong
 
         IEnumerator Start()
         {
@@ -74,6 +77,8 @@ namespace TeachYouMeme.Game
         {
             meme = m;
             state.current = m;
+            wrongTries = 0;
+            wrongOptions.Clear();
             stage = Stage.Chat;
             spawner?.Clear();
             RobotController.Instance?.ResetPose();
@@ -129,29 +134,60 @@ namespace TeachYouMeme.Game
             stage = Stage.Lab;
             chat.ClearChoices();
             Log("Game", "Meme Lab opened: " + meme.zh);
-            lab.Open(meme, () => spawner?.Play(meme.id), () => StartPractice(true));
+            lab.Open(meme, () => spawner?.Play(meme.id), () => StartPractice());
+        }
+
+        /// After a wrong answer: open the same lesson again, then go back to the same question.
+        void ReviewLab()
+        {
+            if (stage != Stage.Practice) return;
+            stage = Stage.Lab;
+            chat.ClearChoices();
+            chat.SetInput(false, null, null);
+            chat.SetStickers(null, null);
+            Log("Game", "Meme Lab opened again: " + meme.zh);
+            lab.Open(meme, () => spawner?.Play(meme.id), () =>
+            {
+                spawner?.Clear();
+                RobotController.Instance?.ResetPose();
+                StartPractice();
+            });
         }
 
         // ---------- 4. PRACTICE ----------
-        void StartPractice(bool askQuestion)
+        /// 迷友 asks the practice question. After a wrong answer it asks the SAME question again,
+        /// so the player stays on this meme until they get it (or choose to skip).
+        void StartPractice()
         {
+            bool retry = wrongTries > 0;
             stage = Stage.Practice;
-            spawner?.Clear();
-            RobotController.Instance?.ResetPose();
-            if (askQuestion)
+            if (!retry)   // on a retry, let 迷友's reaction to the mistake keep playing
             {
-                // 迷友 says something about ITS OWN day; the player answers using the meme.
-                var turnLine = new Line
-                {
-                    zh = "換你了！用「" + meme.zh + "」回我：",
-                    py = "Huàn nǐ le! Yòng \"" + meme.py + "\" huí wǒ:",
-                    en = "Your turn! Reply to me with " + meme.zh + ":"
-                };
-                Bot(turnLine, meme.practice.prompt);
-                client.NoteBotLine(turnLine.zh + " " + meme.practice.prompt?.zh);
+                spawner?.Clear();
+                RobotController.Instance?.ResetPose();
             }
-            var options = meme.practice.options.Cast<Line>().OrderBy(_ => Random.value).ToList();
+
+            // 迷友 says something about ITS OWN day; the player answers using the meme.
+            var turnLine = new Line
+            {
+                zh = (retry ? "再試一次！用「" : "換你了！用「") + meme.zh + "」回我：",
+                py = (retry ? "Zài shì yí cì! Yòng \"" : "Huàn nǐ le! Yòng \"") + meme.py + "\" huí wǒ:",
+                en = (retry ? "Try again! Reply to me with " : "Your turn! Reply to me with ") + meme.zh + ":"
+            };
+            Bot(turnLine, meme.practice.prompt);
+            client.NoteBotLine(turnLine.zh + " " + meme.practice.prompt?.zh);
+
+            // Options the player already got wrong are not shown again.
+            var options = meme.practice.options.Where(o => !wrongOptions.Contains(o.zh))
+                              .Cast<Line>().OrderBy(_ => Random.value).ToList();
             chat.ShowChoices(options, l => TryIt(l.zh, null, (l as PracticeOption)?.vibe));
+            if (retry)
+            {
+                var review = ("複習 fùxí · Show me the lesson again", (System.Action)ReviewLab);
+                // Skip appears only after 2 mistakes, so the first mistake always leads back to the meme.
+                if (wrongTries < 2) chat.ShowButtons(review);
+                else chat.ShowButtons(review, ("Skip this meme", (System.Action)(() => StartMeme(state.NextMeme(null)))));
+            }
             var stickers = state.LearnedMemes();
             if (!stickers.Contains(meme)) stickers.Add(meme);
             chat.SetStickers(stickers, s => TryIt(null, s, null));
@@ -188,12 +224,29 @@ namespace TeachYouMeme.Game
             // you_just_said = what 迷友 told the player (about 迷友's OWN life). The player is answering THAT.
             client.SendTurn("vibe_check", state.Build(
                     ("you_just_said", $"{meme.practice.prompt.zh} ({meme.practice.prompt.en})"),
-                    ("meme_to_use", $"{meme.id} {meme.zh}")), forAI,
-                turn => { chat.SetTyping(false); OnVibe(turn); },
-                err => { chat.SetTyping(false); Offline(err); OnVibe(LocalVibe(text, sticker, knownVibe)); });
+                    ("meme_to_use", $"{meme.id} {meme.zh}"),
+                    ("try_number", (wrongTries + 1).ToString()),          // 迷友 gives more help each time
+                    ("leader_verdict", knownVibe ?? ""),                  // tapped options already have a verdict in memes.json
+                    ("correct_example", CorrectExample())), forAI,
+                turn =>
+                {
+                    chat.SetTyping(false);
+                    if (!string.IsNullOrEmpty(knownVibe)) turn.vibe = knownVibe;   // memes.json decides for tapped options
+                    OnVibe(turn, text);
+                },
+                err => { chat.SetTyping(false); Offline(err); OnVibe(LocalVibe(text, sticker, knownVibe), text); });
         }
 
-        void OnVibe(BuddyTurn t)
+        /// A correct use of the current meme from memes.json, so 迷友 teaches from the leader's content.
+        string CorrectExample()
+        {
+            var lines = meme.usage?.Select(u => $"{u.speaker}: {u.zh} ({u.en})");
+            var good = meme.practice.options.FirstOrDefault(o => o.vibe == "natural");
+            return (lines != null ? string.Join(" / ", lines) : "") + (good != null ? $" | good answer now: {good.zh} ({good.en})" : "");
+        }
+
+        /// playerText = what the player typed or tapped (null for a sticker).
+        void OnVibe(BuddyTurn t, string playerText)
         {
             string vibe = string.IsNullOrEmpty(t.vibe) || t.vibe == "none" ? "no_meme" : t.vibe;
             if (t.lines != null) Bot(t.lines);
@@ -201,6 +254,8 @@ namespace TeachYouMeme.Game
             Log("Vibe", vibe + " · " + t.tip);
             bool natural = vibe == "natural";
             state.Record(meme.tag, natural);
+            // Game rule: no poster and no friendship points for a wrong use, even if the AI sends them.
+            if (!natural) t.actions?.RemoveAll(a => a.type == "place_in_room" || (a.type == "friendship" && a.delta > 0));
             if (t.actions != null) dispatcher.Run(t.actions);
 
             if (natural)
@@ -219,9 +274,10 @@ namespace TeachYouMeme.Game
             }
             else
             {
-                var next = t.next_meme_id;
-                chat.ShowButtons(("Try again", (System.Action)(() => StartPractice(false))),
-                                 ("Skip this meme", (System.Action)(() => StartMeme(state.NextMeme(next)))));
+                // Not natural → stay on this meme: 迷友 has just explained it, now ask the same question again.
+                wrongTries++;
+                if (meme.practice.options.Any(o => o.zh == playerText && o.vibe != "natural")) wrongOptions.Add(playerText);
+                StartPractice();
             }
         }
 

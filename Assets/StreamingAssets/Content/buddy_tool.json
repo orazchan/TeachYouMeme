@@ -51,7 +51,7 @@
       },
       "tip": {
         "type": "string",
-        "description": "Only in mode vibe_check: 1-2 friendly sentences in the TIP LANGUAGE explaining why it sounds natural or not."
+        "description": "Only in mode vibe_check: 1-2 friendly sentences in the TIP LANGUAGE. If natural: why it works. If not: what the player's own sentence sounded like, then when locals use this meme."
       },
       "better": {
         "type": "object",
@@ -167,7 +167,7 @@
       },
       "next_meme_id": {
         "type": "string",
-        "description": "Only in vibe_check: the meme to drop in the next chat (prefer weak_tag if struggling)."
+        "description": "Only in vibe_check AND only when vibe is natural: the meme to drop in the next chat (prefer weak_tag if struggling). Otherwise leave it empty: the player stays on the same meme."
       }
     },
     "required": [

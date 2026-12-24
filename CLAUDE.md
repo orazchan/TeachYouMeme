@@ -200,7 +200,7 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 ### The 3 modes
 - **chat** — small talk. 迷友 replies and may give 2 reply options.
 - **drop_meme** — the game asks 迷友 to send a meme naturally in the chat.
-- **vibe_check** — the player tried to use the meme. 迷友 says how natural it was (`natural`, `awkward`, `misused`, `no_meme`), gives a tip and a better sentence, and picks the next meme.
+- **vibe_check** — the player tried to use the meme. 迷友 says how natural it was (`natural`, `awkward`, `misused`, `no_meme`), gives a tip and a better sentence. Natural → it picks the next meme. Not natural → it explains the mistake and the game asks the **same question again** (more help each try, "Skip" only after 2 mistakes).
 
 ### The 6 action types
 | Action | Data | What happens in the room |
