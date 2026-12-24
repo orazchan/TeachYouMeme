@@ -2,8 +2,11 @@
 
 迷友 can redecorate the lab by itself. The player asks ("turn this place into a disco"), Claude edits one file called `room.json`, and Unity checks the file and changes the 3D room.
 
-**Status:** this is a plan. The list of styles and items exists (`Content/room_catalog.json`, draft). The scripts in this guide are **not written yet**.
-Start only when the normal game loop works: chat → meme → Meme Lab → vibe check.
+**Status (2026-12-24):**
+- ✅ `Scripts/World/RoomStyleController.cs` (Programmer B's part) is written: it watches `room.json` and changes the room.
+  The disco items (disco ball, DJ booth, boombox) are placeholders that already look like what they are. Other items are labelled boxes.
+- ⬜ `RoomAgent.cs` (Programmer A's part: Claude edits `room.json`) is not written yet.
+- Tested only by compiling. Nobody has run it in Unity yet.
 
 The visual team has its own guide: **[ROOM_STYLES_VISUAL.md](ROOM_STYLES_VISUAL.md)** (item sizes, colours, file names, files to deliver).
 
@@ -79,7 +82,25 @@ It lives in `Application.persistentDataPath/MiyouWorld/`, not in the repo, so ea
 
 ## 3. Programmer B: make the room change
 
-**New script:** `Scripts/World/RoomStyleController.cs`, on the `Room` object.
+**Script:** `Scripts/World/RoomStyleController.cs` (done, with placeholders).
+
+### Add it to the scene (5 minutes)
+1. Select the `Room` object → **Add Component → Room Style Controller**. The 4 styles and their placeholder colours fill in by themselves.
+2. Optional: drag the two window **renderers** (the pictures) into **Window Left** and **Window Right**. Without them the windows don't change.
+3. Right-click the component → **Create decor slots**. 5 empty objects appear under `Room/DecorSlots`, near 迷友.
+   Move them in the Scene view (ceiling above the screens, floor_l / floor_r on the floor, desk_l / desk_r on a desk), then **save the scene**.
+4. Press **Play**. Buttons at the bottom-left switch the style. Click **disco_club**.
+   You can also open `room.json` (the Console prints its path) in Notepad, change `"style"`, and save.
+5. When Visual B's models arrive, add them to **Decor Prefabs** (id + prefab), or put them in `Resources/Decor/Decor_<id>`. Their colours and window pictures go in **Styles**.
+
+| Problem | Fix |
+|---|---|
+| Console: `room_catalog.json not found` | Pull the repo. If you don't use **Remote Base Url**, copy `room_catalog.json` into `StreamingAssets/Content`. |
+| The disco ball's coloured spots don't show | Too many lights for URP. In the URP asset, use **Forward+**, or raise **Additional Lights → Per Object Limit**. |
+| The style colours disappear right away | Another script (e.g. `TYMLabMood`) sets the lights every frame. It must only set them when the mood changes. |
+| Items appear in the wrong place | Move the slots (step 3). Items sit at the slot's position; their front faces −Z. |
+
+### What the script does (for reference)
 
 1. **Slots.** Add 5 empty GameObjects named `ceiling`, `floor_l`, `floor_r`, `desk_l`, `desk_r`. First put plain boxes in them, using the sizes in [ROOM_STYLES_VISUAL.md](ROOM_STYLES_VISUAL.md#where-items-go). Check them in the Game view together with the visual team, **before** they model anything.
 2. **Style list in the Inspector.** For each style: `id`, left window picture, right window picture, main / accent / shadow colour.
@@ -96,7 +117,7 @@ It lives in `Application.persistentDataPath/MiyouWorld/`, not in the repo, so ea
 
 6. **Make the change visible.** Dim the lights (0.5 s), swap everything, bring the lights back (0.5 s), and let new items pop in (`RoomSpots` has a `PopIn` you can copy). Let 迷友 `spin` or `jump`. This is the best moment of the demo.
 7. **Work with the mood.** `MoodController` (and `TYMLabMood` / `TYMWindowView` in the art project) must use the style's colours and window pictures when the mood is `neon`.
-8. **Tell the chat.** Fire an event `OnRoomChanged` with the `say` line. Programmer A shows it.
+8. **Tell the chat.** It fires `OnRoomChanged` and shows the `say` line in the chat.
 
 **You can build and test all of this without Claude:** open `room.json` in Notepad, change the style, save, and watch the room.
 
@@ -152,7 +173,7 @@ The arguments above are accepted by Claude Code 2.1.353, but nobody has tested t
 | Step | Who | Done when |
 |---|---|---|
 | 1. Slots with plain boxes | B + visual team | Everyone agrees on sizes in the Game view |
-| 2. Edit `room.json` by hand → room changes | B | Style, items and colours change; a wrong name does not break anything |
+| 2. Edit `room.json` by hand → room changes | B | ✅ Script written; test it in the scene |
 | 3. Sample mode + Redecorate button | A | Full path works without Claude |
 | 4. Real Claude edits the file | A + leader | 5 different requests all give a valid room |
 | 5. `student_room` art | Visual team → B | It looks good in every mood |

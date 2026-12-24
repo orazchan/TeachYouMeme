@@ -195,6 +195,7 @@ Chat UI shows the lines          ActionDispatcher runs the actions one by one
 | `Scripts/World/MoodController.cs` | 5 mood lighting presets | Programmer B |
 | `Scripts/World/RoomSpots.cs` | Greybox room, 8 spots, posters/figures of learned memes, camera position | Programmer B |
 | `Scripts/World/MemeSceneSpawner.cs` | Meme scenes: props + robot animation | Programmer B |
+| `Scripts/World/RoomStyleController.cs` | Room styles: watches `room.json`, changes lights, windows and decor (disco placeholders included). See Docs/ROOM_STYLES.md | Programmer B |
 | `Scripts/World/Placeholder.cs` | Palette + helpers for placeholder 3D objects | Programmer B |
 
 ### The 3 modes
