@@ -85,6 +85,8 @@ It lives in `Application.persistentDataPath/MiyouWorld/`, not in the repo, so ea
 **Script:** `Scripts/World/RoomStyleController.cs` (done, with placeholders).
 
 ### Add it to the scene (5 minutes)
+**In the repo's greybox scene (`Docs/SCENE_SETUP.md`) only step 1 is needed:** the slots, two small desks and the window are set up automatically.
+
 1. Select the `Room` object → **Add Component → Room Style Controller**. The 4 styles and their placeholder colours fill in by themselves.
 2. Optional: drag the two window **renderers** (the pictures) into **Window Left** and **Window Right**. Without them the windows don't change.
 3. Right-click the component → **Create decor slots**. 5 empty objects appear under `Room/DecorSlots`, near 迷友.

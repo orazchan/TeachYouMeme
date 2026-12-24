@@ -143,7 +143,7 @@ Do it first with **Use Sample Replies = ON** (works for everyone). Then, on a co
 
 If it works: commit your test scene and tell the team in LINE. 🎉
 
-**Next: build the real game scene → [Docs/SCENE_SETUP.md](Docs/SCENE_SETUP.md)** (4 GameObjects, 13 components, ~15 minutes).
+**Next: build the real game scene → [Docs/SCENE_SETUP.md](Docs/SCENE_SETUP.md)** (4 GameObjects, 14 components, ~15 minutes).
 After that the whole game runs with placeholders: chat → meme → Meme Lab → practice → vibe check → the room reacts.
 
 ---

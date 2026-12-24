@@ -48,7 +48,7 @@ Select each GameObject → **Add Component** → type the name.
 |---|---|
 | `Systems` | `ContentLoader`, `ClaudeClient`, `ActionDispatcher`, `GameState`, `TranscriptLogger`, `GameFlow` |
 | `UI` | `ChatUI`, `MemeLabUI`, `DebugPanel` |
-| `Room` | `RoomSpots`, `MoodController` |
+| `Room` | `RoomSpots`, `MoodController`, `RoomStyleController` |
 | `Robot` | `RobotController`, `MemeSceneSpawner` |
 
 ## 4. Inspector settings
@@ -62,6 +62,7 @@ Select each GameObject → **Add Component** → type the name.
 | `GameFlow` | Start Meme Id | `m03` |
 | `RoomSpots` | Build Greybox Room / Place Camera | ✅ ON / ✅ ON |
 | `MoodController` | Presets | leave empty: the 5 moods are filled in automatically |
+| `RoomStyleController` | Styles / Decor Prefabs | leave as they are: the 4 styles fill in automatically, items are placeholders |
 | `MemeSceneSpawner` | Prop Anchor | drag the `Robot` GameObject here |
 | `DebugPanel` | Start Open | OFF (click "AI debug" in Play mode) |
 
@@ -82,6 +83,7 @@ Select each GameObject → **Add Component** → type the name.
 8. **Next meme →** starts the next one.
 9. Click **AI debug** (top-left): you see every action and the last AI answer (JSON).
 10. A transcript file appears in `Logs-Transcripts/` (project folder).
+11. Bottom-left: **room style buttons**. Click **disco_club** → the lights dim, a turning disco ball, a DJ booth and a boombox pop in, the lights turn purple and 迷友 spins. **meme_lab** brings the lab back. (Guide: [ROOM_STYLES.md](ROOM_STYLES.md))
 
 With sample replies, 迷友's answers are always the same. That's expected.
 

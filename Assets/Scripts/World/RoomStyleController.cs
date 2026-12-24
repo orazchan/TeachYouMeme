@@ -364,10 +364,13 @@ namespace TeachYouMeme.World
                             glowMaterials.Add((m, m.GetColor("_EmissionColor")));
                 }
 
+            // Greybox room (RoomSpots): its one window is the left window.
+            if (windowLeft == null && RoomSpots.Instance != null && RoomSpots.Instance.WindowObject != null)
+                windowLeft = RoomSpots.Instance.WindowObject.GetComponent<Renderer>();
             foreach (var w in new[] { windowLeft, windowRight })
                 if (w != null) windowMaterials.Add((w.material, w.material.mainTexture, w.material.color));
-            if (windowLeft == null || windowRight == null)
-                Debug.Log("[RoomStyle] Tip: drag the two window renderers into Window Left / Window Right to change the window pictures.");
+            if (windowLeft == null)
+                Debug.Log("[RoomStyle] Tip: drag the window renderers into Window Left / Window Right to change the window pictures.");
             Debug.Log($"[RoomStyle] Ready: {labLights.Count} lab lights, {glowMaterials.Count} glow materials, {windowMaterials.Count} windows.");
         }
 
@@ -462,11 +465,38 @@ namespace TeachYouMeme.World
             if (root == null) { root = new GameObject("DecorSlots").transform; root.SetParent(transform, false); }
             var t = new GameObject(slot).transform;
             t.SetParent(root, false);
-            // A first guess near 迷友. Programmer B moves the slots to the right places (see ROOM_STYLES_VISUAL.md).
-            Vector3 c = RobotController.Instance != null ? RobotController.Instance.transform.position : transform.position;
+            var greybox = FindObjectOfType<RoomSpots>();
+            if (greybox != null && greybox.buildGreyboxRoom)
+            {
+                // The repo's greybox room: fixed places that don't cover the 8 meme spots.
+                t.position = greybox.transform.TransformPoint(GreyboxPosition(slot));
+                if (slot.StartsWith("desk"))   // the greybox has no desks, so make a small one
+                {
+                    var desk = Placeholder.Make(PrimitiveType.Cube, "Desk_" + slot, root, Vector3.zero, new Vector3(0.6f, 0.75f, 0.45f), Placeholder.Hex("#3A2440"));
+                    desk.transform.position = t.position - new Vector3(0f, 0.375f, 0f);
+                }
+                return t;
+            }
+            // Another room: a first guess near 迷友. Programmer B moves the slots (see ROOM_STYLES_VISUAL.md).
+            var robot = FindObjectOfType<RobotController>();
+            Vector3 c = robot != null ? robot.transform.position : transform.position;
             t.position = c + DefaultOffset(slot);
-            Debug.Log($"[RoomStyle] Made slot '{slot}' near 迷友. Use 'Create decor slots' (right-click the component) to place them for good.");
+            Debug.Log($"[RoomStyle] Made slot '{slot}' near 迷友. Move it to a good place (right-click the component → Create decor slots, then save the scene).");
             return t;
+        }
+
+        /// Slot places in the greybox room (RoomSpots.BuildRoom): floor y = 0, back wall z = 3, ceiling y ≈ 3.25.
+        static Vector3 GreyboxPosition(string slot)
+        {
+            switch (slot)
+            {
+                case "ceiling": return new Vector3(0.3f, 3.2f, 2.2f);    // above 迷友, in front of the window
+                case "floor_l": return new Vector3(-1.9f, 0f, 2.3f);     // under the wall_left poster
+                case "floor_r": return new Vector3(0.7f, 0f, 2.4f);      // between the window and the shelf, lower than both
+                case "desk_l": return new Vector3(-2.7f, 0.75f, 0.9f);   // small desk, front left
+                case "desk_r": return new Vector3(0.9f, 0.75f, 0.7f);    // small desk, front right
+                default: return Vector3.zero;
+            }
         }
 
         static Vector3 DefaultOffset(string slot)
