@@ -162,7 +162,7 @@
       "zh": "喔是喔，真的假的 5555",
       "py": "ō shì ō, zhēn de jiǎ de 5555",
       "tag": "react",
-      "emotion": "smug",
+      "emotion": "neutral",
       "color": "#f7ff3c",
       "gloss": "A lazy, fake-excited reply: \"Oh really? For real? lol\" when you actually don't care",
       "chars": [
@@ -281,7 +281,7 @@
         "props": [
           "Prop_m02_Floating5555"
         ],
-        "buddy_anim": "Anim_Robot_DismissWave",
+        "buddy_anim": "Anim_Robot_Bounce",
         "notes": "迷友 waves a hand lazily with a bored face; '5555' floats up like bubbles."
       },
       "status": "draft",
@@ -662,7 +662,7 @@
         "props": [
           "Prop_m05_Spotlight"
         ],
-        "buddy_anim": "Anim_Robot_ProudCry",
+        "buddy_anim": "Anim_Robot_Jump",
         "notes": "Spotlight drops on 迷友; visor shows teary eyes with a proud wobbly smile."
       },
       "status": "draft",
@@ -803,7 +803,7 @@
       "zh": "87分，不能再高了",
       "py": "bāshíqī fēn, bù néng zài gāo le",
       "tag": "sound",
-      "emotion": "smug",
+      "emotion": "laughing",
       "color": "#ffd6a5",
       "gloss": "\"87 points, can't go any higher\": pretends to give a score, but secretly calls someone an idiot (87 sounds like 白癡).",
       "chars": [
@@ -1222,7 +1222,7 @@
       "zh": "是這樣嗎",
       "py": "shì zhèyàng ma",
       "tag": "react",
-      "emotion": "smug",
+      "emotion": "thinking",
       "color": "#fdffb6",
       "gloss": "\"Is that so~?\": a doubtful, slightly sassy reply when you don't believe someone.",
       "chars": [
@@ -1332,7 +1332,7 @@
         "props": [
           "Prop_m10_Sparkles"
         ],
-        "buddy_anim": "Anim_Robot_Laugh",
+        "buddy_anim": "Anim_Robot_Shake",
         "notes": "Drama-style sparkles; 迷友 squints with a doubtful look."
       },
       "status": "draft",
@@ -1343,7 +1343,7 @@
       "zh": "你是在哭喔",
       "py": "nǐ shì zài kū o",
       "tag": "react",
-      "emotion": "smug",
+      "emotion": "sad",
       "color": "#a0c4ff",
       "gloss": "\"Are you crying?\": teasing someone who complains about something small.",
       "chars": [
@@ -1460,7 +1460,7 @@
         "props": [
           "Prop_m11_Tissues"
         ],
-        "buddy_anim": "Anim_Robot_Laugh",
+        "buddy_anim": "Anim_Robot_Hide",
         "notes": "A tissue box pops up; 迷友 laughs at you."
       },
       "status": "draft",
@@ -1984,7 +1984,7 @@
       "zh": "與其噓寒問暖，不如匯筆巨款",
       "py": "yǔqí xū hán wèn nuǎn, bùrú huì bǐ jùkuǎn",
       "tag": "life",
-      "emotion": "smug",
+      "emotion": "happy",
       "color": "#fdffb6",
       "gloss": "\"Instead of asking how I'm doing, just wire me a big sum\": a joke that money shows love better than sweet talk.",
       "chars": [
@@ -2363,7 +2363,7 @@
       "zh": "有本事你就開除我",
       "py": "yǒu běnshì nǐ jiù kāichú wǒ",
       "tag": "life",
-      "emotion": "smug",
+      "emotion": "sleepy",
       "color": "#ffc6ff",
       "gloss": "\"Fire me if you dare\": the tired-worker attitude after a while at a job (as a joke, never to a real boss).",
       "chars": [
