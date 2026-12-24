@@ -25,11 +25,13 @@ Make `student_room` first and get it working in Unity before you start the next 
 | Style | Feeling | Window view | Hanging item | Floor item | Desk item |
 |---|---|---|---|---|---|
 | `meme_lab` | The lab as it is now | Taipei at night (done) | none | none | none |
-| `student_room` | Cosy, warm, a little messy | Apartment windows and balconies at night | `fairy_lights` | `gaming_chair` | `cat_plush` |
+| `student_room` | Cosy, warm, a little messy, full of alien classmates | Apartment windows and balconies at night | `fairy_lights` | `alien_student` (left), `scorpion_alien` (right) | `cat_plush` |
 | `disco_club` | Loud, shiny, party all night | Street full of neon signs and light beams | `disco_ball` | `dj_booth` | `boombox` |
 | `craft_room` | Creative, colourful, handmade | Rooftops and plants in warm afternoon sun | `paper_garland` | `easel` | `paint_jars` |
 
 The AI can also mix items, for example the cat plush in the disco club. So each item must look right in every style.
+
+**Alien classmates:** `alien_student` and `scorpion_alien` are the aliens you already made. They face the player camera by themselves. If they have an idle animation, keep it on their Animator so they move in the room. `gaming_chair` stays in the catalog as a spare floor item.
 
 **Look**
 

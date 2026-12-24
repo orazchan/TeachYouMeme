@@ -107,6 +107,8 @@ namespace TeachYouMeme.World
         // little animations of the placeholder items
         readonly List<(Transform t, Vector3 degreesPerSecond)> spinners = new List<(Transform, Vector3)>();
         readonly List<Transform> beaters = new List<Transform>();
+        readonly List<(Transform t, float phase)> bobbers = new List<(Transform, float)>();     // alien classmates breathing / bouncing
+        readonly List<(Renderer r, Color c, float phase)> twinklers = new List<(Renderer, Color, float)>(); // fairy light bulbs
 
         DateTime lastWrite, failedWrite;
         Coroutine transition;
@@ -162,6 +164,15 @@ namespace TeachYouMeme.World
             beaters.RemoveAll(b => b == null);
             float beat = 1f + 0.04f * Mathf.Abs(Mathf.Sin(Time.time * Mathf.PI * 2f));   // 120 bpm
             foreach (var b in beaters) b.localScale = Vector3.one * beat;
+            bobbers.RemoveAll(b => b.t == null);
+            foreach (var b in bobbers)
+                b.t.localPosition = new Vector3(0f, Mathf.Abs(Mathf.Sin(Time.time * 2.2f + b.phase)) * 0.06f, 0f);
+            twinklers.RemoveAll(w => w.r == null);
+            foreach (var w in twinklers)
+            {
+                float k = 1.2f + Mathf.Sin(Time.time * 2.5f + w.phase) * 0.8f;
+                w.r.material.SetColor("_EmissionColor", w.c * k);
+            }
         }
 
         // ---------- public: switch style (writes room.json, like Claude will) ----------
@@ -543,9 +554,20 @@ namespace TeachYouMeme.World
                 go.name = "Decor_" + w.Value;
                 go.transform.localPosition = Vector3.zero;
                 go.transform.localRotation = Quaternion.identity;
+                if (w.Value.Contains("alien")) FaceCamera(go.transform);   // classmates look at the player
                 decorObjects[w.Key] = go;
                 StartCoroutine(PopIn(go.transform));
             }
+        }
+
+        /// Turns a character so it faces the player camera (only around the vertical axis).
+        static void FaceCamera(Transform t)
+        {
+            var cam = Camera.main;
+            if (cam == null) return;
+            Vector3 dir = cam.transform.position - t.position;
+            dir.y = 0f;
+            if (dir.sqrMagnitude > 0.01f) t.rotation = Quaternion.LookRotation(dir);
         }
 
         IEnumerator PopIn(Transform t)
@@ -570,6 +592,10 @@ namespace TeachYouMeme.World
                 case "disco_ball": BuildDiscoBall(root.transform); break;
                 case "dj_booth": BuildDjBooth(root.transform); break;
                 case "boombox": BuildBoombox(root.transform); break;
+                case "fairy_lights": BuildFairyLights(root.transform); break;
+                case "cat_plush": BuildCatPlush(root.transform); break;
+                case "alien_student": BuildAlienStudent(root.transform); break;
+                case "scorpion_alien": BuildScorpionAlien(root.transform); break;
                 default: BuildBox(root.transform, id, type); break;
             }
             return root;
@@ -660,6 +686,116 @@ namespace TeachYouMeme.World
             Placeholder.Make(PrimitiveType.Cube, "PostL", body, new Vector3(-0.12f, 0.23f, 0f), new Vector3(0.02f, 0.05f, 0.02f), Placeholder.Ink);
             Placeholder.Make(PrimitiveType.Cube, "PostR", body, new Vector3(0.12f, 0.23f, 0f), new Vector3(0.02f, 0.05f, 0.02f), Placeholder.Ink);
             beaters.Add(body);
+        }
+
+        // ---------- student_room placeholders ----------
+
+        // Hanging: a sagging wire with 11 warm bulbs that twinkle. Pivot at the top.
+        void BuildFairyLights(Transform root)
+        {
+            Color warm = Placeholder.Hex("#FFC46B");
+            Color[] tints = { warm, Placeholder.Pink, warm, Placeholder.Hex("#FFE9A8") };
+            const int n = 11;
+            for (int i = 0; i < n; i++)
+            {
+                float u = i / (float)(n - 1);              // 0 … 1 along the wire
+                float x = (u - 0.5f) * 2.8f;
+                float y = -0.08f - Mathf.Sin(u * Mathf.PI) * 0.3f;   // the wire sags in the middle
+                if (i < n - 1)
+                {
+                    float u2 = (i + 1) / (float)(n - 1);
+                    var a = new Vector3(x, y, 0f);
+                    var b = new Vector3((u2 - 0.5f) * 2.8f, -0.08f - Mathf.Sin(u2 * Mathf.PI) * 0.3f, 0f);
+                    var wire = Placeholder.Make(PrimitiveType.Cylinder, "Wire", root, (a + b) / 2f, new Vector3(0.012f, (b - a).magnitude / 2f, 0.012f), Placeholder.Ink);
+                    wire.transform.localRotation = Quaternion.FromToRotation(Vector3.up, b - a);
+                }
+                var c = tints[i % tints.Length];
+                var bulb = Placeholder.Make(PrimitiveType.Sphere, "Bulb", root, new Vector3(x, y - 0.06f, 0f), new Vector3(0.07f, 0.09f, 0.07f), c);
+                SetGlow(bulb, c * 2f);
+                twinklers.Add((bulb.GetComponent<Renderer>(), c, i * 1.3f));
+            }
+            var glow = new GameObject("WarmGlow").AddComponent<Light>();   // one soft light so the room feels warm
+            glow.transform.SetParent(root, false);
+            glow.transform.localPosition = new Vector3(0f, -0.5f, -0.3f);
+            glow.type = LightType.Point;
+            glow.color = warm;
+            glow.intensity = 1.5f;
+            glow.range = 4f;
+        }
+
+        // Desk: a round little cat. Pivot at the bottom.
+        void BuildCatPlush(Transform root)
+        {
+            Color fur = Placeholder.Hex("#F6C9A0");
+            Placeholder.Make(PrimitiveType.Sphere, "Body", root, new Vector3(0f, 0.09f, 0.02f), new Vector3(0.24f, 0.18f, 0.2f), fur);
+            Placeholder.Make(PrimitiveType.Sphere, "Head", root, new Vector3(0f, 0.22f, -0.03f), new Vector3(0.19f, 0.16f, 0.16f), fur);
+            foreach (float x in new[] { -0.055f, 0.055f })
+            {
+                var ear = Placeholder.Make(PrimitiveType.Cube, "Ear", root, new Vector3(x, 0.3f, -0.02f), new Vector3(0.05f, 0.05f, 0.03f), fur);
+                ear.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                Placeholder.Make(PrimitiveType.Sphere, "Eye", root, new Vector3(x * 0.8f, 0.23f, -0.105f), new Vector3(0.025f, 0.03f, 0.01f), Placeholder.Ink);
+            }
+            Placeholder.Make(PrimitiveType.Sphere, "Nose", root, new Vector3(0f, 0.205f, -0.11f), new Vector3(0.015f, 0.012f, 0.01f), Placeholder.Pink);
+            var tail = Placeholder.Make(PrimitiveType.Capsule, "Tail", root, new Vector3(0.12f, 0.1f, 0.1f), new Vector3(0.04f, 0.08f, 0.04f), fur);
+            tail.transform.localRotation = Quaternion.Euler(0f, 0f, -40f);
+        }
+
+        // Floor: an alien classmate with a big head, antennae and a backpack, bouncing a little. Faces the camera (-Z here = towards the player).
+        void BuildAlienStudent(Transform root)
+        {
+            var body = new GameObject("Body").transform;   // this part bounces
+            body.SetParent(root, false);
+            bobbers.Add((body, 0f));
+            Color skin = Placeholder.Hex("#9EE6A0");
+            Placeholder.Make(PrimitiveType.Capsule, "Torso", body, new Vector3(0f, 0.45f, 0f), new Vector3(0.38f, 0.3f, 0.32f), Placeholder.Hex("#7A1452"));   // hoodie
+            Placeholder.Make(PrimitiveType.Sphere, "Head", body, new Vector3(0f, 0.98f, 0f), new Vector3(0.55f, 0.48f, 0.5f), skin);
+            foreach (float x in new[] { -0.12f, 0.12f })
+            {
+                Placeholder.Make(PrimitiveType.Sphere, "Eye", body, new Vector3(x, 1.0f, -0.22f), new Vector3(0.14f, 0.17f, 0.06f), Placeholder.Ink);
+                Placeholder.Make(PrimitiveType.Sphere, "Shine", body, new Vector3(x + 0.03f, 1.04f, -0.25f), new Vector3(0.04f, 0.04f, 0.02f), Color.white);
+                var stalk = Placeholder.Make(PrimitiveType.Cylinder, "Antenna", body, new Vector3(x * 0.9f, 1.3f, 0f), new Vector3(0.025f, 0.1f, 0.025f), skin);
+                stalk.transform.localRotation = Quaternion.Euler(0f, 0f, x < 0 ? 20f : -20f);
+                var tip = Placeholder.Make(PrimitiveType.Sphere, "AntennaTip", body, new Vector3(x * 1.45f, 1.4f, 0f), Vector3.one * 0.07f, Placeholder.Pink);
+                SetGlow(tip, Placeholder.Pink * 2f);
+                Placeholder.Make(PrimitiveType.Capsule, "Leg", body, new Vector3(x * 0.8f, 0.12f, 0f), new Vector3(0.1f, 0.12f, 0.1f), skin);
+            }
+            Placeholder.Make(PrimitiveType.Cube, "Backpack", body, new Vector3(0f, 0.5f, 0.2f), new Vector3(0.3f, 0.34f, 0.14f), Placeholder.Green);
+            Placeholder.Make(PrimitiveType.Cube, "Book", body, new Vector3(0.2f, 0.42f, -0.12f), new Vector3(0.05f, 0.2f, 0.15f), Placeholder.Hex("#FFC46B"));
+        }
+
+        // Floor: a friendly scorpion alien — round body, six legs, two claws and a curled tail with a glowing tip.
+        void BuildScorpionAlien(Transform root)
+        {
+            var body = new GameObject("Body").transform;
+            body.SetParent(root, false);
+            bobbers.Add((body, 1.6f));
+            Color shell = Placeholder.Hex("#B07CFF");
+            Color dark = Placeholder.Hex("#5B3A8C");
+            Placeholder.Make(PrimitiveType.Sphere, "Shell", body, new Vector3(0f, 0.25f, 0f), new Vector3(0.55f, 0.28f, 0.6f), shell);
+            Placeholder.Make(PrimitiveType.Sphere, "Head", body, new Vector3(0f, 0.3f, -0.3f), new Vector3(0.3f, 0.22f, 0.22f), shell);
+            foreach (float x in new[] { -0.07f, 0.07f })
+                Placeholder.Make(PrimitiveType.Sphere, "Eye", body, new Vector3(x, 0.36f, -0.4f), new Vector3(0.08f, 0.1f, 0.04f), Placeholder.Ink);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                for (int i = 0; i < 3; i++)   // three legs per side
+                {
+                    var leg = Placeholder.Make(PrimitiveType.Capsule, "Leg", body, new Vector3(side * 0.3f, 0.12f, -0.12f + i * 0.14f), new Vector3(0.05f, 0.13f, 0.05f), dark);
+                    leg.transform.localRotation = Quaternion.Euler(0f, 0f, side * 55f);
+                }
+                var arm = Placeholder.Make(PrimitiveType.Capsule, "Arm", body, new Vector3(side * 0.2f, 0.25f, -0.42f), new Vector3(0.06f, 0.12f, 0.06f), dark);
+                arm.transform.localRotation = Quaternion.Euler(70f, side * -25f, 0f);
+                Placeholder.Make(PrimitiveType.Sphere, "Claw", body, new Vector3(side * 0.26f, 0.28f, -0.58f), new Vector3(0.13f, 0.09f, 0.15f), shell);
+            }
+            // Tail: segments curling up and over the back.
+            for (int i = 0; i < 5; i++)
+            {
+                float a = i / 4f * Mathf.PI * 0.75f;
+                Placeholder.Make(PrimitiveType.Sphere, "Tail", body, new Vector3(0f, 0.3f + Mathf.Sin(a) * 0.55f, 0.3f + Mathf.Cos(a) * 0.25f - i * 0.03f), Vector3.one * (0.17f - i * 0.02f), i % 2 == 0 ? shell : dark);
+            }
+            var sting = Placeholder.Make(PrimitiveType.Sphere, "Stinger", body, new Vector3(0f, 0.78f, -0.02f), new Vector3(0.1f, 0.13f, 0.1f), Placeholder.Green);
+            SetGlow(sting, Placeholder.Green * 2.5f);
+            Placeholder.Make(PrimitiveType.Cube, "Hat", body, new Vector3(0f, 0.43f, -0.3f), new Vector3(0.2f, 0.03f, 0.2f), Placeholder.Ink);   // a little graduation cap
+            Placeholder.Make(PrimitiveType.Cube, "HatTop", body, new Vector3(0f, 0.47f, -0.3f), new Vector3(0.28f, 0.015f, 0.28f), Placeholder.Ink);
         }
 
         // Any other item: a coloured box of the slot's size with the item name on it.
