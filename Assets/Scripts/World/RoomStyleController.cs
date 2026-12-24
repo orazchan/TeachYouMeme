@@ -66,7 +66,7 @@ namespace TeachYouMeme.World
         public Renderer windowLeft;
         [Tooltip("The right window's renderer (the picture).")]
         public Renderer windowRight;
-        [Tooltip("Tint materials whose name contains 'Glow' with the style's Accent colour.")]
+        [Tooltip("Tint glowing materials (name contains 'Glow' or '_Light') with the style's Accent colour.")]
         public bool tintGlowMaterials = true;
 
         [Header("Testing")]
@@ -369,9 +369,9 @@ namespace TeachYouMeme.World
                 foreach (var r in FindObjectsOfType<Renderer>())
                 {
                     if (IsUnderRobot(r.transform) || r.transform.IsChildOf(transform)) continue;
-                    if (!r.sharedMaterials.Any(m => m != null && m.name.IndexOf("Glow", StringComparison.OrdinalIgnoreCase) >= 0)) continue;
+                    if (!r.sharedMaterials.Any(m => m != null && IsGlowName(m.name))) continue;
                     foreach (var m in r.materials)   // instances, so the project's material files are not changed
-                        if (m != null && m.name.IndexOf("Glow", StringComparison.OrdinalIgnoreCase) >= 0 && m.HasProperty("_EmissionColor"))
+                        if (m != null && IsGlowName(m.name) && m.HasProperty("_EmissionColor"))
                             glowMaterials.Add((m, m.GetColor("_EmissionColor")));
                 }
 
@@ -384,6 +384,9 @@ namespace TeachYouMeme.World
                 Debug.Log("[RoomStyle] Tip: drag the window renderers into Window Left / Window Right to change the window pictures.");
             Debug.Log($"[RoomStyle] Ready: {labLights.Count} lab lights, {glowMaterials.Count} glow materials, {windowMaterials.Count} windows.");
         }
+
+        /// Glowing strips: materials with 'Glow' in the name, or the lab's coloured light materials (Green_Light, Pink_Light…).
+        static bool IsGlowName(string n) => n.IndexOf("Glow", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("_Light", StringComparison.OrdinalIgnoreCase) >= 0;
 
         bool IsUnderRobot(Transform t) => RobotController.Instance != null && t.IsChildOf(RobotController.Instance.transform);
 
